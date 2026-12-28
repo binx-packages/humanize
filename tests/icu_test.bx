@@ -1,0 +1,121 @@
+/*
+  icu_test.bx: the same as ICU, the library of Unicode that browsers and systems
+  use, on the numbers that tools/compare/icu.mjs took at random.
+
+    HUMANIZE_ICU=/somewhere/big.txt binx test tests/icu_test.bx     a longer list
+*/
+
+import env
+import fs
+import humanize.{Humanizer}
+import time
+import wording.{spaces}
+
+// ================================================================ where we differ
+
+/*
+  On purpose, and the README says why. ICU 78 has the data of CLDR 48, and
+  languages/ was made from CLDR 49.1, so what changed between the two is here too.
+*/
+fn is_known(code: String, kind: String, given: String, ours: String, theirs: String) -> Bool {
+  // ICU writes -0 for what rounds to nothing.
+  if theirs.replace("-", "") == ours or spaces.plain(theirs.replace("-", " ")) == spaces.plain(ours) {
+    return true
+  }
+
+  // New in CLDR 49: the narrow sign of the franc, and 134 K in Latin America.
+  if kind == "narrow" and given.ends_with(" CHF") {
+    return true
+  }
+  if code.starts_with("es-") and kind == "compact" {
+    return ours == theirs.replace("k", "K")
+  }
+
+  // CLDR's Mexico says "en" before some units and "dentro de" before others.
+  if code == "es-MX" and kind == "ago" {
+    return ours.replace("dentro de ", "en ") == theirs
+  }
+  false
+}
+
+// ================================================================ the comparison
+
+// ICU has ordinary spaces in some of its words and no-break ones in others of the same
+// language, as people typed them in: only those of numbers are compared as they are.
+fn words(kind: String, text: String) -> String {
+  ["ago", "length", "words", "day"].contains(kind) ? spaces.plain(text) : text
+}
+
+fn answer(h: Humanizer, kind: String, given: String) -> String! {
+  let parts = given.split(" ")
+  match kind {
+    "number", "decimal" -> h.number(humanize.big(given))
+    "compact" -> h.compact(humanize.big(given))
+    "words" -> h.words(humanize.big(given))
+    "percent" -> h.percent(humanize.big(given))
+    "money" -> h.money(decimal(parts[0]), humanize.Currency.from(parts[1]))
+    "narrow" -> h.symbol("narrow").money(decimal(parts[0]), humanize.Currency.from(parts[1]))
+    "code" -> h.symbol("code").money(decimal(parts[0]), humanize.Currency.from(parts[1]))
+    "ago" -> moved(h, parts[0].to_int() ?? 0, parts[1])
+    "length" -> length(h, parts[0].to_int() ?? 0, parts[1])
+    "day" -> {
+      let now = time.date_time(2026, 6, 24, 12, 0, 0)
+      h.named_days().smallest("day").relative_to(now.add_days(given.to_int() ?? 0), now)
+    }
+    "and" -> h.list(given.split("|"))
+    "or" -> h.any_of(given.split("|"))
+    _ -> Invalid("no kind {kind}")
+  }
+}
+
+fn decimal(text: String) -> Decimal {
+  text.to_decimal() ?? 0
+}
+
+// "3 hours ago", from -3 and hour.
+fn moved(h: Humanizer, n: Int, unit: String) -> String! {
+  let now = time.date_time(2026, 6, 24, 12, 0, 0)
+  let then = match unit {
+    "year" -> now.add_years(n)
+    "month" -> now.add_months(n)
+    "week" -> now.add_weeks(n)
+    "day" -> now.add_days(n)
+    "hour" -> now.add_hours(n)
+    "minute" -> now.add_minutes(n)
+    _ -> now.add_seconds(n)
+  }
+  h.relative_to(then, now)
+}
+
+fn length(h: Humanizer, n: Int, unit: String) -> String! {
+  let one = humanize.Unit.from(unit)
+  let ns = [31_557_600, 2_629_800, 604_800, 86_400, 3600, 60, 1][one.place()]
+  if n > 292 and unit == "year" {
+    return "too long"
+  }
+  h.largest(one).smallest(one).duration(time.seconds(n * ns))
+}
+
+fn test_the_same_as_icu() -> ! {
+  var compared = 0
+  var wrong: List[String] = []
+  for line in fs.lines(env.get("HUMANIZE_ICU") ?? "tests/data/icu.txt") {
+    if line.starts_with("#") {
+      continue
+    }
+    let parts = line.split("\t")
+    // The Oxford comma is the usual one of American English only.
+    let h = parts[0] == "en" ? humanize.locale("en").oxford() : humanize.locale(parts[0])
+    let ours = words(parts[1], answer(h, parts[1], parts[2]))
+    let theirs = words(parts[1], parts[3])
+    if ours == "too long" {
+      continue
+    }
+    compared += 1
+    if ours != theirs and not is_known(parts[0], parts[1], parts[2], ours, theirs) {
+      wrong.push("{parts[0]} {parts[1]} {parts[2]}: {ours}, and ICU says {theirs}")
+    }
+  }
+  assert(compared > 1000)
+  assert(wrong.len() == 0, "{wrong.len()} of {compared}:\n{wrong.slice(0, wrong.len() < 60 ? wrong.len() : 60).join("\n")}")
+}

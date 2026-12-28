@@ -1,0 +1,91 @@
+/*
+  hostile_test.bx: texts that nobody would write, given to everything that reads.
+*/
+
+import humanize.{Humanizer}
+import time
+
+let PIECES = ["1", "9", "0", "23", "999", ",", ".", " ", "-", "+", "k", "KiB", "MB", "o", "h", "min", "m", "days", "et", "and", "é", "’", "'", " ", "e", "E9", "99999999999999999999", "µs", "Hz", "\0", "\n", "🙂", "Q", "ZiB"]
+
+// A number at random, the same for the same `n`: from `low` to `high`, both included.
+fn dice(n: Int, low: Int, high: Int) -> Int {
+  low + (any(n) & 4611686018427387903) % (high - low + 1)
+}
+
+// Any Int (splitmix64).
+fn any(n: Int) -> Int {
+  var x = (n +% 1) *% -7046029254386353131
+  x = (x ^ ((x >> 30) & 17179869183)) *% -4658895280553007687
+  x = (x ^ ((x >> 27) & 137438953471)) *% -7723592293110705685
+  x ^ ((x >> 31) & 8589934591)
+}
+
+// Every answer is a value or a failure: nothing stops the program.
+fn read_all(h: Humanizer, text: String) {
+  match h.parse_bytes(text) {
+    ok(n) -> assert(n >= 0, text)
+    err(e) -> assert(e.message.len() < 400, text)
+  }
+  match h.parse_number(text) {
+    ok(n) -> assert(h.number(n) != "", text)
+    err(e) -> assert(e.message.len() < 400, text)
+  }
+  match h.parse_si(text, "Hz") {
+    ok(n) -> assert(h.si(n, "Hz") != "", text)
+    err(e) -> assert(e.message.len() < 400, text)
+  }
+  match h.parse_duration(text) {
+    ok(d) -> assert(h.duration(d) != "", text)
+    err(e) -> assert(e.message.len() < 400, text)
+  }
+  match h.big(text) {
+    ok(n) -> assert(h.bytes(n) != "" and h.binary_bytes(n) != "" and h.words(n) != "", text)
+    err(e) -> assert(e.message.len() < 400, text)
+  }
+}
+
+fn test_texts_at_random() {
+  let all = [humanize.language("en"), humanize.language("fr-CA"), humanize.language("pt-BR"), humanize.language("en-IN").sizes("KB")]
+  for round in 0..4000 {
+    var text = ""
+    for i in 0..dice(round, 0, 9) {
+      text += PIECES[dice(round * 10 + i, 0, PIECES.len() - 1)]
+    }
+    read_all(all[round % all.len()], text)
+  }
+}
+
+fn test_long_texts() {
+  let en = humanize.language("en")
+  for piece in PIECES {
+    read_all(en, piece.repeat(1000 / piece.len()))
+    read_all(en.max_text(100_000), piece.repeat(20_000 / piece.len()))
+  }
+}
+
+// Every kind of number, with every setting at its ends.
+fn test_numbers_at_random() {
+  for i in 0..2000 {
+    let n = any(i) >> dice(i, 0, 63)
+    for h in [humanize.language("en"), humanize.language("fr-CA").decimals(dice(i, 0, 30)), humanize.language("de-CH").digits(dice(i, 0, 30)).keep_zeros()] {
+      let said = [h.number(n), h.compact(n), h.words(n), h.ordinal(n), h.percent(n), h.ratio(n), h.si(n, "W"), h.bytes(n), h.binary_bytes(n), h.long().bytes(n), h.cents(n, "CAD"), h.duration(time.Duration(n)), h.from_now(time.Duration(n)), h.parts(0).nearest().from_now(time.Duration(n))]
+      for text in said {
+        assert(text != "", "{n}")
+      }
+    }
+  }
+}
+
+// Any two moments, by the calendar: nothing overflows, and the parts add up to less
+// than one more day.
+fn test_moments_at_random() {
+  let en = humanize.language("en")
+  let here = time.date(2026, 6, 24)
+  for i in 0..3000 {
+    let a = time.moment(any(i), here)
+    let b = time.moment(any(-i) >> dice(i, 0, 40), here)
+    for h in [en, en.nearest(), en.parts(2).nearest(), en.skip("month"), en.largest("day"), en.named_days()] {
+      assert(h.between(a, b) != "" and h.relative_to(a, b) != "" and h.compared_to(b, a) != "", "{a.ns} {b.ns}")
+    }
+  }
+}

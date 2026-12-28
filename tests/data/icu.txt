@@ -1,0 +1,1695 @@
+# Written by tools/compare/icu.mjs with ICU 78.3 (CLDR 48.0).
+en	number	553728927	553,728,927
+en	decimal	921.88	921.88
+en	compact	34405421563	34B
+en	words	34405421563	34 billion
+en	percent	7.6	7.6%
+en	money	-18999.48 KWD	-KWD 18,999.480
+en	narrow	-18999.48 KWD	-KWD 18,999.480
+en	code	-18999.48 KWD	-KWD 18,999.480
+en	ago	6 day	in 6 days
+en	length	1450 day	1,450 days
+en	number	2494182546748737	2,494,182,546,748,737
+en	decimal	189082665.24	189,082,665.24
+en	compact	1	1
+en	words	1	1
+en	percent	85.3	85.3%
+en	money	1456580.95 CHF	CHF 1,456,580.95
+en	narrow	1456580.95 CHF	CHF 1,456,580.95
+en	code	1456580.95 CHF	CHF 1,456,580.95
+en	ago	2 day	in 2 days
+en	length	222 day	222 days
+en	number	3824231791	3,824,231,791
+en	decimal	68.92	68.92
+en	compact	268433634838	268B
+en	words	268433634838	268 billion
+en	percent	18.5	18.5%
+en	money	23.83 MXN	MX$23.83
+en	narrow	23.83 MXN	$23.83
+en	code	23.83 MXN	MXN 23.83
+en	ago	-2 week	2 weeks ago
+en	length	1920 week	1,920 weeks
+en	number	-40	-40
+en	decimal	185603567.83	185,603,567.83
+en	compact	7730803835233	7.7T
+en	words	7730803835233	7.7 trillion
+en	percent	0.5	0.5%
+en	money	40563374.29 SEK	SEK 40,563,374.29
+en	narrow	40563374.29 SEK	kr 40,563,374.29
+en	code	40563374.29 SEK	SEK 40,563,374.29
+en	ago	5 day	in 5 days
+en	length	561 day	561 days
+en	number	1889948471	1,889,948,471
+en	decimal	83854454.89	83,854,454.89
+en	compact	6858535	6.9M
+en	words	6858535	6.9 million
+en	percent	0.3	0.3%
+en	money	39993.36 JPY	¥39,993
+en	narrow	39993.36 JPY	¥39,993
+en	code	39993.36 JPY	JPY 39,993
+en	ago	-3 week	3 weeks ago
+en	length	479 week	479 weeks
+en	number	578267	578,267
+en	decimal	-0.03	-0.03
+en	compact	159378	159K
+en	words	159378	159 thousand
+en	percent	199.1	199.1%
+en	money	340708272.52 EUR	€340,708,272.52
+en	narrow	340708272.52 EUR	€340,708,272.52
+en	code	340708272.52 EUR	EUR 340,708,272.52
+en	ago	5 day	in 5 days
+en	length	1455 day	1,455 days
+en	day	-2	2 days ago
+en	day	-1	yesterday
+en	day	0	today
+en	day	1	tomorrow
+en	day	2	in 2 days
+en	and	Laval	Laval
+en	or	Laval	Laval
+en	and	Laval|Gatineau	Laval and Gatineau
+en	or	Laval|Gatineau	Laval or Gatineau
+en	and	Laval|Gatineau|Québec	Laval, Gatineau, and Québec
+en	or	Laval|Gatineau|Québec	Laval, Gatineau, or Québec
+en	and	Laval|Iberville	Laval and Iberville
+en	or	Laval|Iberville	Laval or Iberville
+en	and	Laval|Oka	Laval and Oka
+en	or	Laval|Oka	Laval or Oka
+en	and	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo, and Hijos
+en	or	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo, or Hijos
+en-CA	number	-8675	-8,675
+en-CA	decimal	-9.50	-9.50
+en-CA	compact	-758073208	-758M
+en-CA	words	-758073208	-758 million
+en-CA	percent	-165.4	-165.4%
+en-CA	money	1530802.29 AUD	A$1,530,802.29
+en-CA	narrow	1530802.29 AUD	$1,530,802.29
+en-CA	code	1530802.29 AUD	AUD 1,530,802.29
+en-CA	ago	-18 minute	18 minutes ago
+en-CA	length	2959 minute	2,959 minutes
+en-CA	number	-168764760	-168,764,760
+en-CA	decimal	13141881.93	13,141,881.93
+en-CA	compact	5	5
+en-CA	words	5	5
+en-CA	percent	14.6	14.6%
+en-CA	money	23443102.41 EUR	€23,443,102.41
+en-CA	narrow	23443102.41 EUR	€23,443,102.41
+en-CA	code	23443102.41 EUR	EUR 23,443,102.41
+en-CA	ago	-2 week	2 weeks ago
+en-CA	length	2719 week	2,719 weeks
+en-CA	number	-1223653522999157	-1,223,653,522,999,157
+en-CA	decimal	-209052.00	-209,052.00
+en-CA	compact	293503	294K
+en-CA	words	293503	294 thousand
+en-CA	percent	27.8	27.8%
+en-CA	money	27.62 CAD	$27.62
+en-CA	narrow	27.62 CAD	$27.62
+en-CA	code	27.62 CAD	CAD 27.62
+en-CA	ago	-1 day	1 day ago
+en-CA	length	1457 day	1,457 days
+en-CA	number	10	10
+en-CA	decimal	97.88	97.88
+en-CA	compact	178029	178K
+en-CA	words	178029	178 thousand
+en-CA	percent	3.1	3.1%
+en-CA	money	205.51 KWD	KWD 205.510
+en-CA	narrow	205.51 KWD	KWD 205.510
+en-CA	code	205.51 KWD	KWD 205.510
+en-CA	ago	2 second	in 2 seconds
+en-CA	length	1017 second	1,017 seconds
+en-CA	number	7795261327840099	7,795,261,327,840,099
+en-CA	decimal	-5561.57	-5,561.57
+en-CA	compact	5329446	5.3M
+en-CA	words	5329446	5.3 million
+en-CA	percent	-0.2	-0.2%
+en-CA	money	-1441768.38 CHF	-CHF 1,441,768.38
+en-CA	narrow	-1441768.38 CHF	-CHF 1,441,768.38
+en-CA	code	-1441768.38 CHF	-CHF 1,441,768.38
+en-CA	ago	-18 minute	18 minutes ago
+en-CA	length	2026 minute	2,026 minutes
+en-CA	number	1	1
+en-CA	decimal	1962.00	1,962.00
+en-CA	compact	-42668008616	-43B
+en-CA	words	-42668008616	-43 billion
+en-CA	percent	-357.1	-357.1%
+en-CA	money	235542509.53 CAD	$235,542,509.53
+en-CA	narrow	235542509.53 CAD	$235,542,509.53
+en-CA	code	235542509.53 CAD	CAD 235,542,509.53
+en-CA	ago	7 month	in 7 months
+en-CA	length	2753 month	2,753 months
+en-CA	day	-2	2 days ago
+en-CA	day	-1	yesterday
+en-CA	day	0	today
+en-CA	day	1	tomorrow
+en-CA	day	2	in 2 days
+en-CA	and	Laval	Laval
+en-CA	or	Laval	Laval
+en-CA	and	Laval|Gatineau	Laval and Gatineau
+en-CA	or	Laval|Gatineau	Laval or Gatineau
+en-CA	and	Laval|Gatineau|Québec	Laval, Gatineau and Québec
+en-CA	or	Laval|Gatineau|Québec	Laval, Gatineau or Québec
+en-CA	and	Laval|Iberville	Laval and Iberville
+en-CA	or	Laval|Iberville	Laval or Iberville
+en-CA	and	Laval|Oka	Laval and Oka
+en-CA	or	Laval|Oka	Laval or Oka
+en-CA	and	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo and Hijos
+en-CA	or	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo or Hijos
+en-GB	number	1303564994276760	1,303,564,994,276,760
+en-GB	decimal	269.69	269.69
+en-GB	compact	79374521	79m
+en-GB	words	79374521	79 million
+en-GB	percent	-1.5	-1.5%
+en-GB	money	94999.64 AUD	A$94,999.64
+en-GB	narrow	94999.64 AUD	$94,999.64
+en-GB	code	94999.64 AUD	AUD 94,999.64
+en-GB	ago	38 second	in 38 seconds
+en-GB	length	439 second	439 seconds
+en-GB	number	130	130
+en-GB	decimal	1958242.27	1,958,242.27
+en-GB	compact	60282909987	60bn
+en-GB	words	60282909987	60 billion
+en-GB	percent	-600.0	-600%
+en-GB	money	-3385895.67 CLP	-CLP 3,385,896
+en-GB	narrow	-3385895.67 CLP	-$3,385,896
+en-GB	code	-3385895.67 CLP	-CLP 3,385,896
+en-GB	ago	-5 hour	5 hours ago
+en-GB	length	2285 hour	2,285 hours
+en-GB	number	112780448910503	112,780,448,910,503
+en-GB	decimal	1.43	1.43
+en-GB	compact	1591662	1.6m
+en-GB	words	1591662	1.6 million
+en-GB	percent	101.7	101.7%
+en-GB	money	-3.52 USD	-US$3.52
+en-GB	narrow	-3.52 USD	-$3.52
+en-GB	code	-3.52 USD	-USD 3.52
+en-GB	ago	-12 hour	12 hours ago
+en-GB	length	1053 hour	1,053 hours
+en-GB	number	2	2
+en-GB	decimal	-289.21	-289.21
+en-GB	compact	3975	4k
+en-GB	words	3975	4 thousand
+en-GB	percent	81.4	81.4%
+en-GB	money	604286862.02 GBP	£604,286,862.02
+en-GB	narrow	604286862.02 GBP	£604,286,862.02
+en-GB	code	604286862.02 GBP	GBP 604,286,862.02
+en-GB	ago	-1 day	1 day ago
+en-GB	length	1508 day	1,508 days
+en-GB	number	198841	198,841
+en-GB	decimal	-26066965.07	-26,066,965.07
+en-GB	compact	-34088	-34k
+en-GB	words	-34088	-34 thousand
+en-GB	percent	0.6	0.6%
+en-GB	money	3334.05 USD	US$3,334.05
+en-GB	narrow	3334.05 USD	$3,334.05
+en-GB	code	3334.05 USD	USD 3,334.05
+en-GB	ago	73 year	in 73 years
+en-GB	length	2901 year	2,901 years
+en-GB	number	15013	15,013
+en-GB	decimal	640165783312.36	640,165,783,312.36
+en-GB	compact	31036	31k
+en-GB	words	31036	31 thousand
+en-GB	percent	-107.9	-107.9%
+en-GB	money	1957.00 CLP	CLP 1,957
+en-GB	narrow	1957.00 CLP	$1,957
+en-GB	code	1957.00 CLP	CLP 1,957
+en-GB	ago	1 week	in 1 week
+en-GB	length	2487 week	2,487 weeks
+en-GB	day	-2	2 days ago
+en-GB	day	-1	yesterday
+en-GB	day	0	today
+en-GB	day	1	tomorrow
+en-GB	day	2	in 2 days
+en-GB	and	Laval	Laval
+en-GB	or	Laval	Laval
+en-GB	and	Laval|Gatineau	Laval and Gatineau
+en-GB	or	Laval|Gatineau	Laval or Gatineau
+en-GB	and	Laval|Gatineau|Québec	Laval, Gatineau and Québec
+en-GB	or	Laval|Gatineau|Québec	Laval, Gatineau or Québec
+en-GB	and	Laval|Iberville	Laval and Iberville
+en-GB	or	Laval|Iberville	Laval or Iberville
+en-GB	and	Laval|Oka	Laval and Oka
+en-GB	or	Laval|Oka	Laval or Oka
+en-GB	and	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo and Hijos
+en-GB	or	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo or Hijos
+en-AU	number	-4404828	-4,404,828
+en-AU	decimal	21665.02	21,665.02
+en-AU	compact	295567195514	296B
+en-AU	words	295567195514	296 billion
+en-AU	percent	-125.4	-125.4%
+en-AU	money	-25541.94 EUR	-EUR 25,541.94
+en-AU	narrow	-25541.94 EUR	-€25,541.94
+en-AU	code	-25541.94 EUR	-EUR 25,541.94
+en-AU	ago	8 month	in 8 months
+en-AU	length	510 month	510 months
+en-AU	number	5528185	5,528,185
+en-AU	decimal	29786450555.67	29,786,450,555.67
+en-AU	compact	2974	3K
+en-AU	words	2974	3 thousand
+en-AU	percent	4.9	4.9%
+en-AU	money	281962913.30 SEK	SEK 281,962,913.30
+en-AU	narrow	281962913.30 SEK	Kr 281,962,913.30
+en-AU	code	281962913.30 SEK	SEK 281,962,913.30
+en-AU	ago	32 year	in 32 years
+en-AU	length	1027 year	1,027 years
+en-AU	number	5177879	5,177,879
+en-AU	decimal	140607443.67	140,607,443.67
+en-AU	compact	2	2
+en-AU	words	2	2
+en-AU	percent	-0.4	-0.4%
+en-AU	money	-233663.70 JPY	-JPY 233,664
+en-AU	narrow	-233663.70 JPY	-¥233,664
+en-AU	code	-233663.70 JPY	-JPY 233,664
+en-AU	ago	57 year	in 57 years
+en-AU	length	1147 year	1,147 years
+en-AU	number	-3688066401602	-3,688,066,401,602
+en-AU	decimal	-18247569752.27	-18,247,569,752.27
+en-AU	compact	1093	1.1K
+en-AU	words	1093	1.1 thousand
+en-AU	percent	21.7	21.7%
+en-AU	money	47798.38 AUD	$47,798.38
+en-AU	narrow	47798.38 AUD	$47,798.38
+en-AU	code	47798.38 AUD	AUD 47,798.38
+en-AU	ago	-2 week	2 weeks ago
+en-AU	length	2418 week	2,418 weeks
+en-AU	number	52	52
+en-AU	decimal	1470759256.03	1,470,759,256.03
+en-AU	compact	10	10
+en-AU	words	10	10
+en-AU	percent	805.6	805.6%
+en-AU	money	5157630.52 BRL	BRL 5,157,630.52
+en-AU	narrow	5157630.52 BRL	R$5,157,630.52
+en-AU	code	5157630.52 BRL	BRL 5,157,630.52
+en-AU	ago	-11 hour	11 hours ago
+en-AU	length	190 hour	190 hours
+en-AU	number	35	35
+en-AU	decimal	5.09	5.09
+en-AU	compact	70905	71K
+en-AU	words	70905	71 thousand
+en-AU	percent	38.1	38.1%
+en-AU	money	-137.33 INR	-INR 137.33
+en-AU	narrow	-137.33 INR	-₹137.33
+en-AU	code	-137.33 INR	-INR 137.33
+en-AU	ago	3 month	in 3 months
+en-AU	length	1475 month	1,475 months
+en-AU	day	-2	2 days ago
+en-AU	day	-1	yesterday
+en-AU	day	0	today
+en-AU	day	1	tomorrow
+en-AU	day	2	in 2 days
+en-AU	and	Laval	Laval
+en-AU	or	Laval	Laval
+en-AU	and	Laval|Gatineau	Laval and Gatineau
+en-AU	or	Laval|Gatineau	Laval or Gatineau
+en-AU	and	Laval|Gatineau|Québec	Laval, Gatineau and Québec
+en-AU	or	Laval|Gatineau|Québec	Laval, Gatineau or Québec
+en-AU	and	Laval|Iberville	Laval and Iberville
+en-AU	or	Laval|Iberville	Laval or Iberville
+en-AU	and	Laval|Oka	Laval and Oka
+en-AU	or	Laval|Oka	Laval or Oka
+en-AU	and	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo and Hijos
+en-AU	or	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo or Hijos
+en-IN	number	-996827	-9,96,827
+en-IN	decimal	35205890076.70	35,20,58,90,076.70
+en-IN	compact	5	5
+en-IN	words	5	5
+en-IN	percent	942.6	942.6%
+en-IN	money	-116252.82 CLP	-CLP 1,16,253
+en-IN	narrow	-116252.82 CLP	-$1,16,253
+en-IN	code	-116252.82 CLP	-CLP 1,16,253
+en-IN	ago	-1 month	1 month ago
+en-IN	length	1488 month	1,488 months
+en-IN	number	112546911	11,25,46,911
+en-IN	decimal	2.73	2.73
+en-IN	compact	4889775	49L
+en-IN	words	4889775	49 lakh
+en-IN	percent	1.2	1.2%
+en-IN	money	83.30 AUD	A$83.30
+en-IN	narrow	83.30 AUD	$83.30
+en-IN	code	83.30 AUD	AUD 83.30
+en-IN	ago	11 hour	in 11 hours
+en-IN	length	1246 hour	1,246 hours
+en-IN	number	43208344	4,32,08,344
+en-IN	decimal	-55689.99	-55,689.99
+en-IN	compact	788	788
+en-IN	words	788	788
+en-IN	percent	28.0	28%
+en-IN	money	7686092.00 EUR	€76,86,092.00
+en-IN	narrow	7686092.00 EUR	€76,86,092.00
+en-IN	code	7686092.00 EUR	EUR 76,86,092.00
+en-IN	ago	-57 second	57 seconds ago
+en-IN	length	264 second	264 seconds
+en-IN	number	40963879798995	4,09,63,87,97,98,995
+en-IN	decimal	3610666.15	36,10,666.15
+en-IN	compact	15631507932	1.6KCr
+en-IN	words	15631507932	1563 crore
+en-IN	percent	366.2	366.2%
+en-IN	money	211813117.99 SEK	SEK 21,18,13,117.99
+en-IN	narrow	211813117.99 SEK	kr 21,18,13,117.99
+en-IN	code	211813117.99 SEK	SEK 21,18,13,117.99
+en-IN	ago	3 week	in 3 weeks
+en-IN	length	641 week	641 weeks
+en-IN	number	109516163141642	10,95,16,16,31,41,642
+en-IN	decimal	38490545.45	3,84,90,545.45
+en-IN	compact	3394303617650	3.4LCr
+en-IN	words	3394303617650	3.4 lakh crore
+en-IN	percent	42.8	42.8%
+en-IN	money	548391.19 AUD	A$5,48,391.19
+en-IN	narrow	548391.19 AUD	$5,48,391.19
+en-IN	code	548391.19 AUD	AUD 5,48,391.19
+en-IN	ago	-58 year	58 years ago
+en-IN	length	2976 year	2,976 years
+en-IN	number	9976177424926	99,76,17,74,24,926
+en-IN	decimal	1057.25	1,057.25
+en-IN	compact	-24	-24
+en-IN	words	-24	-24
+en-IN	percent	2.9	2.9%
+en-IN	money	-117.14 MXN	-MX$117.14
+en-IN	narrow	-117.14 MXN	-$117.14
+en-IN	code	-117.14 MXN	-MXN 117.14
+en-IN	ago	-12 hour	12 hours ago
+en-IN	length	1246 hour	1,246 hours
+en-IN	day	-2	2 days ago
+en-IN	day	-1	yesterday
+en-IN	day	0	today
+en-IN	day	1	tomorrow
+en-IN	day	2	in 2 days
+en-IN	and	Laval	Laval
+en-IN	or	Laval	Laval
+en-IN	and	Laval|Gatineau	Laval and Gatineau
+en-IN	or	Laval|Gatineau	Laval or Gatineau
+en-IN	and	Laval|Gatineau|Québec	Laval, Gatineau and Québec
+en-IN	or	Laval|Gatineau|Québec	Laval, Gatineau or Québec
+en-IN	and	Laval|Iberville	Laval and Iberville
+en-IN	or	Laval|Iberville	Laval or Iberville
+en-IN	and	Laval|Oka	Laval and Oka
+en-IN	or	Laval|Oka	Laval or Oka
+en-IN	and	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo and Hijos
+en-IN	or	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo or Hijos
+fr	number	92036	92 036
+fr	decimal	3426597832.49	3 426 597 832,49
+fr	compact	712	712
+fr	words	712	712
+fr	percent	-4.9	-4,9 %
+fr	money	272616889.46 SEK	272 616 889,46 SEK
+fr	narrow	272616889.46 SEK	272 616 889,46 kr
+fr	code	272616889.46 SEK	272 616 889,46 SEK
+fr	ago	-2 day	il y a 2 jours
+fr	length	461 day	461 jours
+fr	number	102414023591	102 414 023 591
+fr	decimal	27817113174.56	27 817 113 174,56
+fr	compact	1329926762	1,3 Md
+fr	words	1329926762	1,3 milliard
+fr	percent	0.8	0,8 %
+fr	money	66293.99 CNY	66 293,99 CNY
+fr	narrow	66293.99 CNY	66 293,99 ¥
+fr	code	66293.99 CNY	66 293,99 CNY
+fr	ago	-2 minute	il y a 2 minutes
+fr	length	1857 minute	1 857 minutes
+fr	number	2	2
+fr	decimal	-6248574377.90	-6 248 574 377,90
+fr	compact	75042145	75 M
+fr	words	75042145	75 millions
+fr	percent	50.6	50,6 %
+fr	money	78630.93 KWD	78 630,930 KWD
+fr	narrow	78630.93 KWD	78 630,930 KWD
+fr	code	78630.93 KWD	78 630,930 KWD
+fr	ago	12 minute	dans 12 minutes
+fr	length	487 minute	487 minutes
+fr	number	-4195441795	-4 195 441 795
+fr	decimal	82801.68	82 801,68
+fr	compact	8900880158	8,9 Md
+fr	words	8900880158	8,9 milliards
+fr	percent	-1.9	-1,9 %
+fr	money	5170.40 CHF	5 170,40 CHF
+fr	narrow	5170.40 CHF	5 170,40 CHF
+fr	code	5170.40 CHF	5 170,40 CHF
+fr	ago	-3 week	il y a 3 semaines
+fr	length	432 week	432 semaines
+fr	number	612614	612 614
+fr	decimal	583135256883.31	583 135 256 883,31
+fr	compact	133252775433	133 Md
+fr	words	133252775433	133 milliards
+fr	percent	639.3	639,3 %
+fr	money	3137.94 GBP	3 137,94 £GB
+fr	narrow	3137.94 GBP	3 137,94 £
+fr	code	3137.94 GBP	3 137,94 GBP
+fr	ago	10 hour	dans 10 heures
+fr	length	837 hour	837 heures
+fr	number	14016	14 016
+fr	decimal	27609432.73	27 609 432,73
+fr	compact	-36750666493354	-37 Bn
+fr	words	-36750666493354	-37 billions
+fr	percent	7.6	7,6 %
+fr	money	1.60 SEK	1,60 SEK
+fr	narrow	1.60 SEK	1,60 kr
+fr	code	1.60 SEK	1,60 SEK
+fr	ago	5 day	dans 5 jours
+fr	length	1134 day	1 134 jours
+fr	day	-2	avant-hier
+fr	day	-1	hier
+fr	day	0	aujourd’hui
+fr	day	1	demain
+fr	day	2	après-demain
+fr	and	Laval	Laval
+fr	or	Laval	Laval
+fr	and	Laval|Gatineau	Laval et Gatineau
+fr	or	Laval|Gatineau	Laval ou Gatineau
+fr	and	Laval|Gatineau|Québec	Laval, Gatineau et Québec
+fr	or	Laval|Gatineau|Québec	Laval, Gatineau ou Québec
+fr	and	Laval|Iberville	Laval et Iberville
+fr	or	Laval|Iberville	Laval ou Iberville
+fr	and	Laval|Oka	Laval et Oka
+fr	or	Laval|Oka	Laval ou Oka
+fr	and	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo et Hijos
+fr	or	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo ou Hijos
+fr-CA	number	2	2
+fr-CA	decimal	10872361372.19	10 872 361 372,19
+fr-CA	compact	207420	207 k
+fr-CA	words	207420	207 mille
+fr-CA	percent	0.1	0,1 %
+fr-CA	money	951403541.99 EUR	951 403 541,99 €
+fr-CA	narrow	951403541.99 EUR	951 403 541,99 €
+fr-CA	code	951403541.99 EUR	951 403 541,99 EUR
+fr-CA	ago	3 week	dans 3 semaines
+fr-CA	length	1329 week	1 329 semaines
+fr-CA	number	2015845309880235	2 015 845 309 880 235
+fr-CA	decimal	376618946.81	376 618 946,81
+fr-CA	compact	-6086036076784	-6,1 T
+fr-CA	words	-6086036076784	-6,1 billions
+fr-CA	percent	12.5	12,5 %
+fr-CA	money	53432465.41 SEK	53 432 465,41 SEK
+fr-CA	narrow	53432465.41 SEK	53 432 465,41 kr
+fr-CA	code	53432465.41 SEK	53 432 465,41 SEK
+fr-CA	ago	2 month	dans 2 mois
+fr-CA	length	61 month	61 mois
+fr-CA	number	856	856
+fr-CA	decimal	122766716.68	122 766 716,68
+fr-CA	compact	-81021742045044	-81 T
+fr-CA	words	-81021742045044	-81 billions
+fr-CA	percent	6.9	6,9 %
+fr-CA	money	-25887.66 BRL	-25 887,66 R$
+fr-CA	narrow	-25887.66 BRL	-25 887,66 R$
+fr-CA	code	-25887.66 BRL	-25 887,66 BRL
+fr-CA	ago	-38 second	il y a 38 secondes
+fr-CA	length	392 second	392 secondes
+fr-CA	number	-4807543	-4 807 543
+fr-CA	decimal	2965259525.44	2 965 259 525,44
+fr-CA	compact	80853178339	81 G
+fr-CA	words	80853178339	81 milliards
+fr-CA	percent	0.1	0,1 %
+fr-CA	money	738.14 KWD	738,140 KWD
+fr-CA	narrow	738.14 KWD	738,140 KWD
+fr-CA	code	738.14 KWD	738,140 KWD
+fr-CA	ago	-4 hour	il y a 4 heures
+fr-CA	length	678 hour	678 heures
+fr-CA	number	1363133	1 363 133
+fr-CA	decimal	22047107.53	22 047 107,53
+fr-CA	compact	114	114
+fr-CA	words	114	114
+fr-CA	percent	16.4	16,4 %
+fr-CA	money	75352487.90 CNY	75 352 487,90 CN¥
+fr-CA	narrow	75352487.90 CNY	75 352 487,90 ¥
+fr-CA	code	75352487.90 CNY	75 352 487,90 CNY
+fr-CA	ago	-2 week	il y a 2 semaines
+fr-CA	length	160 week	160 semaines
+fr-CA	number	677872112	677 872 112
+fr-CA	decimal	312425.06	312 425,06
+fr-CA	compact	479584	480 k
+fr-CA	words	479584	480 mille
+fr-CA	percent	-2.9	-2,9 %
+fr-CA	money	333438146.51 KWD	333 438 146,510 KWD
+fr-CA	narrow	333438146.51 KWD	333 438 146,510 KWD
+fr-CA	code	333438146.51 KWD	333 438 146,510 KWD
+fr-CA	ago	-6 day	il y a 6 jours
+fr-CA	length	612 day	612 jours
+fr-CA	day	-2	avant-hier
+fr-CA	day	-1	hier
+fr-CA	day	0	aujourd’hui
+fr-CA	day	1	demain
+fr-CA	day	2	après-demain
+fr-CA	and	Laval	Laval
+fr-CA	or	Laval	Laval
+fr-CA	and	Laval|Gatineau	Laval et Gatineau
+fr-CA	or	Laval|Gatineau	Laval ou Gatineau
+fr-CA	and	Laval|Gatineau|Québec	Laval, Gatineau et Québec
+fr-CA	or	Laval|Gatineau|Québec	Laval, Gatineau ou Québec
+fr-CA	and	Laval|Iberville	Laval et Iberville
+fr-CA	or	Laval|Iberville	Laval ou Iberville
+fr-CA	and	Laval|Oka	Laval et Oka
+fr-CA	or	Laval|Oka	Laval ou Oka
+fr-CA	and	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo et Hijos
+fr-CA	or	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo ou Hijos
+fr-CH	number	3	3
+fr-CH	decimal	185697.91	185'697,91
+fr-CH	compact	117104284210	117 Md
+fr-CH	words	117104284210	117 milliards
+fr-CH	percent	0.5	0,5%
+fr-CH	money	248252.59 CLP	248'253 $CL
+fr-CH	narrow	248252.59 CLP	248'253 $
+fr-CH	code	248252.59 CLP	248'253 CLP
+fr-CH	ago	-29 minute	il y a 29 minutes
+fr-CH	length	2966 minute	2'966 minutes
+fr-CH	number	110235	110'235
+fr-CH	decimal	1955691855.68	1'955'691'855,68
+fr-CH	compact	3173629171757	3,2 Bn
+fr-CH	words	3173629171757	3,2 billions
+fr-CH	percent	0.8	0,8%
+fr-CH	money	28.02 CAD	28.02 $CA
+fr-CH	narrow	28.02 CAD	28.02 $
+fr-CH	code	28.02 CAD	28.02 CAD
+fr-CH	ago	-74 year	il y a 74 ans
+fr-CH	length	1680 year	1'680 ans
+fr-CH	number	264173198067	264'173'198'067
+fr-CH	decimal	236357.74	236'357,74
+fr-CH	compact	55472900	55 M
+fr-CH	words	55472900	55 millions
+fr-CH	percent	0.1	0,1%
+fr-CH	money	40.15 CAD	40.15 $CA
+fr-CH	narrow	40.15 CAD	40.15 $
+fr-CH	code	40.15 CAD	40.15 CAD
+fr-CH	ago	-3 month	il y a 3 mois
+fr-CH	length	2368 month	2'368 mois
+fr-CH	number	856254758	856'254'758
+fr-CH	decimal	10215589.19	10'215'589,19
+fr-CH	compact	88747	89 k
+fr-CH	words	88747	89 mille
+fr-CH	percent	107.8	107,8%
+fr-CH	money	7.57 KWD	7.570 KWD
+fr-CH	narrow	7.57 KWD	7.570 KWD
+fr-CH	code	7.57 KWD	7.570 KWD
+fr-CH	ago	21 minute	dans 21 minutes
+fr-CH	length	1776 minute	1'776 minutes
+fr-CH	number	157654397	157'654'397
+fr-CH	decimal	198222.38	198'222,38
+fr-CH	compact	5586834335353	5,6 Bn
+fr-CH	words	5586834335353	5,6 billions
+fr-CH	percent	31.8	31,8%
+fr-CH	money	22.78 ARS	22.78 $AR
+fr-CH	narrow	22.78 ARS	22.78 $
+fr-CH	code	22.78 ARS	22.78 ARS
+fr-CH	ago	-36 second	il y a 36 secondes
+fr-CH	length	1502 second	1'502 secondes
+fr-CH	number	1	1
+fr-CH	decimal	29454689.17	29'454'689,17
+fr-CH	compact	23302616202	23 Md
+fr-CH	words	23302616202	23 milliards
+fr-CH	percent	-62.8	-62,8%
+fr-CH	money	63288972.28 CAD	63'288'972.28 $CA
+fr-CH	narrow	63288972.28 CAD	63'288'972.28 $
+fr-CH	code	63288972.28 CAD	63'288'972.28 CAD
+fr-CH	ago	-2 week	il y a 2 semaines
+fr-CH	length	720 week	720 semaines
+fr-CH	day	-2	avant-hier
+fr-CH	day	-1	hier
+fr-CH	day	0	aujourd’hui
+fr-CH	day	1	demain
+fr-CH	day	2	après-demain
+fr-CH	and	Laval	Laval
+fr-CH	or	Laval	Laval
+fr-CH	and	Laval|Gatineau	Laval et Gatineau
+fr-CH	or	Laval|Gatineau	Laval ou Gatineau
+fr-CH	and	Laval|Gatineau|Québec	Laval, Gatineau et Québec
+fr-CH	or	Laval|Gatineau|Québec	Laval, Gatineau ou Québec
+fr-CH	and	Laval|Iberville	Laval et Iberville
+fr-CH	or	Laval|Iberville	Laval ou Iberville
+fr-CH	and	Laval|Oka	Laval et Oka
+fr-CH	or	Laval|Oka	Laval ou Oka
+fr-CH	and	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo et Hijos
+fr-CH	or	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo ou Hijos
+pt-BR	number	-200512	-200.512
+pt-BR	decimal	68112861.33	68.112.861,33
+pt-BR	compact	65740534	66 mi
+pt-BR	words	65740534	66 milhões
+pt-BR	percent	0.7	0,7%
+pt-BR	money	1054783.40 CNY	CN¥ 1.054.783,40
+pt-BR	narrow	1054783.40 CNY	¥ 1.054.783,40
+pt-BR	code	1054783.40 CNY	CNY 1.054.783,40
+pt-BR	ago	-12 hour	há 12 horas
+pt-BR	length	2802 hour	2.802 horas
+pt-BR	number	692	692
+pt-BR	decimal	191.29	191,29
+pt-BR	compact	-7	-7
+pt-BR	words	-7	-7
+pt-BR	percent	4.6	4,6%
+pt-BR	money	-23.29 JPY	-JP¥ 23
+pt-BR	narrow	-23.29 JPY	-¥ 23
+pt-BR	code	-23.29 JPY	-JPY 23
+pt-BR	ago	-2 week	há 2 semanas
+pt-BR	length	1684 week	1.684 semanas
+pt-BR	number	2545651	2.545.651
+pt-BR	decimal	27622.87	27.622,87
+pt-BR	compact	2511519306222	2,5 tri
+pt-BR	words	2511519306222	2,5 trilhões
+pt-BR	percent	87.9	87,9%
+pt-BR	money	1747438.95 SEK	SEK 1.747.438,95
+pt-BR	narrow	1747438.95 SEK	kr 1.747.438,95
+pt-BR	code	1747438.95 SEK	SEK 1.747.438,95
+pt-BR	ago	-57 minute	há 57 minutos
+pt-BR	length	2916 minute	2.916 minutos
+pt-BR	number	-16130029873125	-16.130.029.873.125
+pt-BR	decimal	-694485.88	-694.485,88
+pt-BR	compact	38229960688	38 bi
+pt-BR	words	38229960688	38 bilhões
+pt-BR	percent	3.3	3,3%
+pt-BR	money	6.13 INR	₹ 6,13
+pt-BR	narrow	6.13 INR	₹ 6,13
+pt-BR	code	6.13 INR	INR 6,13
+pt-BR	ago	-27 year	há 27 anos
+pt-BR	length	2447 year	2.447 anos
+pt-BR	number	9585314	9.585.314
+pt-BR	decimal	1330653.57	1.330.653,57
+pt-BR	compact	-166	-166
+pt-BR	words	-166	-166
+pt-BR	percent	2.1	2,1%
+pt-BR	money	40.03 XOF	F CFA 40
+pt-BR	narrow	40.03 XOF	F CFA 40
+pt-BR	code	40.03 XOF	XOF 40
+pt-BR	ago	19 hour	em 19 horas
+pt-BR	length	2581 hour	2.581 horas
+pt-BR	number	5883863246002193	5.883.863.246.002.193
+pt-BR	decimal	26907344044.19	26.907.344.044,19
+pt-BR	compact	-138045450706336	-138 tri
+pt-BR	words	-138045450706336	-138 trilhões
+pt-BR	percent	-16.0	-16%
+pt-BR	money	45.63 XOF	F CFA 46
+pt-BR	narrow	45.63 XOF	F CFA 46
+pt-BR	code	45.63 XOF	XOF 46
+pt-BR	ago	2 week	em 2 semanas
+pt-BR	length	128 week	128 semanas
+pt-BR	day	-2	anteontem
+pt-BR	day	-1	ontem
+pt-BR	day	0	hoje
+pt-BR	day	1	amanhã
+pt-BR	day	2	depois de amanhã
+pt-BR	and	Laval	Laval
+pt-BR	or	Laval	Laval
+pt-BR	and	Laval|Gatineau	Laval e Gatineau
+pt-BR	or	Laval|Gatineau	Laval ou Gatineau
+pt-BR	and	Laval|Gatineau|Québec	Laval, Gatineau e Québec
+pt-BR	or	Laval|Gatineau|Québec	Laval, Gatineau ou Québec
+pt-BR	and	Laval|Iberville	Laval e Iberville
+pt-BR	or	Laval|Iberville	Laval ou Iberville
+pt-BR	and	Laval|Oka	Laval e Oka
+pt-BR	or	Laval|Oka	Laval ou Oka
+pt-BR	and	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo e Hijos
+pt-BR	or	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo ou Hijos
+pt-PT	number	5460503393814932	5 460 503 393 814 932
+pt-PT	decimal	382804.67	382 804,67
+pt-PT	compact	452	452
+pt-PT	words	452	452
+pt-PT	percent	135.8	135,8%
+pt-PT	money	9824.28 MXN	9824,28 MX$
+pt-PT	narrow	9824.28 MXN	9824,28 $
+pt-PT	code	9824.28 MXN	9824,28 MXN
+pt-PT	ago	-4 day	há 4 dias
+pt-PT	length	2393 day	2393 dias
+pt-PT	number	39350654	39 350 654
+pt-PT	decimal	402.56	402,56
+pt-PT	compact	44157793785333	44 Bi
+pt-PT	words	44157793785333	44 biliões
+pt-PT	percent	954.1	954,1%
+pt-PT	money	1.69 EUR	1,69 €
+pt-PT	narrow	1.69 EUR	1,69 €
+pt-PT	code	1.69 EUR	1,69 EUR
+pt-PT	ago	-14 hour	há 14 horas
+pt-PT	length	2377 hour	2377 horas
+pt-PT	number	1719821	1 719 821
+pt-PT	decimal	11.86	11,86
+pt-PT	compact	3	3
+pt-PT	words	3	3
+pt-PT	percent	59.6	59,6%
+pt-PT	money	-58527.78 CNY	-58 527,78 CN¥
+pt-PT	narrow	-58527.78 CNY	-58 527,78 ¥
+pt-PT	code	-58527.78 CNY	-58 527,78 CNY
+pt-PT	ago	45 minute	dentro de 45 minutos
+pt-PT	length	144 minute	144 minutos
+pt-PT	number	1	1
+pt-PT	decimal	-2524.21	-2524,21
+pt-PT	compact	787880822140027	788 Bi
+pt-PT	words	787880822140027	788 biliões
+pt-PT	percent	783.5	783,5%
+pt-PT	money	570575.23 AUD	570 575,23 AU$
+pt-PT	narrow	570575.23 AUD	570 575,23 $
+pt-PT	code	570575.23 AUD	570 575,23 AUD
+pt-PT	ago	-2 hour	há 2 horas
+pt-PT	length	2353 hour	2353 horas
+pt-PT	number	9495490	9 495 490
+pt-PT	decimal	-466724596.08	-466 724 596,08
+pt-PT	compact	11768112241942	12 Bi
+pt-PT	words	11768112241942	12 biliões
+pt-PT	percent	988.9	988,9%
+pt-PT	money	9904.84 BRL	9904,84 R$
+pt-PT	narrow	9904.84 BRL	9904,84 R$
+pt-PT	code	9904.84 BRL	9904,84 BRL
+pt-PT	ago	-9 month	há 9 meses
+pt-PT	length	1613 month	1613 meses
+pt-PT	number	7248155	7 248 155
+pt-PT	decimal	-1.65	-1,65
+pt-PT	compact	1856234343	1,9 mM
+pt-PT	words	1856234343	1,9 mil milhões
+pt-PT	percent	0.3	0,3%
+pt-PT	money	11.75 CLP	12 CLP
+pt-PT	narrow	11.75 CLP	12 $
+pt-PT	code	11.75 CLP	12 CLP
+pt-PT	ago	-10 month	há 10 meses
+pt-PT	length	409 month	409 meses
+pt-PT	day	-2	anteontem
+pt-PT	day	-1	ontem
+pt-PT	day	0	hoje
+pt-PT	day	1	amanhã
+pt-PT	day	2	depois de amanhã
+pt-PT	and	Laval	Laval
+pt-PT	or	Laval	Laval
+pt-PT	and	Laval|Gatineau	Laval e Gatineau
+pt-PT	or	Laval|Gatineau	Laval ou Gatineau
+pt-PT	and	Laval|Gatineau|Québec	Laval, Gatineau e Québec
+pt-PT	or	Laval|Gatineau|Québec	Laval, Gatineau ou Québec
+pt-PT	and	Laval|Iberville	Laval e Iberville
+pt-PT	or	Laval|Iberville	Laval ou Iberville
+pt-PT	and	Laval|Oka	Laval e Oka
+pt-PT	or	Laval|Oka	Laval ou Oka
+pt-PT	and	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo e Hijos
+pt-PT	or	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo ou Hijos
+es	number	-10407797727204	-10.407.797.727.204
+es	decimal	695797092545.73	695.797.092.545,73
+es	compact	-103	-103
+es	words	-103	-103
+es	percent	0.4	0,4 %
+es	money	1.17 KWD	1,170 KWD
+es	narrow	1.17 KWD	1,170 KWD
+es	code	1.17 KWD	1,170 KWD
+es	ago	-19 second	hace 19 segundos
+es	length	1441 second	1441 segundos
+es	number	7554950743	7.554.950.743
+es	decimal	1801632.66	1.801.632,66
+es	compact	16642746	17 M
+es	words	16642746	17 millones
+es	percent	377.3	377,3 %
+es	money	-15813.55 EUR	-15.813,55 €
+es	narrow	-15813.55 EUR	-15.813,55 €
+es	code	-15813.55 EUR	-15.813,55 EUR
+es	ago	59 minute	dentro de 59 minutos
+es	length	1292 minute	1292 minutos
+es	number	206	206
+es	decimal	-6134983.28	-6.134.983,28
+es	compact	1150497855663	1,2 B
+es	words	1150497855663	1,2 billones
+es	percent	395.5	395,5 %
+es	money	454070.40 SEK	454.070,40 SEK
+es	narrow	454070.40 SEK	454.070,40 kr
+es	code	454070.40 SEK	454.070,40 SEK
+es	ago	-6 minute	hace 6 minutos
+es	length	2370 minute	2370 minutos
+es	number	-2819	-2819
+es	decimal	11170775.02	11.170.775,02
+es	compact	271011249258167	271 B
+es	words	271011249258167	271 billones
+es	percent	15.0	15 %
+es	money	-13.44 AUD	-13,44 AUD
+es	narrow	-13.44 AUD	-13,44 $
+es	code	-13.44 AUD	-13,44 AUD
+es	ago	-7 minute	hace 7 minutos
+es	length	385 minute	385 minutos
+es	number	-1403601	-1.403.601
+es	decimal	2120.95	2120,95
+es	compact	1	1
+es	words	1	1
+es	percent	-79.7	-79,7 %
+es	money	218811.97 AUD	218.811,97 AUD
+es	narrow	218811.97 AUD	218.811,97 $
+es	code	218811.97 AUD	218.811,97 AUD
+es	ago	25 second	dentro de 25 segundos
+es	length	1093 second	1093 segundos
+es	number	20995998	20.995.998
+es	decimal	26.76	26,76
+es	compact	-405328202066	-405 mil M
+es	words	-405328202066	-405 mil millones
+es	percent	75.6	75,6 %
+es	money	5.54 SEK	5,54 SEK
+es	narrow	5.54 SEK	5,54 kr
+es	code	5.54 SEK	5,54 SEK
+es	ago	36 minute	dentro de 36 minutos
+es	length	1051 minute	1051 minutos
+es	day	-2	anteayer
+es	day	-1	ayer
+es	day	0	hoy
+es	day	1	mañana
+es	day	2	pasado mañana
+es	and	Laval	Laval
+es	or	Laval	Laval
+es	and	Laval|Gatineau	Laval y Gatineau
+es	or	Laval|Gatineau	Laval o Gatineau
+es	and	Laval|Gatineau|Québec	Laval, Gatineau y Québec
+es	or	Laval|Gatineau|Québec	Laval, Gatineau o Québec
+es	and	Laval|Iberville	Laval e Iberville
+es	or	Laval|Iberville	Laval o Iberville
+es	and	Laval|Oka	Laval y Oka
+es	or	Laval|Oka	Laval u Oka
+es	and	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo e Hijos
+es	or	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo o Hijos
+es-419	number	16018304555446	16,018,304,555,446
+es-419	decimal	809329.36	809,329.36
+es-419	compact	23233492460	23 mil M
+es-419	words	23233492460	23 mil millones
+es-419	percent	0.9	0.9%
+es-419	money	27749261.85 BRL	BRL 27,749,261.85
+es-419	narrow	27749261.85 BRL	R$27,749,261.85
+es-419	code	27749261.85 BRL	BRL 27,749,261.85
+es-419	ago	5 month	dentro de 5 meses
+es-419	length	2624 month	2,624 meses
+es-419	number	2389152906076462	2,389,152,906,076,462
+es-419	decimal	1.74	1.74
+es-419	compact	591420448742058	591 B
+es-419	words	591420448742058	591 billones
+es-419	percent	1.1	1.1%
+es-419	money	1814110.32 XOF	XOF 1,814,110
+es-419	narrow	1814110.32 XOF	XOF 1,814,110
+es-419	code	1814110.32 XOF	XOF 1,814,110
+es-419	ago	-2 month	hace 2 meses
+es-419	length	2877 month	2,877 meses
+es-419	number	-1985179	-1,985,179
+es-419	decimal	-461125774.16	-461,125,774.16
+es-419	compact	73605536	74 M
+es-419	words	73605536	74 millones
+es-419	percent	194.9	194.9%
+es-419	money	-25552610.85 CHF	-CHF 25,552,610.85
+es-419	narrow	-25552610.85 CHF	-CHF 25,552,610.85
+es-419	code	-25552610.85 CHF	-CHF 25,552,610.85
+es-419	ago	5 month	dentro de 5 meses
+es-419	length	1666 month	1,666 meses
+es-419	number	-6	-6
+es-419	decimal	-160411.05	-160,411.05
+es-419	compact	198306413333	198 mil M
+es-419	words	198306413333	198 mil millones
+es-419	percent	686.5	686.5%
+es-419	money	241.96 CHF	CHF 241.96
+es-419	narrow	241.96 CHF	CHF 241.96
+es-419	code	241.96 CHF	CHF 241.96
+es-419	ago	-6 day	hace 6 días
+es-419	length	2468 day	2,468 días
+es-419	number	4020245487181870	4,020,245,487,181,870
+es-419	decimal	-18023.37	-18,023.37
+es-419	compact	319640074794967	320 B
+es-419	words	319640074794967	320 billones
+es-419	percent	-0.8	-0.8%
+es-419	money	908101902.97 CHF	CHF 908,101,902.97
+es-419	narrow	908101902.97 CHF	CHF 908,101,902.97
+es-419	code	908101902.97 CHF	CHF 908,101,902.97
+es-419	ago	-8 second	hace 8 segundos
+es-419	length	2283 second	2,283 segundos
+es-419	number	-286517	-286,517
+es-419	decimal	-4.71	-4.71
+es-419	compact	38233566	38 M
+es-419	words	38233566	38 millones
+es-419	percent	12.2	12.2%
+es-419	money	1.83 GBP	GBP 1.83
+es-419	narrow	1.83 GBP	£1.83
+es-419	code	1.83 GBP	GBP 1.83
+es-419	ago	-6 month	hace 6 meses
+es-419	length	2300 month	2,300 meses
+es-419	day	-2	anteayer
+es-419	day	-1	ayer
+es-419	day	0	hoy
+es-419	day	1	mañana
+es-419	day	2	pasado mañana
+es-419	and	Laval	Laval
+es-419	or	Laval	Laval
+es-419	and	Laval|Gatineau	Laval y Gatineau
+es-419	or	Laval|Gatineau	Laval o Gatineau
+es-419	and	Laval|Gatineau|Québec	Laval, Gatineau y Québec
+es-419	or	Laval|Gatineau|Québec	Laval, Gatineau o Québec
+es-419	and	Laval|Iberville	Laval e Iberville
+es-419	or	Laval|Iberville	Laval o Iberville
+es-419	and	Laval|Oka	Laval y Oka
+es-419	or	Laval|Oka	Laval u Oka
+es-419	and	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo e Hijos
+es-419	or	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo o Hijos
+es-MX	number	37	37
+es-MX	decimal	1014.74	1,014.74
+es-MX	compact	-201742972	-202 M
+es-MX	words	-201742972	-202 millones
+es-MX	percent	998.6	998.6%
+es-MX	money	4096805.02 EUR	EUR 4,096,805.02
+es-MX	narrow	4096805.02 EUR	€4,096,805.02
+es-MX	code	4096805.02 EUR	EUR 4,096,805.02
+es-MX	ago	3 month	en 3 meses
+es-MX	length	2963 month	2,963 meses
+es-MX	number	953553	953,553
+es-MX	decimal	713760634535.23	713,760,634,535.23
+es-MX	compact	2130996	2.1 M
+es-MX	words	2130996	2.1 millones
+es-MX	percent	0.3	0.3%
+es-MX	money	8802047.46 CNY	CNY 8,802,047.46
+es-MX	narrow	8802047.46 CNY	¥8,802,047.46
+es-MX	code	8802047.46 CNY	CNY 8,802,047.46
+es-MX	ago	-3 year	hace 3 años
+es-MX	length	2719 year	2,719 años
+es-MX	number	-3848063437321512	-3,848,063,437,321,512
+es-MX	decimal	922970211.72	922,970,211.72
+es-MX	compact	58333	58 k
+es-MX	words	58333	58 mil
+es-MX	percent	-10.0	-10%
+es-MX	money	22.89 GBP	GBP 22.89
+es-MX	narrow	22.89 GBP	£22.89
+es-MX	code	22.89 GBP	GBP 22.89
+es-MX	ago	2 day	dentro de 2 días
+es-MX	length	2679 day	2,679 días
+es-MX	number	-152789791978	-152,789,791,978
+es-MX	decimal	-41140744134.23	-41,140,744,134.23
+es-MX	compact	9728	9.7 k
+es-MX	words	9728	9.7 mil
+es-MX	percent	-1.5	-1.5%
+es-MX	money	-18178186.16 CAD	-CAD 18,178,186.16
+es-MX	narrow	-18178186.16 CAD	-$18,178,186.16
+es-MX	code	-18178186.16 CAD	-CAD 18,178,186.16
+es-MX	ago	-4 day	hace 4 días
+es-MX	length	1463 day	1,463 días
+es-MX	number	303237761494	303,237,761,494
+es-MX	decimal	21546183258.15	21,546,183,258.15
+es-MX	compact	-71765456	-72 M
+es-MX	words	-71765456	-72 millones
+es-MX	percent	2.9	2.9%
+es-MX	money	7685191.49 SEK	SEK 7,685,191.49
+es-MX	narrow	7685191.49 SEK	kr 7,685,191.49
+es-MX	code	7685191.49 SEK	SEK 7,685,191.49
+es-MX	ago	-3 month	hace 3 meses
+es-MX	length	2432 month	2,432 meses
+es-MX	number	358	358
+es-MX	decimal	871.48	871.48
+es-MX	compact	-56988250802039	-57 B
+es-MX	words	-56988250802039	-57 billones
+es-MX	percent	217.8	217.8%
+es-MX	money	222150083.63 KWD	KWD 222,150,083.630
+es-MX	narrow	222150083.63 KWD	KWD 222,150,083.630
+es-MX	code	222150083.63 KWD	KWD 222,150,083.630
+es-MX	ago	11 hour	dentro de 11 horas
+es-MX	length	2727 hour	2,727 horas
+es-MX	day	-2	anteayer
+es-MX	day	-1	ayer
+es-MX	day	0	hoy
+es-MX	day	1	mañana
+es-MX	day	2	pasado mañana
+es-MX	and	Laval	Laval
+es-MX	or	Laval	Laval
+es-MX	and	Laval|Gatineau	Laval y Gatineau
+es-MX	or	Laval|Gatineau	Laval o Gatineau
+es-MX	and	Laval|Gatineau|Québec	Laval, Gatineau y Québec
+es-MX	or	Laval|Gatineau|Québec	Laval, Gatineau o Québec
+es-MX	and	Laval|Iberville	Laval e Iberville
+es-MX	or	Laval|Iberville	Laval o Iberville
+es-MX	and	Laval|Oka	Laval y Oka
+es-MX	or	Laval|Oka	Laval u Oka
+es-MX	and	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo e Hijos
+es-MX	or	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo o Hijos
+es-AR	number	1159	1.159
+es-AR	decimal	7539.32	7.539,32
+es-AR	compact	7178	7,2 K
+es-AR	words	7178	7,2 mil
+es-AR	percent	178.9	178,9%
+es-AR	money	-28.30 CLP	-CLP 28
+es-AR	narrow	-28.30 CLP	-$ 28
+es-AR	code	-28.30 CLP	-CLP 28
+es-AR	ago	-5 day	hace 5 días
+es-AR	length	1813 day	1.813 días
+es-AR	number	225437	225.437
+es-AR	decimal	592316.38	592.316,38
+es-AR	compact	30686487439	31 mil M
+es-AR	words	30686487439	31 mil millones
+es-AR	percent	12.5	12,5%
+es-AR	money	3.65 USD	US$ 3,65
+es-AR	narrow	3.65 USD	$ 3,65
+es-AR	code	3.65 USD	USD 3,65
+es-AR	ago	-17 hour	hace 17 horas
+es-AR	length	360 hour	360 horas
+es-AR	number	7733038857525	7.733.038.857.525
+es-AR	decimal	-348.03	-348,03
+es-AR	compact	134213	134 k
+es-AR	words	134213	134 mil
+es-AR	percent	8.6	8,6%
+es-AR	money	5.96 MXN	MXN 5,96
+es-AR	narrow	5.96 MXN	$ 5,96
+es-AR	code	5.96 MXN	MXN 5,96
+es-AR	ago	21 hour	dentro de 21 horas
+es-AR	length	188 hour	188 horas
+es-AR	number	194996145942633	194.996.145.942.633
+es-AR	decimal	244278862516.13	244.278.862.516,13
+es-AR	compact	323815806	324 M
+es-AR	words	323815806	324 millones
+es-AR	percent	256.6	256,6%
+es-AR	money	-0.87 BRL	-BRL 0,87
+es-AR	narrow	-0.87 BRL	-R$ 0,87
+es-AR	code	-0.87 BRL	-BRL 0,87
+es-AR	ago	9 second	dentro de 9 segundos
+es-AR	length	1640 second	1.640 segundos
+es-AR	number	77899261636680	77.899.261.636.680
+es-AR	decimal	110795747.51	110.795.747,51
+es-AR	compact	606484	606 k
+es-AR	words	606484	606 mil
+es-AR	percent	66.9	66,9%
+es-AR	money	162706.25 MXN	MXN 162.706,25
+es-AR	narrow	162706.25 MXN	$ 162.706,25
+es-AR	code	162706.25 MXN	MXN 162.706,25
+es-AR	ago	-13 hour	hace 13 horas
+es-AR	length	1570 hour	1.570 horas
+es-AR	number	37927255	37.927.255
+es-AR	decimal	237998477.23	237.998.477,23
+es-AR	compact	1631071	1,6 M
+es-AR	words	1631071	1,6 millones
+es-AR	percent	0.6	0,6%
+es-AR	money	254.86 CLP	CLP 255
+es-AR	narrow	254.86 CLP	$ 255
+es-AR	code	254.86 CLP	CLP 255
+es-AR	ago	3 week	dentro de 3 semanas
+es-AR	length	641 week	641 semanas
+es-AR	day	-2	anteayer
+es-AR	day	-1	ayer
+es-AR	day	0	hoy
+es-AR	day	1	mañana
+es-AR	day	2	pasado mañana
+es-AR	and	Laval	Laval
+es-AR	or	Laval	Laval
+es-AR	and	Laval|Gatineau	Laval y Gatineau
+es-AR	or	Laval|Gatineau	Laval o Gatineau
+es-AR	and	Laval|Gatineau|Québec	Laval, Gatineau y Québec
+es-AR	or	Laval|Gatineau|Québec	Laval, Gatineau o Québec
+es-AR	and	Laval|Iberville	Laval e Iberville
+es-AR	or	Laval|Iberville	Laval o Iberville
+es-AR	and	Laval|Oka	Laval y Oka
+es-AR	or	Laval|Oka	Laval u Oka
+es-AR	and	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo e Hijos
+es-AR	or	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo o Hijos
+es-CO	number	107459071106	107.459.071.106
+es-CO	decimal	2.07	2,07
+es-CO	compact	4	4
+es-CO	words	4	4
+es-CO	percent	53.1	53,1%
+es-CO	money	3756982.79 USD	US$ 3.756.982,79
+es-CO	narrow	3756982.79 USD	$ 3.756.982,79
+es-CO	code	3756982.79 USD	USD 3.756.982,79
+es-CO	ago	41 minute	dentro de 41 minutos
+es-CO	length	77 minute	77 minutos
+es-CO	number	277707909602192	277.707.909.602.192
+es-CO	decimal	277761969387.49	277.761.969.387,49
+es-CO	compact	16	16
+es-CO	words	16	16
+es-CO	percent	388.5	388,5%
+es-CO	money	1073241.24 USD	US$ 1.073.241,24
+es-CO	narrow	1073241.24 USD	$ 1.073.241,24
+es-CO	code	1073241.24 USD	USD 1.073.241,24
+es-CO	ago	-11 hour	hace 11 horas
+es-CO	length	1985 hour	1.985 horas
+es-CO	number	47873	47.873
+es-CO	decimal	460587.51	460.587,51
+es-CO	compact	1929	1,9 K
+es-CO	words	1929	1,9 mil
+es-CO	percent	25.1	25,1%
+es-CO	money	-572016.42 INR	-INR 572.016,42
+es-CO	narrow	-572016.42 INR	-₹ 572.016,42
+es-CO	code	-572016.42 INR	-INR 572.016,42
+es-CO	ago	14 hour	dentro de 14 horas
+es-CO	length	2281 hour	2.281 horas
+es-CO	number	1	1
+es-CO	decimal	144191238.76	144.191.238,76
+es-CO	compact	3628	3,6 K
+es-CO	words	3628	3,6 mil
+es-CO	percent	-61.1	-61,1%
+es-CO	money	285358629.50 GBP	GBP 285.358.629,50
+es-CO	narrow	285358629.50 GBP	£ 285.358.629,50
+es-CO	code	285358629.50 GBP	GBP 285.358.629,50
+es-CO	ago	-1 week	hace 1 semana
+es-CO	length	1285 week	1.285 semanas
+es-CO	number	3	3
+es-CO	decimal	125589.18	125.589,18
+es-CO	compact	-10	-10
+es-CO	words	-10	-10
+es-CO	percent	-128.6	-128,6%
+es-CO	money	901079.24 SEK	SEK 901.079,24
+es-CO	narrow	901079.24 SEK	kr 901.079,24
+es-CO	code	901079.24 SEK	SEK 901.079,24
+es-CO	ago	23 minute	dentro de 23 minutos
+es-CO	length	1751 minute	1.751 minutos
+es-CO	number	225	225
+es-CO	decimal	-776614.22	-776.614,22
+es-CO	compact	-5	-5
+es-CO	words	-5	-5
+es-CO	percent	30.1	30,1%
+es-CO	money	11.32 XOF	XOF 11
+es-CO	narrow	11.32 XOF	XOF 11
+es-CO	code	11.32 XOF	XOF 11
+es-CO	ago	17 hour	dentro de 17 horas
+es-CO	length	174 hour	174 horas
+es-CO	day	-2	anteayer
+es-CO	day	-1	ayer
+es-CO	day	0	hoy
+es-CO	day	1	mañana
+es-CO	day	2	pasado mañana
+es-CO	and	Laval	Laval
+es-CO	or	Laval	Laval
+es-CO	and	Laval|Gatineau	Laval y Gatineau
+es-CO	or	Laval|Gatineau	Laval o Gatineau
+es-CO	and	Laval|Gatineau|Québec	Laval, Gatineau y Québec
+es-CO	or	Laval|Gatineau|Québec	Laval, Gatineau o Québec
+es-CO	and	Laval|Iberville	Laval e Iberville
+es-CO	or	Laval|Iberville	Laval o Iberville
+es-CO	and	Laval|Oka	Laval y Oka
+es-CO	or	Laval|Oka	Laval u Oka
+es-CO	and	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo e Hijos
+es-CO	or	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo o Hijos
+es-CL	number	412955772662	412.955.772.662
+es-CL	decimal	5453.94	5.453,94
+es-CL	compact	228767405156	229 mil M
+es-CL	words	228767405156	229 mil millones
+es-CL	percent	163.8	163,8%
+es-CL	money	-4502240.82 EUR	EUR-4.502.240,82
+es-CL	narrow	-4502240.82 EUR	€-4.502.240,82
+es-CL	code	-4502240.82 EUR	EUR-4.502.240,82
+es-CL	ago	-3 minute	hace 3 minutos
+es-CL	length	190 minute	190 minutos
+es-CL	number	688158005	688.158.005
+es-CL	decimal	385455455602.08	385.455.455.602,08
+es-CL	compact	12129051	12 M
+es-CL	words	12129051	12 millones
+es-CL	percent	6.7	6,7%
+es-CL	money	3717.79 GBP	GBP 3.717,79
+es-CL	narrow	3717.79 GBP	£3.717,79
+es-CL	code	3717.79 GBP	GBP 3.717,79
+es-CL	ago	8 month	dentro de 8 meses
+es-CL	length	1980 month	1.980 meses
+es-CL	number	5308917	5.308.917
+es-CL	decimal	-208851.73	-208.851,73
+es-CL	compact	309	309
+es-CL	words	309	309
+es-CL	percent	375.9	375,9%
+es-CL	money	13080070.52 CAD	CAD 13.080.070,52
+es-CL	narrow	13080070.52 CAD	$13.080.070,52
+es-CL	code	13080070.52 CAD	CAD 13.080.070,52
+es-CL	ago	21 second	dentro de 21 segundos
+es-CL	length	993 second	993 segundos
+es-CL	number	93524563	93.524.563
+es-CL	decimal	-675.29	-675,29
+es-CL	compact	61	61
+es-CL	words	61	61
+es-CL	percent	32.8	32,8%
+es-CL	money	-572691952.55 ARS	ARS-572.691.952,55
+es-CL	narrow	-572691952.55 ARS	$-572.691.952,55
+es-CL	code	-572691952.55 ARS	ARS-572.691.952,55
+es-CL	ago	-21 hour	hace 21 horas
+es-CL	length	34 hour	34 horas
+es-CL	number	336	336
+es-CL	decimal	-500487160.53	-500.487.160,53
+es-CL	compact	802753447	803 M
+es-CL	words	802753447	803 millones
+es-CL	percent	580.6	580,6%
+es-CL	money	24.38 JPY	JPY 24
+es-CL	narrow	24.38 JPY	¥24
+es-CL	code	24.38 JPY	JPY 24
+es-CL	ago	-4 month	hace 4 meses
+es-CL	length	1600 month	1.600 meses
+es-CL	number	124942970086	124.942.970.086
+es-CL	decimal	34509150374.74	34.509.150.374,74
+es-CL	compact	10	10
+es-CL	words	10	10
+es-CL	percent	12.4	12,4%
+es-CL	money	188632717.21 BRL	BRL 188.632.717,21
+es-CL	narrow	188632717.21 BRL	R$188.632.717,21
+es-CL	code	188632717.21 BRL	BRL 188.632.717,21
+es-CL	ago	2 week	dentro de 2 semanas
+es-CL	length	808 week	808 semanas
+es-CL	day	-2	anteayer
+es-CL	day	-1	ayer
+es-CL	day	0	hoy
+es-CL	day	1	mañana
+es-CL	day	2	pasado mañana
+es-CL	and	Laval	Laval
+es-CL	or	Laval	Laval
+es-CL	and	Laval|Gatineau	Laval y Gatineau
+es-CL	or	Laval|Gatineau	Laval o Gatineau
+es-CL	and	Laval|Gatineau|Québec	Laval, Gatineau y Québec
+es-CL	or	Laval|Gatineau|Québec	Laval, Gatineau o Québec
+es-CL	and	Laval|Iberville	Laval e Iberville
+es-CL	or	Laval|Iberville	Laval o Iberville
+es-CL	and	Laval|Oka	Laval y Oka
+es-CL	or	Laval|Oka	Laval u Oka
+es-CL	and	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo e Hijos
+es-CL	or	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo o Hijos
+es-US	number	19001	19,001
+es-US	decimal	546637028273.88	546,637,028,273.88
+es-US	compact	8	8
+es-US	words	8	8
+es-US	percent	200.3	200.3%
+es-US	money	190.74 CHF	CHF 190.74
+es-US	narrow	190.74 CHF	CHF 190.74
+es-US	code	190.74 CHF	CHF 190.74
+es-US	ago	-1 week	hace 1 semana
+es-US	length	108 week	108 semanas
+es-US	number	59190294	59,190,294
+es-US	decimal	40669078.54	40,669,078.54
+es-US	compact	34716	35 K
+es-US	words	34716	35 mil
+es-US	percent	-0.2	-0.2%
+es-US	money	84.50 KWD	KWD 84.500
+es-US	narrow	84.50 KWD	KWD 84.500
+es-US	code	84.50 KWD	KWD 84.500
+es-US	ago	52 year	dentro de 52 años
+es-US	length	928 year	928 años
+es-US	number	5	5
+es-US	decimal	63796763.51	63,796,763.51
+es-US	compact	214745674102672	215 B
+es-US	words	214745674102672	215 billones
+es-US	percent	-517.8	-517.8%
+es-US	money	99.36 GBP	GBP 99.36
+es-US	narrow	99.36 GBP	£99.36
+es-US	code	99.36 GBP	GBP 99.36
+es-US	ago	3 week	dentro de 3 semanas
+es-US	length	43 week	43 semanas
+es-US	number	14	14
+es-US	decimal	167799690400.25	167,799,690,400.25
+es-US	compact	307841991653	308 mil M
+es-US	words	307841991653	308 mil millones
+es-US	percent	-53.0	-53%
+es-US	money	301861.38 JPY	¥301,861
+es-US	narrow	301861.38 JPY	¥301,861
+es-US	code	301861.38 JPY	JPY 301,861
+es-US	ago	5 day	dentro de 5 días
+es-US	length	1134 day	1,134 días
+es-US	number	6545998938	6,545,998,938
+es-US	decimal	707.43	707.43
+es-US	compact	80427617712	80 mil M
+es-US	words	80427617712	80 mil millones
+es-US	percent	-5.5	-5.5%
+es-US	money	343782.17 SEK	SEK 343,782.17
+es-US	narrow	343782.17 SEK	kr 343,782.17
+es-US	code	343782.17 SEK	SEK 343,782.17
+es-US	ago	-3 week	hace 3 semanas
+es-US	length	1142 week	1,142 semanas
+es-US	number	249159	249,159
+es-US	decimal	1818455231.30	1,818,455,231.30
+es-US	compact	39448	39 K
+es-US	words	39448	39 mil
+es-US	percent	0.6	0.6%
+es-US	money	28.11 KWD	KWD 28.110
+es-US	narrow	28.11 KWD	KWD 28.110
+es-US	code	28.11 KWD	KWD 28.110
+es-US	ago	-5 day	hace 5 días
+es-US	length	1450 day	1,450 días
+es-US	day	-2	anteayer
+es-US	day	-1	ayer
+es-US	day	0	hoy
+es-US	day	1	mañana
+es-US	day	2	pasado mañana
+es-US	and	Laval	Laval
+es-US	or	Laval	Laval
+es-US	and	Laval|Gatineau	Laval y Gatineau
+es-US	or	Laval|Gatineau	Laval o Gatineau
+es-US	and	Laval|Gatineau|Québec	Laval, Gatineau y Québec
+es-US	or	Laval|Gatineau|Québec	Laval, Gatineau o Québec
+es-US	and	Laval|Iberville	Laval e Iberville
+es-US	or	Laval|Iberville	Laval o Iberville
+es-US	and	Laval|Oka	Laval y Oka
+es-US	or	Laval|Oka	Laval u Oka
+es-US	and	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo e Hijos
+es-US	or	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo o Hijos
+de	number	14689642152	14.689.642.152
+de	decimal	6949.14	6.949,14
+de	compact	15820773698	16 Mrd.
+de	words	15820773698	16 Milliarden
+de	percent	61.0	61 %
+de	money	2489.37 CLP	2.489 CLP
+de	narrow	2489.37 CLP	2.489 $
+de	code	2489.37 CLP	2.489 CLP
+de	ago	17 second	in 17 Sekunden
+de	length	275 second	275 Sekunden
+de	number	1506746	1.506.746
+de	decimal	3070026545.46	3.070.026.545,46
+de	compact	165080360	165 Mio.
+de	words	165080360	165 Millionen
+de	percent	-0.3	-0,3 %
+de	money	2072973.05 BRL	2.072.973,05 R$
+de	narrow	2072973.05 BRL	2.072.973,05 R$
+de	code	2072973.05 BRL	2.072.973,05 BRL
+de	ago	5 month	in 5 Monaten
+de	length	1240 month	1.240 Monate
+de	number	2763243	2.763.243
+de	decimal	248329521559.99	248.329.521.559,99
+de	compact	-7359124753	-7,4 Mrd.
+de	words	-7359124753	-7,4 Milliarden
+de	percent	-270.4	-270,4 %
+de	money	-3067.47 KWD	-3.067,470 KWD
+de	narrow	-3067.47 KWD	-3.067,470 KWD
+de	code	-3067.47 KWD	-3.067,470 KWD
+de	ago	-2 week	vor 2 Wochen
+de	length	1304 week	1.304 Wochen
+de	number	2	2
+de	decimal	133314086.36	133.314.086,36
+de	compact	140845	140.845
+de	words	140845	141 Tausend
+de	percent	887.9	887,9 %
+de	money	2376.57 JPY	2.377 ¥
+de	narrow	2376.57 JPY	2.377 ¥
+de	code	2376.57 JPY	2.377 JPY
+de	ago	-18 hour	vor 18 Stunden
+de	length	1079 hour	1.079 Stunden
+de	number	18	18
+de	decimal	324585087540.53	324.585.087.540,53
+de	compact	10090	10.090
+de	words	10090	10 Tausend
+de	percent	-5.7	-5,7 %
+de	money	229157986.37 ARS	229.157.986,37 ARS
+de	narrow	229157986.37 ARS	229.157.986,37 $
+de	code	229157986.37 ARS	229.157.986,37 ARS
+de	ago	-42 second	vor 42 Sekunden
+de	length	2390 second	2.390 Sekunden
+de	number	12964675142156	12.964.675.142.156
+de	decimal	23.42	23,42
+de	compact	78380514587	78 Mrd.
+de	words	78380514587	78 Milliarden
+de	percent	1.7	1,7 %
+de	money	220.93 XOF	221 F CFA
+de	narrow	220.93 XOF	221 F CFA
+de	code	220.93 XOF	221 XOF
+de	ago	20 minute	in 20 Minuten
+de	length	2328 minute	2.328 Minuten
+de	day	-2	vorgestern
+de	day	-1	gestern
+de	day	0	heute
+de	day	1	morgen
+de	day	2	übermorgen
+de	and	Laval	Laval
+de	or	Laval	Laval
+de	and	Laval|Gatineau	Laval und Gatineau
+de	or	Laval|Gatineau	Laval oder Gatineau
+de	and	Laval|Gatineau|Québec	Laval, Gatineau und Québec
+de	or	Laval|Gatineau|Québec	Laval, Gatineau oder Québec
+de	and	Laval|Iberville	Laval und Iberville
+de	or	Laval|Iberville	Laval oder Iberville
+de	and	Laval|Oka	Laval und Oka
+de	or	Laval|Oka	Laval oder Oka
+de	and	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo und Hijos
+de	or	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo oder Hijos
+de-AT	number	17423642	17 423 642
+de-AT	decimal	560.61	560,61
+de-AT	compact	-2390793654	-2,4 Mrd.
+de-AT	words	-2390793654	-2,4 Milliarden
+de-AT	percent	3.9	3,9 %
+de-AT	money	-4608.62 XOF	-F CFA 4.609
+de-AT	narrow	-4608.62 XOF	-F CFA 4.609
+de-AT	code	-4608.62 XOF	-XOF 4.609
+de-AT	ago	3 week	in 3 Wochen
+de-AT	length	1101 week	1 101 Wochen
+de-AT	number	81601221071897	81 601 221 071 897
+de-AT	decimal	1092.58	1 092,58
+de-AT	compact	35379082	35 Mio.
+de-AT	words	35379082	35 Millionen
+de-AT	percent	85.3	85,3 %
+de-AT	money	2288.92 XOF	F CFA 2.289
+de-AT	narrow	2288.92 XOF	F CFA 2.289
+de-AT	code	2288.92 XOF	XOF 2.289
+de-AT	ago	-1 week	vor 1 Woche
+de-AT	length	2788 week	2 788 Wochen
+de-AT	number	-2746993	-2 746 993
+de-AT	decimal	5.98	5,98
+de-AT	compact	12444998	12 Mio.
+de-AT	words	12444998	12 Millionen
+de-AT	percent	462.3	462,3 %
+de-AT	money	1361.92 CAD	CA$ 1.361,92
+de-AT	narrow	1361.92 CAD	$ 1.361,92
+de-AT	code	1361.92 CAD	CAD 1.361,92
+de-AT	ago	34 minute	in 34 Minuten
+de-AT	length	601 minute	601 Minuten
+de-AT	number	9433	9 433
+de-AT	decimal	7556275470.18	7 556 275 470,18
+de-AT	compact	-1498486951895	-1,5 Bio.
+de-AT	words	-1498486951895	-1,5 Billionen
+de-AT	percent	-0.8	-0,8 %
+de-AT	money	175.28 CNY	CN¥ 175,28
+de-AT	narrow	175.28 CNY	¥ 175,28
+de-AT	code	175.28 CNY	CNY 175,28
+de-AT	ago	15 year	in 15 Jahren
+de-AT	length	168 year	168 Jahre
+de-AT	number	696265480596021	696 265 480 596 021
+de-AT	decimal	-31888106764.58	-31 888 106 764,58
+de-AT	compact	200185634320	200 Mrd.
+de-AT	words	200185634320	200 Milliarden
+de-AT	percent	527.6	527,6 %
+de-AT	money	9.11 JPY	¥ 9
+de-AT	narrow	9.11 JPY	¥ 9
+de-AT	code	9.11 JPY	JPY 9
+de-AT	ago	-9 second	vor 9 Sekunden
+de-AT	length	1797 second	1 797 Sekunden
+de-AT	number	14934655705919	14 934 655 705 919
+de-AT	decimal	-7767547354.78	-7 767 547 354,78
+de-AT	compact	-28250147	-28 Mio.
+de-AT	words	-28250147	-28 Millionen
+de-AT	percent	468.0	468 %
+de-AT	money	7591.07 AUD	AU$ 7.591,07
+de-AT	narrow	7591.07 AUD	$ 7.591,07
+de-AT	code	7591.07 AUD	AUD 7.591,07
+de-AT	ago	-32 minute	vor 32 Minuten
+de-AT	length	1999 minute	1 999 Minuten
+de-AT	day	-2	vorgestern
+de-AT	day	-1	gestern
+de-AT	day	0	heute
+de-AT	day	1	morgen
+de-AT	day	2	übermorgen
+de-AT	and	Laval	Laval
+de-AT	or	Laval	Laval
+de-AT	and	Laval|Gatineau	Laval und Gatineau
+de-AT	or	Laval|Gatineau	Laval oder Gatineau
+de-AT	and	Laval|Gatineau|Québec	Laval, Gatineau und Québec
+de-AT	or	Laval|Gatineau|Québec	Laval, Gatineau oder Québec
+de-AT	and	Laval|Iberville	Laval und Iberville
+de-AT	or	Laval|Iberville	Laval oder Iberville
+de-AT	and	Laval|Oka	Laval und Oka
+de-AT	or	Laval|Oka	Laval oder Oka
+de-AT	and	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo und Hijos
+de-AT	or	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo oder Hijos
+de-CH	number	-1594	-1'594
+de-CH	decimal	171.34	171.34
+de-CH	compact	25650536	26 Mio.
+de-CH	words	25650536	26 Millionen
+de-CH	percent	4.9	4.9%
+de-CH	money	244753098.00 USD	$ 244'753'098.00
+de-CH	narrow	244753098.00 USD	$ 244'753'098.00
+de-CH	code	244753098.00 USD	USD 244'753'098.00
+de-CH	ago	2 day	in 2 Tagen
+de-CH	length	2997 day	2'997 Tage
+de-CH	number	38018	38'018
+de-CH	decimal	-49411845519.75	-49'411'845'519.75
+de-CH	compact	2762387118215	2.8 Bio.
+de-CH	words	2762387118215	2.8 Billionen
+de-CH	percent	192.6	192.6%
+de-CH	money	-51690.19 CNY	CN¥-51'690.19
+de-CH	narrow	-51690.19 CNY	¥-51'690.19
+de-CH	code	-51690.19 CNY	CNY-51'690.19
+de-CH	ago	-5 month	vor 5 Monaten
+de-CH	length	1049 month	1'049 Monate
+de-CH	number	163064858656	163'064'858'656
+de-CH	decimal	669.50	669.50
+de-CH	compact	543740	543'740
+de-CH	words	543740	544 Tausend
+de-CH	percent	4.3	4.3%
+de-CH	money	-1146059.62 BRL	R$-1'146'059.62
+de-CH	narrow	-1146059.62 BRL	R$-1'146'059.62
+de-CH	code	-1146059.62 BRL	BRL-1'146'059.62
+de-CH	ago	-53 minute	vor 53 Minuten
+de-CH	length	765 minute	765 Minuten
+de-CH	number	-3267025071	-3'267'025'071
+de-CH	decimal	3313.08	3'313.08
+de-CH	compact	-18390024330351	-18 Bio.
+de-CH	words	-18390024330351	-18 Billionen
+de-CH	percent	-10.3	-10.3%
+de-CH	money	243267.25 INR	₹ 243'267.25
+de-CH	narrow	243267.25 INR	₹ 243'267.25
+de-CH	code	243267.25 INR	INR 243'267.25
+de-CH	ago	-1 week	vor 1 Woche
+de-CH	length	2073 week	2'073 Wochen
+de-CH	number	-21	-21
+de-CH	decimal	-413907.65	-413'907.65
+de-CH	compact	-108853992025	-109 Mrd.
+de-CH	words	-108853992025	-109 Milliarden
+de-CH	percent	-506.0	-506%
+de-CH	money	8117893.33 INR	₹ 8'117'893.33
+de-CH	narrow	8117893.33 INR	₹ 8'117'893.33
+de-CH	code	8117893.33 INR	INR 8'117'893.33
+de-CH	ago	9 month	in 9 Monaten
+de-CH	length	2813 month	2'813 Monate
+de-CH	number	120759148661	120'759'148'661
+de-CH	decimal	3020200.66	3'020'200.66
+de-CH	compact	137	137
+de-CH	words	137	137
+de-CH	percent	1.3	1.3%
+de-CH	money	6436.12 USD	$ 6'436.12
+de-CH	narrow	6436.12 USD	$ 6'436.12
+de-CH	code	6436.12 USD	USD 6'436.12
+de-CH	ago	2 day	in 2 Tagen
+de-CH	length	2198 day	2'198 Tage
+de-CH	day	-2	vorgestern
+de-CH	day	-1	gestern
+de-CH	day	0	heute
+de-CH	day	1	morgen
+de-CH	day	2	übermorgen
+de-CH	and	Laval	Laval
+de-CH	or	Laval	Laval
+de-CH	and	Laval|Gatineau	Laval und Gatineau
+de-CH	or	Laval|Gatineau	Laval oder Gatineau
+de-CH	and	Laval|Gatineau|Québec	Laval, Gatineau und Québec
+de-CH	or	Laval|Gatineau|Québec	Laval, Gatineau oder Québec
+de-CH	and	Laval|Iberville	Laval und Iberville
+de-CH	or	Laval|Iberville	Laval oder Iberville
+de-CH	and	Laval|Oka	Laval und Oka
+de-CH	or	Laval|Oka	Laval oder Oka
+de-CH	and	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo und Hijos
+de-CH	or	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo oder Hijos
+it	number	-449	-449
+it	decimal	-8.82	-8,82
+it	compact	-2	-2
+it	words	-2	-2
+it	percent	0.5	0,5%
+it	money	39.81 MXN	39,81 MXN
+it	narrow	39.81 MXN	39,81 $
+it	code	39.81 MXN	39,81 MXN
+it	ago	1 week	tra 1 settimana
+it	length	2519 week	2519 settimane
+it	number	137111	137.111
+it	decimal	-328.09	-328,09
+it	compact	33404382	33 Mln
+it	words	33404382	33 milioni
+it	percent	0.4	0,4%
+it	money	156.24 JPY	156 JPY
+it	narrow	156.24 JPY	156 ¥
+it	code	156.24 JPY	156 JPY
+it	ago	17 hour	tra 17 ore
+it	length	721 hour	721 ore
+it	number	-236	-236
+it	decimal	7574.31	7574,31
+it	compact	11022826	11 Mln
+it	words	11022826	11 milioni
+it	percent	1.7	1,7%
+it	money	10016230.28 KWD	10.016.230,280 KWD
+it	narrow	10016230.28 KWD	10.016.230,280 KWD
+it	code	10016230.28 KWD	10.016.230,280 KWD
+it	ago	43 second	tra 43 secondi
+it	length	1982 second	1982 secondi
+it	number	51739817710553	51.739.817.710.553
+it	decimal	155.05	155,05
+it	compact	370927029229	371 Mld
+it	words	370927029229	371 miliardi
+it	percent	0.2	0,2%
+it	money	7.74 BRL	7,74 BRL
+it	narrow	7.74 BRL	7,74 R$
+it	code	7.74 BRL	7,74 BRL
+it	ago	10 second	tra 10 secondi
+it	length	2404 second	2404 secondi
+it	number	102161594544	102.161.594.544
+it	decimal	448286.14	448.286,14
+it	compact	103174756447	103 Mld
+it	words	103174756447	103 miliardi
+it	percent	-9.2	-9,2%
+it	money	36.21 AUD	36,21 A$
+it	narrow	36.21 AUD	36,21 $
+it	code	36.21 AUD	36,21 AUD
+it	ago	-7 minute	7 minuti fa
+it	length	2886 minute	2886 minuti
+it	number	1	1
+it	decimal	279.77	279,77
+it	compact	4819662	4,8 Mln
+it	words	4819662	4,8 milioni
+it	percent	191.3	191,3%
+it	money	13867.98 GBP	13.867,98 £
+it	narrow	13867.98 GBP	13.867,98 £
+it	code	13867.98 GBP	13.867,98 GBP
+it	ago	14 second	tra 14 secondi
+it	length	6 second	6 secondi
+it	day	-2	l’altro ieri
+it	day	-1	ieri
+it	day	0	oggi
+it	day	1	domani
+it	day	2	dopodomani
+it	and	Laval	Laval
+it	or	Laval	Laval
+it	and	Laval|Gatineau	Laval e Gatineau
+it	or	Laval|Gatineau	Laval o Gatineau
+it	and	Laval|Gatineau|Québec	Laval, Gatineau e Québec
+it	or	Laval|Gatineau|Québec	Laval, Gatineau o Québec
+it	and	Laval|Iberville	Laval e Iberville
+it	or	Laval|Iberville	Laval o Iberville
+it	and	Laval|Oka	Laval e Oka
+it	or	Laval|Oka	Laval o Oka
+it	and	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo e Hijos
+it	or	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo o Hijos
+it-CH	number	1101	1101
+it-CH	decimal	205342151.25	205'342'151.25
+it-CH	compact	958656910618289	959 Bln
+it-CH	words	958656910618289	959 mila miliardi
+it-CH	percent	2.0	2%
+it-CH	money	3735.89 KWD	KWD 3735.890
+it-CH	narrow	3735.89 KWD	KWD 3735.890
+it-CH	code	3735.89 KWD	KWD 3735.890
+it-CH	ago	-4 month	4 mesi fa
+it-CH	length	2986 month	2986 mesi
+it-CH	number	799449	799'449
+it-CH	decimal	-6975.93	-6975.93
+it-CH	compact	9	9
+it-CH	words	9	9
+it-CH	percent	0.5	0.5%
+it-CH	money	-225.13 MXN	MXN-225.13
+it-CH	narrow	-225.13 MXN	$-225.13
+it-CH	code	-225.13 MXN	MXN-225.13
+it-CH	ago	18 hour	tra 18 ore
+it-CH	length	270 hour	270 ore
+it-CH	number	320280627	320'280'627
+it-CH	decimal	-1405519600.86	-1'405'519'600.86
+it-CH	compact	2876121	2.9 Mln
+it-CH	words	2876121	2.9 milioni
+it-CH	percent	12.4	12.4%
+it-CH	money	524.65 MXN	MXN 524.65
+it-CH	narrow	524.65 MXN	$ 524.65
+it-CH	code	524.65 MXN	MXN 524.65
+it-CH	ago	-29 minute	29 minuti fa
+it-CH	length	2864 minute	2864 minuti
+it-CH	number	9474427691399834	9'474'427'691'399'834
+it-CH	decimal	9986.63	9986.63
+it-CH	compact	13646545506	14 Mld
+it-CH	words	13646545506	14 miliardi
+it-CH	percent	8.9	8.9%
+it-CH	money	2207.90 CHF	CHF 2207.90
+it-CH	narrow	2207.90 CHF	CHF 2207.90
+it-CH	code	2207.90 CHF	CHF 2207.90
+it-CH	ago	8 month	tra 8 mesi
+it-CH	length	2269 month	2269 mesi
+it-CH	number	-393693662912	-393'693'662'912
+it-CH	decimal	-104.77	-104.77
+it-CH	compact	2472417729	2.5 Mld
+it-CH	words	2472417729	2.5 miliardi
+it-CH	percent	2.5	2.5%
+it-CH	money	27878.88 ARS	ARS 27'878.88
+it-CH	narrow	27878.88 ARS	$ 27'878.88
+it-CH	code	27878.88 ARS	ARS 27'878.88
+it-CH	ago	20 hour	tra 20 ore
+it-CH	length	857 hour	857 ore
+it-CH	number	-5849661758	-5'849'661'758
+it-CH	decimal	1494751681.25	1'494'751'681.25
+it-CH	compact	204283	204K
+it-CH	words	204283	204 mila
+it-CH	percent	0.4	0.4%
+it-CH	money	6123.77 CAD	CA$ 6123.77
+it-CH	narrow	6123.77 CAD	$ 6123.77
+it-CH	code	6123.77 CAD	CAD 6123.77
+it-CH	ago	55 second	tra 55 secondi
+it-CH	length	2457 second	2457 secondi
+it-CH	day	-2	l’altro ieri
+it-CH	day	-1	ieri
+it-CH	day	0	oggi
+it-CH	day	1	domani
+it-CH	day	2	dopodomani
+it-CH	and	Laval	Laval
+it-CH	or	Laval	Laval
+it-CH	and	Laval|Gatineau	Laval e Gatineau
+it-CH	or	Laval|Gatineau	Laval o Gatineau
+it-CH	and	Laval|Gatineau|Québec	Laval, Gatineau e Québec
+it-CH	or	Laval|Gatineau|Québec	Laval, Gatineau o Québec
+it-CH	and	Laval|Iberville	Laval e Iberville
+it-CH	or	Laval|Iberville	Laval o Iberville
+it-CH	and	Laval|Oka	Laval e Oka
+it-CH	or	Laval|Oka	Laval o Oka
+it-CH	and	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo e Hijos
+it-CH	or	a|b|c|Hull|Hielo|Hijos	a, b, c, Hull, Hielo o Hijos

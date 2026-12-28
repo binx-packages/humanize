@@ -1,0 +1,83 @@
+/*
+  money_test.bx: amounts and their currency.
+*/
+
+import humanize
+import wording.{spaces}
+
+let NB = spaces.NO_BREAK
+
+fn test_the_languages() {
+  let cases = {
+    "en": ["$12.50", "CA$1,234.50", "-€3.00"],
+    "en-CA": ["US$12.50", "$1,234.50", "-€3.00"],
+    "fr-CA": ["12,50 $ US", "1 234,50 $", "-3,00 €"],
+    "fr": ["12,50 $US", "1 234,50 $CA", "-3,00 €"],
+    "pt-BR": ["US$ 12,50", "CA$ 1.234,50", "-€ 3,00"],
+    "pt-PT": ["12,50 US$", "1234,50 CA$", "-3,00 €"],
+    "es": ["12,50 US$", "1234,50 CAD", "-3,00 €"],
+    "es-MX": ["USD 12.50", "CAD 1,234.50", "-EUR 3.00"],
+    "de": ["12,50 $", "1.234,50 CA$", "-3,00 €"],
+    "de-CH": ["$ 12.50", "CA$ 1'234.50", "EUR-3.00"],
+    "it": ["12,50 USD", "1234,50 CA$", "-3,00 €"],
+  }
+  for code in cases.keys() {
+    let h = (humanize.locale(code) ?? humanize.ENGLISH).plain_spaces()
+    assert_eq([code, h.money(12.50, "USD"), h.money(1234.50, "CAD"), h.money(-3, "EUR")].join(" | "), "{code} | {(cases[code] ?? []).join(" | ")}")
+  }
+}
+
+fn test_the_home_of_the_user() {
+  assert_eq(humanize.language("fr-CA").money(12.50, "CAD"), "12,50{NB}$")
+  assert_eq(humanize.language("en-CA").money(12.50, "CAD"), "$12.50")
+  assert_eq(humanize.language("pt-BR").money(12.50, "BRL"), "R${NB}12,50")
+  assert_eq(humanize.money(12.50, "CHF"), "CHF{NB}12.50")
+}
+
+fn test_the_decimals_are_those_of_the_currency() {
+  assert_eq(humanize.money(1500, "JPY"), "¥1,500")
+  assert_eq(humanize.money(0.005, "USD"), "$0.01")
+  assert_eq(humanize.money(-0.001, "USD"), "$0.00")
+  assert_eq(humanize.money(1.2345, "KWD").replace(NB, " "), "KWD 1.235")
+  assert_eq(humanize.language("en").decimals(0).money(12.50, "USD"), "$13")
+  assert_eq(humanize.language("en").decimals(4).money(12.50, "USD"), "$12.5000")
+}
+
+fn test_cents() {
+  assert_eq(humanize.cents(1250, "USD"), "$12.50")
+  assert_eq(humanize.cents(-5, "USD"), "-$0.05")
+  assert_eq(humanize.cents(1250, "JPY"), "¥1,250")
+  assert_eq(humanize.cents(1250, "KWD").replace(NB, " "), "KWD 1.250")
+  assert_eq(humanize.language("en").decimals(1).cents(1250, "USD"), "$12.5")
+
+  // People write pesos without cents, and banks count them.
+  assert_eq(humanize.language("es-CO").plain_spaces().cents(1_250_000, "COP"), "$ 12.500,00")
+}
+
+fn test_settings() {
+  let en = humanize.language("en-CA")
+  assert_eq(en.drop_zero_cents().money(12, "CAD"), "$12")
+  assert_eq(en.drop_zero_cents().money(12.50, "CAD"), "$12.50")
+  assert_eq(en.symbol("code").money(12.50, "CAD"), "CAD{NB}12.50")
+  assert_eq(en.symbol("narrow").money(12.50, "USD"), "$12.50")
+  assert_eq(en.symbol("symbol").money(12.50, "USD"), "US$12.50")
+  assert_eq(en.signed().money(12.50, "CAD"), "+$12.50")
+  assert_eq(humanize.language("fr-CA").plain_spaces().symbol("code").money(12.50, "CAD"), "12,50 CAD")
+}
+
+fn test_compact_money() {
+  let en = humanize.language("en")
+  assert_eq(en.compact_money(1_234_567, "USD"), "$1.2M")
+  assert_eq(en.compact_money(-950, "USD"), "-$950")
+  assert_eq(humanize.language("fr-CA").plain_spaces().compact_money(1_234_567, "CAD"), "1,2 M $")
+  assert_eq(humanize.language("pt-BR").plain_spaces().compact_money(1_234_567, "BRL"), "R$ 1,2 mi")
+}
+
+// A currency that arrives while the program runs.
+fn test_a_code_that_arrives() -> ! {
+  assert_eq(humanize.money(5, humanize.Currency.from("CAD")), "CA$5.00")
+  match humanize.Currency.from("XYZ") {
+    ok(c) -> panic("XYZ is {c.text()}")
+    err(e) -> assert(e.message.starts_with("Currency must be one of AED, "), e.message)
+  }
+}

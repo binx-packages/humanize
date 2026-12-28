@@ -1,0 +1,561 @@
+# Written by tools/compare/carbon with Carbon 3.17 and PHP 8.5.14.
+en	ago	1791095845	2734425039	29 years ago
+en	ahead	1791095845	2734425039	29 years from now
+en	parts3	1791095845	2734425039	29 years 10 months 3 weeks
+en	all	1791095845	2734425039	29 years 10 months 3 weeks 3 hours 53 minutes 14 seconds
+en	joined	1791095845	2734425039	29 years, 10 months and 3 weeks
+en	short	1791095845	2734425039	29yrs ago
+en	before	1791095845	2734425039	29 years before
+en	ago	1293770123	1540951788	7 years ago
+en	ahead	1293770123	1540951788	7 years from now
+en	parts3	1293770123	1540951788	7 years 9 months 4 weeks
+en	all	1293770123	1540951788	7 years 9 months 4 weeks 1 day 21 hours 34 minutes 25 seconds
+en	joined	1293770123	1540951788	7 years, 9 months and 4 weeks
+en	short	1293770123	1540951788	7yrs ago
+en	before	1293770123	1540951788	7 years before
+en	ago	491263	491277	14 seconds ago
+en	ahead	491263	491277	14 seconds from now
+en	parts3	491263	491277	14 seconds
+en	all	491263	491277	14 seconds
+en	joined	491263	491277	14 seconds
+en	short	491263	491277	14s ago
+en	before	491263	491277	14 seconds before
+en	ago	1298508491	2278821217	31 years ago
+en	ahead	1298508491	2278821217	31 years from now
+en	parts3	1298508491	2278821217	31 years 3 weeks 2 days
+en	all	1298508491	2278821217	31 years 3 weeks 2 days 5 hours 5 minutes 26 seconds
+en	joined	1298508491	2278821217	31 years, 3 weeks and 2 days
+en	short	1298508491	2278821217	31yrs ago
+en	before	1298508491	2278821217	31 years before
+en	ago	630311759	630311892	2 minutes ago
+en	ahead	630311759	630311892	2 minutes from now
+en	parts3	630311759	630311892	2 minutes 13 seconds
+en	all	630311759	630311892	2 minutes 13 seconds
+en	joined	630311759	630311892	2 minutes and 13 seconds
+en	short	630311759	630311892	2m ago
+en	before	630311759	630311892	2 minutes before
+en	ago	396591248	396594956	1 hour ago
+en	ahead	396591248	396594956	1 hour from now
+en	parts3	396591248	396594956	1 hour 1 minute 48 seconds
+en	all	396591248	396594956	1 hour 1 minute 48 seconds
+en	joined	396591248	396594956	1 hour, 1 minute and 48 seconds
+en	short	396591248	396594956	1h ago
+en	before	396591248	396594956	1 hour before
+en	ago	799981516	799984614	51 minutes ago
+en	ahead	799981516	799984614	51 minutes from now
+en	parts3	799981516	799984614	51 minutes 38 seconds
+en	all	799981516	799984614	51 minutes 38 seconds
+en	joined	799981516	799984614	51 minutes and 38 seconds
+en	short	799981516	799984614	51m ago
+en	before	799981516	799984614	51 minutes before
+en	ago	1484172013	1485237907	1 week ago
+en	ahead	1484172013	1485237907	1 week from now
+en	parts3	1484172013	1485237907	1 week 5 days 8 hours
+en	all	1484172013	1485237907	1 week 5 days 8 hours 4 minutes 54 seconds
+en	joined	1484172013	1485237907	1 week, 5 days and 8 hours
+en	short	1484172013	1485237907	1w ago
+en	before	1484172013	1485237907	1 week before
+en	ago	1704103302	1967040272	8 years ago
+en	ahead	1704103302	1967040272	8 years from now
+en	parts3	1704103302	1967040272	8 years 4 months 6 hours
+en	all	1704103302	1967040272	8 years 4 months 6 hours 2 minutes 50 seconds
+en	joined	1704103302	1967040272	8 years, 4 months and 6 hours
+en	short	1704103302	1967040272	8yrs ago
+en	before	1704103302	1967040272	8 years before
+en	ago	514200241	555580982	1 year ago
+en	ahead	514200241	555580982	1 year from now
+en	parts3	514200241	555580982	1 year 3 months 3 weeks
+en	all	514200241	555580982	1 year 3 months 3 weeks 1 day 22 hours 39 minutes 1 second
+en	joined	514200241	555580982	1 year, 3 months and 3 weeks
+en	short	514200241	555580982	1yr ago
+en	before	514200241	555580982	1 year before
+fr	ago	426749	427408	il y a 10 minutes
+fr	ahead	426749	427408	dans 10 minutes
+fr	parts3	426749	427408	10 minutes 59 secondes
+fr	all	426749	427408	10 minutes 59 secondes
+fr	joined	426749	427408	10 minutes et 59 secondes
+fr	short	426749	427408	il y a 10 min
+fr	before	426749	427408	10 minutes avant
+fr	ago	1142995345	1143047938	il y a 14 heures
+fr	ahead	1142995345	1143047938	dans 14 heures
+fr	parts3	1142995345	1143047938	14 heures 36 minutes 33 secondes
+fr	all	1142995345	1143047938	14 heures 36 minutes 33 secondes
+fr	joined	1142995345	1143047938	14 heures, 36 minutes et 33 secondes
+fr	short	1142995345	1143047938	il y a 14 h
+fr	before	1142995345	1143047938	14 heures avant
+fr	ago	878115723	878125519	il y a 2 heures
+fr	ahead	878115723	878125519	dans 2 heures
+fr	parts3	878115723	878125519	2 heures 43 minutes 16 secondes
+fr	all	878115723	878125519	2 heures 43 minutes 16 secondes
+fr	joined	878115723	878125519	2 heures, 43 minutes et 16 secondes
+fr	short	878115723	878125519	il y a 2 h
+fr	before	878115723	878125519	2 heures avant
+fr	ago	986026652	986026653	il y a 1 seconde
+fr	ahead	986026652	986026653	dans 1 seconde
+fr	parts3	986026652	986026653	1 seconde
+fr	all	986026652	986026653	1 seconde
+fr	joined	986026652	986026653	1 seconde
+fr	short	986026652	986026653	il y a 1 s
+fr	before	986026652	986026653	1 seconde avant
+fr	ago	495290253	496372203	il y a 1 semaine
+fr	ahead	495290253	496372203	dans 1 semaine
+fr	parts3	495290253	496372203	1 semaine 5 jours 12 heures
+fr	all	495290253	496372203	1 semaine 5 jours 12 heures 32 minutes 30 secondes
+fr	joined	495290253	496372203	1 semaine, 5 jours et 12 heures
+fr	short	495290253	496372203	il y a 1 sem.
+fr	before	495290253	496372203	1 semaine avant
+fr	ago	1792310487	1792323513	il y a 3 heures
+fr	ahead	1792310487	1792323513	dans 3 heures
+fr	parts3	1792310487	1792323513	3 heures 37 minutes 6 secondes
+fr	all	1792310487	1792323513	3 heures 37 minutes 6 secondes
+fr	joined	1792310487	1792323513	3 heures, 37 minutes et 6 secondes
+fr	short	1792310487	1792323513	il y a 3 h
+fr	before	1792310487	1792323513	3 heures avant
+fr	ago	599554536	599562057	il y a 2 heures
+fr	ahead	599554536	599562057	dans 2 heures
+fr	parts3	599554536	599562057	2 heures 5 minutes 21 secondes
+fr	all	599554536	599562057	2 heures 5 minutes 21 secondes
+fr	joined	599554536	599562057	2 heures, 5 minutes et 21 secondes
+fr	short	599554536	599562057	il y a 2 h
+fr	before	599554536	599562057	2 heures avant
+fr	ago	602957303	886194415	il y a 8 ans
+fr	ahead	602957303	886194415	dans 8 ans
+fr	parts3	602957303	886194415	8 ans 11 mois 3 semaines
+fr	all	602957303	886194415	8 ans 11 mois 3 semaines 1 jour 4 heures 58 minutes 32 secondes
+fr	joined	602957303	886194415	8 ans, 11 mois et 3 semaines
+fr	short	602957303	886194415	il y a 8 ans
+fr	before	602957303	886194415	8 ans avant
+fr	ago	850839392	860966912	il y a 3 mois
+fr	ahead	850839392	860966912	dans 3 mois
+fr	parts3	850839392	860966912	3 mois 3 semaines 6 jours
+fr	all	850839392	860966912	3 mois 3 semaines 6 jours 5 heures 12 minutes
+fr	joined	850839392	860966912	3 mois, 3 semaines et 6 jours
+fr	short	850839392	860966912	il y a 3 mois
+fr	before	850839392	860966912	3 mois avant
+fr	ago	1639171724	1641949739	il y a 1 mois
+fr	ahead	1639171724	1641949739	dans 1 mois
+fr	parts3	1639171724	1641949739	1 mois 1 jour 3 heures
+fr	all	1639171724	1641949739	1 mois 1 jour 3 heures 40 minutes 15 secondes
+fr	joined	1639171724	1641949739	1 mois, 1 jour et 3 heures
+fr	short	1639171724	1641949739	il y a 1 mois
+fr	before	1639171724	1641949739	1 mois avant
+fr-CA	ago	1647817222	1647817883	il y a 11 minutes
+fr-CA	ahead	1647817222	1647817883	dans 11 minutes
+fr-CA	parts3	1647817222	1647817883	11 minutes 1 seconde
+fr-CA	all	1647817222	1647817883	11 minutes 1 seconde
+fr-CA	joined	1647817222	1647817883	11 minutes et 1 seconde
+fr-CA	short	1647817222	1647817883	il y a 11 min
+fr-CA	before	1647817222	1647817883	11 minutes avant
+fr-CA	ago	398576445	400278225	il y a 2 semaines
+fr-CA	ahead	398576445	400278225	dans 2 semaines
+fr-CA	parts3	398576445	400278225	2 semaines 5 jours 16 heures
+fr-CA	all	398576445	400278225	2 semaines 5 jours 16 heures 43 minutes
+fr-CA	joined	398576445	400278225	2 semaines, 5 jours et 16 heures
+fr-CA	short	398576445	400278225	il y a 2 sem.
+fr-CA	before	398576445	400278225	2 semaines avant
+fr-CA	ago	425448248	502627811	il y a 2 ans
+fr-CA	ahead	425448248	502627811	dans 2 ans
+fr-CA	parts3	425448248	502627811	2 ans 5 mois 1 semaine
+fr-CA	all	425448248	502627811	2 ans 5 mois 1 semaine 2 jours 6 heures 46 minutes 3 secondes
+fr-CA	joined	425448248	502627811	2 ans, 5 mois et 1 semaine
+fr-CA	short	425448248	502627811	il y a 2 ans
+fr-CA	before	425448248	502627811	2 ans avant
+fr-CA	ago	1761158864	1761158869	il y a 5 secondes
+fr-CA	ahead	1761158864	1761158869	dans 5 secondes
+fr-CA	parts3	1761158864	1761158869	5 secondes
+fr-CA	all	1761158864	1761158869	5 secondes
+fr-CA	joined	1761158864	1761158869	5 secondes
+fr-CA	short	1761158864	1761158869	il y a 5 s
+fr-CA	before	1761158864	1761158869	5 secondes avant
+fr-CA	ago	1763119319	1763119321	il y a 2 secondes
+fr-CA	ahead	1763119319	1763119321	dans 2 secondes
+fr-CA	parts3	1763119319	1763119321	2 secondes
+fr-CA	all	1763119319	1763119321	2 secondes
+fr-CA	joined	1763119319	1763119321	2 secondes
+fr-CA	short	1763119319	1763119321	il y a 2 s
+fr-CA	before	1763119319	1763119321	2 secondes avant
+fr-CA	ago	1172740723	1172740756	il y a 33 secondes
+fr-CA	ahead	1172740723	1172740756	dans 33 secondes
+fr-CA	parts3	1172740723	1172740756	33 secondes
+fr-CA	all	1172740723	1172740756	33 secondes
+fr-CA	joined	1172740723	1172740756	33 secondes
+fr-CA	short	1172740723	1172740756	il y a 33 s
+fr-CA	before	1172740723	1172740756	33 secondes avant
+fr-CA	ago	254447594	334483071	il y a 2 ans
+fr-CA	ahead	254447594	334483071	dans 2 ans
+fr-CA	parts3	254447594	334483071	2 ans 6 mois 2 semaines
+fr-CA	all	254447594	334483071	2 ans 6 mois 2 semaines 8 heures 4 minutes 37 secondes
+fr-CA	joined	254447594	334483071	2 ans, 6 mois et 2 semaines
+fr-CA	short	254447594	334483071	il y a 2 ans
+fr-CA	before	254447594	334483071	2 ans avant
+fr-CA	ago	1079896007	1079896014	il y a 7 secondes
+fr-CA	ahead	1079896007	1079896014	dans 7 secondes
+fr-CA	parts3	1079896007	1079896014	7 secondes
+fr-CA	all	1079896007	1079896014	7 secondes
+fr-CA	joined	1079896007	1079896014	7 secondes
+fr-CA	short	1079896007	1079896014	il y a 7 s
+fr-CA	before	1079896007	1079896014	7 secondes avant
+fr-CA	ago	747196998	747203163	il y a 1 heure
+fr-CA	ahead	747196998	747203163	dans 1 heure
+fr-CA	parts3	747196998	747203163	1 heure 42 minutes 45 secondes
+fr-CA	all	747196998	747203163	1 heure 42 minutes 45 secondes
+fr-CA	joined	747196998	747203163	1 heure, 42 minutes et 45 secondes
+fr-CA	short	747196998	747203163	il y a 1 h
+fr-CA	before	747196998	747203163	1 heure avant
+fr-CA	ago	1084732357	1502568293	il y a 13 ans
+fr-CA	ahead	1084732357	1502568293	dans 13 ans
+fr-CA	parts3	1084732357	1502568293	13 ans 2 mois 3 semaines
+fr-CA	all	1084732357	1502568293	13 ans 2 mois 3 semaines 6 jours 1 heure 32 minutes 16 secondes
+fr-CA	joined	1084732357	1502568293	13 ans, 2 mois et 3 semaines
+fr-CA	short	1084732357	1502568293	il y a 13 ans
+fr-CA	before	1084732357	1502568293	13 ans avant
+pt-BR	ago	1768615473	1768678349	há 17 horas
+pt-BR	ahead	1768615473	1768678349	em 17 horas
+pt-BR	parts3	1768615473	1768678349	17 horas 27 minutos 56 segundos
+pt-BR	all	1768615473	1768678349	17 horas 27 minutos 56 segundos
+pt-BR	joined	1768615473	1768678349	17 horas, 27 minutos e 56 segundos
+pt-BR	short	1768615473	1768678349	há 17h
+pt-BR	before	1768615473	1768678349	17 horas antes
+pt-BR	ago	848474627	850160768	há 2 semanas
+pt-BR	ahead	848474627	850160768	em 2 semanas
+pt-BR	parts3	848474627	850160768	2 semanas 5 dias 12 horas
+pt-BR	all	848474627	850160768	2 semanas 5 dias 12 horas 22 minutos 21 segundos
+pt-BR	joined	848474627	850160768	2 semanas, 5 dias e 12 horas
+pt-BR	short	848474627	850160768	há 2sem
+pt-BR	before	848474627	850160768	2 semanas antes
+pt-BR	ago	1243949848	1243950539	há 11 minutos
+pt-BR	ahead	1243949848	1243950539	em 11 minutos
+pt-BR	parts3	1243949848	1243950539	11 minutos 31 segundos
+pt-BR	all	1243949848	1243950539	11 minutos 31 segundos
+pt-BR	joined	1243949848	1243950539	11 minutos e 31 segundos
+pt-BR	short	1243949848	1243950539	há 11min
+pt-BR	before	1243949848	1243950539	11 minutos antes
+pt-BR	ago	610401323	611909694	há 2 semanas
+pt-BR	ahead	610401323	611909694	em 2 semanas
+pt-BR	parts3	610401323	611909694	2 semanas 3 dias 10 horas
+pt-BR	all	610401323	611909694	2 semanas 3 dias 10 horas 59 minutos 31 segundos
+pt-BR	joined	610401323	611909694	2 semanas, 3 dias e 10 horas
+pt-BR	short	610401323	611909694	há 2sem
+pt-BR	before	610401323	611909694	2 semanas antes
+pt-BR	ago	1564310041	1596791166	há 1 ano
+pt-BR	ahead	1564310041	1596791166	em 1 ano
+pt-BR	parts3	1564310041	1596791166	1 ano 1 semana 2 dias
+pt-BR	all	1564310041	1596791166	1 ano 1 semana 2 dias 22 horas 32 minutos 5 segundos
+pt-BR	joined	1564310041	1596791166	1 ano, 1 semana e 2 dias
+pt-BR	short	1564310041	1596791166	há 1a
+pt-BR	before	1564310041	1596791166	1 ano antes
+pt-BR	ago	1771840848	1771840849	há 1 segundo
+pt-BR	ahead	1771840848	1771840849	em 1 segundo
+pt-BR	parts3	1771840848	1771840849	1 segundo
+pt-BR	all	1771840848	1771840849	1 segundo
+pt-BR	joined	1771840848	1771840849	1 segundo
+pt-BR	short	1771840848	1771840849	há 1s
+pt-BR	before	1771840848	1771840849	1 segundo antes
+pt-BR	ago	146764659	152404914	há 2 meses
+pt-BR	ahead	146764659	152404914	em 2 meses
+pt-BR	parts3	146764659	152404914	2 meses 4 dias 6 horas
+pt-BR	all	146764659	152404914	2 meses 4 dias 6 horas 44 minutos 15 segundos
+pt-BR	joined	146764659	152404914	2 meses, 4 dias e 6 horas
+pt-BR	short	146764659	152404914	há 2m
+pt-BR	before	146764659	152404914	2 meses antes
+pt-BR	ago	880188369	1674059098	há 25 anos
+pt-BR	ahead	880188369	1674059098	em 25 anos
+pt-BR	parts3	880188369	1674059098	25 anos 1 mês 3 semanas
+pt-BR	all	880188369	1674059098	25 anos 1 mês 3 semanas 6 dias 7 horas 38 minutos 49 segundos
+pt-BR	joined	880188369	1674059098	25 anos, 1 mês e 3 semanas
+pt-BR	short	880188369	1674059098	há 25a
+pt-BR	before	880188369	1674059098	25 anos antes
+pt-BR	ago	1037408831	1042822489	há 2 meses
+pt-BR	ahead	1037408831	1042822489	em 2 meses
+pt-BR	parts3	1037408831	1042822489	2 meses 1 dia 15 horas
+pt-BR	all	1037408831	1042822489	2 meses 1 dia 15 horas 47 minutos 38 segundos
+pt-BR	joined	1037408831	1042822489	2 meses, 1 dia e 15 horas
+pt-BR	short	1037408831	1042822489	há 2m
+pt-BR	before	1037408831	1042822489	2 meses antes
+pt-BR	ago	1282027545	1282027879	há 5 minutos
+pt-BR	ahead	1282027545	1282027879	em 5 minutos
+pt-BR	parts3	1282027545	1282027879	5 minutos 34 segundos
+pt-BR	all	1282027545	1282027879	5 minutos 34 segundos
+pt-BR	joined	1282027545	1282027879	5 minutos e 34 segundos
+pt-BR	short	1282027545	1282027879	há 5min
+pt-BR	before	1282027545	1282027879	5 minutos antes
+pt	ago	116133089	128824619	há 4 meses
+pt	ahead	116133089	128824619	em 4 meses
+pt	parts3	116133089	128824619	4 meses 3 semanas 3 dias
+pt	all	116133089	128824619	4 meses 3 semanas 3 dias 21 horas 25 minutos 30 segundos
+pt	joined	116133089	128824619	4 meses, 3 semanas e 3 dias
+pt	short	116133089	128824619	há 4m
+pt	before	116133089	128824619	4 meses antes
+pt	ago	954017671	954017679	há 8 segundos
+pt	ahead	954017671	954017679	em 8 segundos
+pt	parts3	954017671	954017679	8 segundos
+pt	all	954017671	954017679	8 segundos
+pt	joined	954017671	954017679	8 segundos
+pt	short	954017671	954017679	há 8s
+pt	before	954017671	954017679	8 segundos antes
+pt	ago	315096729	315107469	há 2 horas
+pt	ahead	315096729	315107469	em 2 horas
+pt	parts3	315096729	315107469	2 horas 59 minutos
+pt	all	315096729	315107469	2 horas 59 minutos
+pt	joined	315096729	315107469	2 horas e 59 minutos
+pt	short	315096729	315107469	há 2h
+pt	before	315096729	315107469	2 horas antes
+pt	ago	215364117	365802806	há 4 anos
+pt	ahead	215364117	365802806	em 4 anos
+pt	parts3	215364117	365802806	4 anos 9 meses 1 semana
+pt	all	215364117	365802806	4 anos 9 meses 1 semana 4 horas 31 minutos 29 segundos
+pt	joined	215364117	365802806	4 anos, 9 meses e 1 semana
+pt	short	215364117	365802806	há 4a
+pt	before	215364117	365802806	4 anos antes
+pt	ago	413056707	413057146	há 7 minutos
+pt	ahead	413056707	413057146	em 7 minutos
+pt	parts3	413056707	413057146	7 minutos 19 segundos
+pt	all	413056707	413057146	7 minutos 19 segundos
+pt	joined	413056707	413057146	7 minutos e 19 segundos
+pt	short	413056707	413057146	há 7min
+pt	before	413056707	413057146	7 minutos antes
+pt	ago	1235985687	1235985698	há 11 segundos
+pt	ahead	1235985687	1235985698	em 11 segundos
+pt	parts3	1235985687	1235985698	11 segundos
+pt	all	1235985687	1235985698	11 segundos
+pt	joined	1235985687	1235985698	11 segundos
+pt	short	1235985687	1235985698	há 11s
+pt	before	1235985687	1235985698	11 segundos antes
+pt	ago	558468452	558521320	há 14 horas
+pt	ahead	558468452	558521320	em 14 horas
+pt	parts3	558468452	558521320	14 horas 41 minutos 8 segundos
+pt	all	558468452	558521320	14 horas 41 minutos 8 segundos
+pt	joined	558468452	558521320	14 horas, 41 minutos e 8 segundos
+pt	short	558468452	558521320	há 14h
+pt	before	558468452	558521320	14 horas antes
+pt	ago	83180453	83180458	há 5 segundos
+pt	ahead	83180453	83180458	em 5 segundos
+pt	parts3	83180453	83180458	5 segundos
+pt	all	83180453	83180458	5 segundos
+pt	joined	83180453	83180458	5 segundos
+pt	short	83180453	83180458	há 5s
+pt	before	83180453	83180458	5 segundos antes
+pt	ago	1115576402	1294123178	há 5 anos
+pt	ahead	1115576402	1294123178	em 5 anos
+pt	parts3	1115576402	1294123178	5 anos 7 meses 3 semanas
+pt	all	1115576402	1294123178	5 anos 7 meses 3 semanas 5 dias 12 horas 19 minutos 36 segundos
+pt	joined	1115576402	1294123178	5 anos, 7 meses e 3 semanas
+pt	short	1115576402	1294123178	há 5a
+pt	before	1115576402	1294123178	5 anos antes
+pt	ago	908935816	1065263330	há 4 anos
+pt	ahead	908935816	1065263330	em 4 anos
+pt	parts3	908935816	1065263330	4 anos 11 meses 1 semana
+pt	all	908935816	1065263330	4 anos 11 meses 1 semana 6 dias 8 horas 18 minutos 34 segundos
+pt	joined	908935816	1065263330	4 anos, 11 meses e 1 semana
+pt	short	908935816	1065263330	há 4a
+pt	before	908935816	1065263330	4 anos antes
+es	ago	1140514210	1140514700	hace 8 minutos
+es	ahead	1140514210	1140514700	en 8 minutos
+es	parts3	1140514210	1140514700	8 minutos 10 segundos
+es	all	1140514210	1140514700	8 minutos 10 segundos
+es	joined	1140514210	1140514700	8 minutos y 10 segundos
+es	short	1140514210	1140514700	hace 8m
+es	before	1140514210	1140514700	8 minutos antes
+es	ago	311290646	311472407	hace 2 días
+es	ahead	311290646	311472407	en 2 días
+es	parts3	311290646	311472407	2 días 2 horas 29 minutos
+es	all	311290646	311472407	2 días 2 horas 29 minutos 21 segundos
+es	joined	311290646	311472407	2 días, 2 horas y 29 minutos
+es	short	311290646	311472407	hace 2d
+es	before	311290646	311472407	2 días antes
+es	ago	229190383	229314322	hace 1 día
+es	ahead	229190383	229314322	en 1 día
+es	parts3	229190383	229314322	1 día 10 horas 25 minutos
+es	all	229190383	229314322	1 día 10 horas 25 minutos 39 segundos
+es	joined	229190383	229314322	1 día, 10 horas y 25 minutos
+es	short	229190383	229314322	hace 1d
+es	before	229190383	229314322	1 día antes
+es	ago	665816344	666151652	hace 3 días
+es	ahead	665816344	666151652	en 3 días
+es	parts3	665816344	666151652	3 días 21 horas 8 minutos
+es	all	665816344	666151652	3 días 21 horas 8 minutos 28 segundos
+es	joined	665816344	666151652	3 días, 21 horas y 8 minutos
+es	short	665816344	666151652	hace 3d
+es	before	665816344	666151652	3 días antes
+es	ago	630194419	1036470199	hace 12 años
+es	ahead	630194419	1036470199	en 12 años
+es	parts3	630194419	1036470199	12 años 10 meses 2 semanas
+es	all	630194419	1036470199	12 años 10 meses 2 semanas 1 día 6 horas 23 minutos
+es	joined	630194419	1036470199	12 años, 10 meses y 2 semanas
+es	short	630194419	1036470199	hace 12 años
+es	before	630194419	1036470199	12 años antes
+es	ago	731048009	731048232	hace 3 minutos
+es	ahead	731048009	731048232	en 3 minutos
+es	parts3	731048009	731048232	3 minutos 43 segundos
+es	all	731048009	731048232	3 minutos 43 segundos
+es	joined	731048009	731048232	3 minutos y 43 segundos
+es	short	731048009	731048232	hace 3m
+es	before	731048009	731048232	3 minutos antes
+es	ago	1205439277	1205439396	hace 1 minuto
+es	ahead	1205439277	1205439396	en 1 minuto
+es	parts3	1205439277	1205439396	1 minuto 59 segundos
+es	all	1205439277	1205439396	1 minuto 59 segundos
+es	joined	1205439277	1205439396	1 minuto y 59 segundos
+es	short	1205439277	1205439396	hace 1m
+es	before	1205439277	1205439396	1 minuto antes
+es	ago	439523032	439586278	hace 17 horas
+es	ahead	439523032	439586278	en 17 horas
+es	parts3	439523032	439586278	17 horas 34 minutos 6 segundos
+es	all	439523032	439586278	17 horas 34 minutos 6 segundos
+es	joined	439523032	439586278	17 horas, 34 minutos y 6 segundos
+es	short	439523032	439586278	hace 17h
+es	before	439523032	439586278	17 horas antes
+es	ago	1778356919	2132715704	hace 11 años
+es	ahead	1778356919	2132715704	en 11 años
+es	parts3	1778356919	2132715704	11 años 2 meses 3 semanas
+es	all	1778356919	2132715704	11 años 2 meses 3 semanas 1 día 8 horas 59 minutos 45 segundos
+es	joined	1778356919	2132715704	11 años, 2 meses y 3 semanas
+es	short	1778356919	2132715704	hace 11 años
+es	before	1778356919	2132715704	11 años antes
+es	ago	1182425968	1182453354	hace 7 horas
+es	ahead	1182425968	1182453354	en 7 horas
+es	parts3	1182425968	1182453354	7 horas 36 minutos 26 segundos
+es	all	1182425968	1182453354	7 horas 36 minutos 26 segundos
+es	joined	1182425968	1182453354	7 horas, 36 minutos y 26 segundos
+es	short	1182425968	1182453354	hace 7h
+es	before	1182425968	1182453354	7 horas antes
+de	ago	1778886403	1778959753	vor 20 Stunden
+de	ahead	1778886403	1778959753	in 20 Stunden
+de	parts3	1778886403	1778959753	20 Stunden 22 Minuten 30 Sekunden
+de	all	1778886403	1778959753	20 Stunden 22 Minuten 30 Sekunden
+de	joined	1778886403	1778959753	20 Stunden, 22 Minuten und 30 Sekunden
+de	short	1778886403	1778959753	vor 20 Std.
+de	before	1778886403	1778959753	20 Stunden zuvor
+de	ago	214548472	222299618	vor 2 Monaten
+de	ahead	214548472	222299618	in 2 Monaten
+de	parts3	214548472	222299618	2 Monate 4 Wochen 17 Stunden
+de	all	214548472	222299618	2 Monate 4 Wochen 17 Stunden 5 Minuten 46 Sekunden
+de	joined	214548472	222299618	2 Monate, 4 Wochen und 17 Stunden
+de	short	214548472	222299618	vor 2 Mon.
+de	before	214548472	222299618	2 Monate zuvor
+de	ago	501657548	501657550	vor 2 Sekunden
+de	ahead	501657548	501657550	in 2 Sekunden
+de	parts3	501657548	501657550	2 Sekunden
+de	all	501657548	501657550	2 Sekunden
+de	joined	501657548	501657550	2 Sekunden
+de	short	501657548	501657550	vor 2 Sek.
+de	before	501657548	501657550	2 Sekunden zuvor
+de	ago	1050976307	1050976325	vor 18 Sekunden
+de	ahead	1050976307	1050976325	in 18 Sekunden
+de	parts3	1050976307	1050976325	18 Sekunden
+de	all	1050976307	1050976325	18 Sekunden
+de	joined	1050976307	1050976325	18 Sekunden
+de	short	1050976307	1050976325	vor 18 Sek.
+de	before	1050976307	1050976325	18 Sekunden zuvor
+de	ago	411431877	424972299	vor 5 Monaten
+de	ahead	411431877	424972299	in 5 Monaten
+de	parts3	411431877	424972299	5 Monate 5 Tage 17 Stunden
+de	all	411431877	424972299	5 Monate 5 Tage 17 Stunden 13 Minuten 42 Sekunden
+de	joined	411431877	424972299	5 Monate, 5 Tage und 17 Stunden
+de	short	411431877	424972299	vor 5 Mon.
+de	before	411431877	424972299	5 Monate zuvor
+de	ago	127995867	128185972	vor 2 Tagen
+de	ahead	127995867	128185972	in 2 Tagen
+de	parts3	127995867	128185972	2 Tage 4 Stunden 48 Minuten
+de	all	127995867	128185972	2 Tage 4 Stunden 48 Minuten 25 Sekunden
+de	joined	127995867	128185972	2 Tage, 4 Stunden und 48 Minuten
+de	short	127995867	128185972	vor 2 Tg.
+de	before	127995867	128185972	2 Tage zuvor
+de	ago	522667596	522667613	vor 17 Sekunden
+de	ahead	522667596	522667613	in 17 Sekunden
+de	parts3	522667596	522667613	17 Sekunden
+de	all	522667596	522667613	17 Sekunden
+de	joined	522667596	522667613	17 Sekunden
+de	short	522667596	522667613	vor 17 Sek.
+de	before	522667596	522667613	17 Sekunden zuvor
+de	ago	124060234	124060251	vor 17 Sekunden
+de	ahead	124060234	124060251	in 17 Sekunden
+de	parts3	124060234	124060251	17 Sekunden
+de	all	124060234	124060251	17 Sekunden
+de	joined	124060234	124060251	17 Sekunden
+de	short	124060234	124060251	vor 17 Sek.
+de	before	124060234	124060251	17 Sekunden zuvor
+de	ago	1667719187	1667721688	vor 41 Minuten
+de	ahead	1667719187	1667721688	in 41 Minuten
+de	parts3	1667719187	1667721688	41 Minuten 41 Sekunden
+de	all	1667719187	1667721688	41 Minuten 41 Sekunden
+de	joined	1667719187	1667721688	41 Minuten und 41 Sekunden
+de	short	1667719187	1667721688	vor 41 Min.
+de	before	1667719187	1667721688	41 Minuten zuvor
+de	ago	1708008996	1708079112	vor 19 Stunden
+de	ahead	1708008996	1708079112	in 19 Stunden
+de	parts3	1708008996	1708079112	19 Stunden 28 Minuten 36 Sekunden
+de	all	1708008996	1708079112	19 Stunden 28 Minuten 36 Sekunden
+de	joined	1708008996	1708079112	19 Stunden, 28 Minuten und 36 Sekunden
+de	short	1708008996	1708079112	vor 19 Std.
+de	before	1708008996	1708079112	19 Stunden zuvor
+it	ago	710190855	710933343	1 settimana fa
+it	ahead	710190855	710933343	tra 1 settimana
+it	parts3	710190855	710933343	1 settimana 1 giorno 14 ore
+it	all	710190855	710933343	1 settimana 1 giorno 14 ore 14 minuti 48 secondi
+it	joined	710190855	710933343	1 settimana, 1 giorno e 14 ore
+it	short	710190855	710933343	1 set. fa
+it	before	710190855	710933343	1 settimana prima
+it	ago	1551604281	1551605629	22 minuti fa
+it	ahead	1551604281	1551605629	tra 22 minuti
+it	parts3	1551604281	1551605629	22 minuti 28 secondi
+it	all	1551604281	1551605629	22 minuti 28 secondi
+it	joined	1551604281	1551605629	22 minuti e 28 secondi
+it	short	1551604281	1551605629	22 min. fa
+it	before	1551604281	1551605629	22 minuti prima
+it	ago	652463099	658181951	2 mesi fa
+it	ahead	652463099	658181951	tra 2 mesi
+it	parts3	652463099	658181951	2 mesi 5 giorni 4 ore
+it	all	652463099	658181951	2 mesi 5 giorni 4 ore 34 minuti 12 secondi
+it	joined	652463099	658181951	2 mesi, 5 giorni e 4 ore
+it	short	652463099	658181951	2 mesi fa
+it	before	652463099	658181951	2 mesi prima
+it	ago	939486815	942906466	1 mese fa
+it	ahead	939486815	942906466	tra 1 mese
+it	parts3	939486815	942906466	1 mese 1 settimana 1 giorno
+it	all	939486815	942906466	1 mese 1 settimana 1 giorno 13 ore 54 minuti 11 secondi
+it	joined	939486815	942906466	1 mese, 1 settimana e 1 giorno
+it	short	939486815	942906466	1 mese fa
+it	before	939486815	942906466	1 mese prima
+it	ago	542518282	631593075	2 anni fa
+it	ahead	542518282	631593075	tra 2 anni
+it	parts3	542518282	631593075	2 anni 9 mesi 3 settimane
+it	all	542518282	631593075	2 anni 9 mesi 3 settimane 3 giorni 22 ore 59 minuti 53 secondi
+it	joined	542518282	631593075	2 anni, 9 mesi e 3 settimane
+it	short	542518282	631593075	2 anni fa
+it	before	542518282	631593075	2 anni prima
+it	ago	1164406139	1164816390	4 giorni fa
+it	ahead	1164406139	1164816390	tra 4 giorni
+it	parts3	1164406139	1164816390	4 giorni 17 ore 57 minuti
+it	all	1164406139	1164816390	4 giorni 17 ore 57 minuti 31 secondi
+it	joined	1164406139	1164816390	4 giorni, 17 ore e 57 minuti
+it	short	1164406139	1164816390	4 gg fa
+it	before	1164406139	1164816390	4 giorni prima
+it	ago	982062470	987796790	2 mesi fa
+it	ahead	982062470	987796790	tra 2 mesi
+it	parts3	982062470	987796790	2 mesi 1 settimana 8 ore
+it	all	982062470	987796790	2 mesi 1 settimana 8 ore 52 minuti
+it	joined	982062470	987796790	2 mesi, 1 settimana e 8 ore
+it	short	982062470	987796790	2 mesi fa
+it	before	982062470	987796790	2 mesi prima
+it	ago	1520156824	1520158204	23 minuti fa
+it	ahead	1520156824	1520158204	tra 23 minuti
+it	parts3	1520156824	1520158204	23 minuti
+it	all	1520156824	1520158204	23 minuti
+it	joined	1520156824	1520158204	23 minuti
+it	short	1520156824	1520158204	23 min. fa
+it	before	1520156824	1520158204	23 minuti prima
+it	ago	1478061019	1478061287	4 minuti fa
+it	ahead	1478061019	1478061287	tra 4 minuti
+it	parts3	1478061019	1478061287	4 minuti 28 secondi
+it	all	1478061019	1478061287	4 minuti 28 secondi
+it	joined	1478061019	1478061287	4 minuti e 28 secondi
+it	short	1478061019	1478061287	4 min. fa
+it	before	1478061019	1478061287	4 minuti prima
+it	ago	1531292064	1646896884	3 anni fa
+it	ahead	1531292064	1646896884	tra 3 anni
+it	parts3	1531292064	1646896884	3 anni 7 mesi 3 settimane
+it	all	1531292064	1646896884	3 anni 7 mesi 3 settimane 6 giorni 27 minuti
+it	joined	1531292064	1646896884	3 anni, 7 mesi e 3 settimane
+it	short	1531292064	1646896884	3 anni fa
+it	before	1531292064	1646896884	3 anni prima

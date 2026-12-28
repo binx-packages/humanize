@@ -1,0 +1,280 @@
+/*
+  times_test.bx: moments and lengths in words, and lengths read back.
+*/
+
+import humanize.{Humanizer}
+import time
+import wording.{spaces}
+
+let NB = spaces.NO_BREAK
+
+// Monday, December 28, 2026, at noon.
+fn now() -> time.Time {
+  time.date_time(2026, 12, 28, 12, 0, 0)
+}
+
+// The moment this many seconds from now, as the language says it.
+fn at(h: Humanizer, seconds: Int) -> String {
+  h.relative_to(now().add_seconds(seconds), now())
+}
+
+let HOUR = 3600
+let DAY = 86400
+
+// ================================================================ from now
+
+fn test_a_moment_in_words() {
+  let en = humanize.language("en")
+  assert_eq(at(en, 0), "just now")
+  assert_eq(at(en, -1), "1 second ago")
+  assert_eq(at(en, -59), "59 seconds ago")
+  assert_eq(at(en, -3 * HOUR - 1800), "3 hours ago")
+  assert_eq(at(en, 2 * DAY), "in 2 days")
+  assert_eq(at(en, -8 * DAY), "1 week ago")
+  assert_eq(at(en, -31 * DAY), "1 month ago")
+  assert_eq(at(en, -365 * DAY), "1 year ago")
+  assert_eq(at(en, -364 * DAY), "11 months ago")
+}
+
+fn test_the_languages() {
+  let cases = {
+    "en-CA": ["just now", "3 hours ago", "in 2 days", "3h ago", "yesterday", "an hour ago"],
+    "fr-CA": ["à l’instant", "il y a 3 heures", "dans 2 jours", "il y a 3 h", "hier", "il y a une heure"],
+    "pt-BR": ["agora mesmo", "há 3 horas", "em 2 dias", "há 3 h", "ontem", "há uma hora"],
+    "pt-PT": ["agora mesmo", "há 3 horas", "dentro de 2 dias", "há 3 h", "ontem", "há uma hora"],
+    "es": ["ahora mismo", "hace 3 horas", "dentro de 2 días", "hace 3 h", "ayer", "hace una hora"],
+    "de": ["gerade eben", "vor 3 Stunden", "in 2 Tagen", "vor 3 Std.", "gestern", "vor einer Stunde"],
+    "it": ["proprio ora", "3 ore fa", "tra 2 giorni", "3 h fa", "ieri", "un’ora fa"],
+  }
+  for code in cases.keys() {
+    let h = (humanize.locale(code) ?? humanize.ENGLISH).plain_spaces()
+    assert_eq([at(h, 0), at(h, -3 * HOUR), at(h, 2 * DAY), at(h.short(), -3 * HOUR), at(h.named_days(), -DAY), at(h.with_article(), -HOUR)], cases[code] ?? [])
+  }
+}
+
+fn test_the_settings_of_a_moment() {
+  let en = humanize.language("en")
+  assert_eq(at(en.parts(2), -3 * HOUR - 720), "3 hours 12 minutes ago")
+  assert_eq(at(en.parts(3).joined(), -3 * HOUR - 725), "3 hours, 12 minutes and 5 seconds ago")
+  assert_eq(at(en.parts(0).short(), -DAY - HOUR - 1), "1d 1h 1s ago")
+  assert_eq(at(en.parts(-1), -61), "1 minute 1 second ago")
+  assert_eq(at(en.largest("day"), -45 * DAY), "45 days ago")
+  assert_eq(at(en.skip("week"), -10 * DAY), "10 days ago")
+  assert_eq(at(en.smallest("day"), -5 * HOUR), "today")
+  assert_eq(at(en.smallest("minute"), -5), "just now")
+  assert_eq(at(en.just_now(60), -59), "just now")
+  assert_eq(at(en.just_now(60), 60), "in 1 minute")
+  assert_eq(at(en.nearest(), -119), "2 minutes ago")
+  assert_eq(at(en.nearest(), -89), "1 minute ago")
+  assert_eq(at(en.nearest(), -23 * HOUR - 3000), "1 day ago")
+  assert_eq(at(en.with_article(), -DAY), "a day ago")
+  assert_eq(at(en.with_article().short(), -DAY), "1d ago")
+  assert_eq(at(en.labels(":time earlier", ":time later"), -DAY), "1 day earlier")
+  assert_eq(at(en.labels(":time earlier", ":time later"), DAY), "1 day later")
+  assert_eq(at(en.labels("since", "until :time!"), DAY), "until 1 day!")
+  assert_eq(at(en.labels("since ", ":tim"), -DAY), "since 1 day")
+}
+
+fn test_named_days() {
+  let en = humanize.language("en").named_days()
+  assert_eq(at(en, -5 * HOUR), "5 hours ago")
+  assert_eq(at(en, DAY), "tomorrow")
+  assert_eq(at(en, 2 * DAY), "in 2 days")
+  assert_eq(at(en, -3 * DAY), "3 days ago")
+  assert_eq(at(en.smallest("day"), -5 * HOUR), "today")
+
+  // At noon, 13 hours ago was yesterday, once hours don't count.
+  assert_eq(at(en.smallest("day"), -13 * HOUR), "yesterday")
+
+  let quebec = humanize.language("fr-CA").named_days()
+  assert_eq([at(quebec, -2 * DAY), at(quebec, 2 * DAY)], ["avant-hier", "après-demain"])
+  let brazil = humanize.language("pt-BR").named_days()
+  assert_eq([at(brazil, -2 * DAY), at(brazil, 2 * DAY)], ["anteontem", "depois de amanhã"])
+}
+
+fn test_from_the_clock() {
+  assert_eq(humanize.ago(time.now().add_hours(-3)), "3 hours ago")
+  assert_eq(humanize.ago(time.now().add_hours(71)), "in 2 days")
+}
+
+fn test_a_length_from_now() {
+  assert_eq(humanize.from_now(time.hours(2)), "in 2 hours")
+  assert_eq(humanize.from_now(time.hours(-2)), "2 hours ago")
+  assert_eq(humanize.from_now(time.seconds(0)), "just now")
+  assert_eq(humanize.from_now(time.days(400)), "in 1 year")
+  assert_eq(humanize.language("en").just_now(60).from_now(time.seconds(30)), "just now")
+  let en = humanize.language("en")
+  assert_eq(en.named_days().from_now(time.days(-1)), "yesterday")
+  assert_eq(en.named_days().from_now(time.days(5)), "in 5 days")
+  assert_eq(en.parts(2).from_now(time.minutes(125)), "in 2 hours 5 minutes")
+}
+
+fn test_two_moments() {
+  let en = humanize.language("en")
+  assert_eq(en.compared_to(now().add_hours(-3), now()), "3 hours before")
+  assert_eq(en.compared_to(now().add_days(2), now()), "2 days after")
+  assert_eq(en.compared_to(now(), now()), "0 seconds after")
+  assert_eq(humanize.language("fr-CA").compared_to(now().add_days(2), now()), "2 jours après")
+  assert_eq(humanize.between(now(), now().add_months(14).add_days(3)), "1 year 2 months 3 days")
+  assert_eq(humanize.between(now().add_hours(1), now()), "1 hour")
+  assert_eq(humanize.between(now(), now()), "0 seconds")
+}
+
+// ================================================================ the calendar
+
+fn test_months_are_those_of_the_calendar() {
+  let en = humanize.language("en")
+  let end = time.date(2026, 1, 31)
+  assert_eq(en.between(end, time.date(2026, 2, 28)), "4 weeks")
+  assert_eq(en.between(end, time.date(2026, 3, 1)), "1 month 1 day")
+  assert_eq(en.between(end, time.date(2026, 3, 31)), "2 months")
+  assert_eq(en.between(time.date(2024, 2, 29), time.date(2025, 3, 29)), "1 year 1 month")
+  assert_eq(en.skip("month").skip("week").between(time.date(2024, 2, 29), time.date(2025, 3, 29)), "1 year 29 days")
+  assert_eq(en.skip("year").between(time.date(2024, 2, 29), time.date(2025, 3, 29)), "13 months")
+  assert_eq(en.largest("week").smallest("week").between(time.date(2026, 1, 1), time.date(2026, 2, 1)), "4 weeks")
+  assert_eq(en.nearest().parts(1).between(time.date(2026, 1, 1), time.date(2026, 2, 25)), "2 months")
+  assert_eq(en.nearest().parts(2).between(time.date(2026, 1, 1), time.date(2026, 2, 8)), "1 month 1 week")
+  assert_eq(en.parts(1).skip("month").between(time.date(2026, 1, 1), time.date(2026, 2, 8)), "5 weeks")
+  assert_eq(en.nearest().smallest("day").between(now(), now()), "0 days")
+}
+
+// When the clocks go forward in Montreal, that day has 23 hours, and is a day.
+fn test_a_day_of_23_hours() -> ! {
+  let montreal = time.zone("America/Toronto")
+  let before = time.date_time(2026, 3, 7, 17, 0, 0).in_zone(montreal)
+  let after = time.date_time(2026, 3, 8, 16, 0, 0).in_zone(montreal)
+  assert_eq(humanize.between(before, after), "1 day")
+  assert_eq(humanize.between(before, after.add_minutes(-1)), "22 hours 59 minutes")
+}
+
+// A Time goes from 1677 to 2262, which is more than an Int has nanoseconds for.
+fn test_the_ends_of_time() {
+  let first = time.moment(-9_223_372_036_854_775_807, now())
+  let last = time.moment(9_223_372_036_854_775_807, now())
+  let en = humanize.language("en")
+  assert_eq(en.parts(1).between(first, last), "584 years")
+  assert_eq(en.parts(1).nearest().between(first, last), "584 years")
+  assert_eq(en.parts(1).largest("day").between(first, last), "213,425 days")
+  assert_eq(en.relative_to(first, now()), "349 years ago")
+  assert_eq(humanize.from_now(time.Duration(-9_223_372_036_854_775_807 - 1)), "292 years ago")
+}
+
+// ================================================================ lengths
+
+fn test_lengths() {
+  assert_eq(humanize.duration(time.minutes(125)), "2 hours 5 minutes")
+  assert_eq(humanize.duration(time.seconds(0)), "0 seconds")
+  assert_eq(humanize.duration(time.days(45)), "45 days")
+  assert_eq(humanize.duration(time.minutes(-5)), "5 minutes")
+  assert_eq(humanize.duration(time.milliseconds(1500)), "1 second")
+  assert_eq(humanize.duration(time.milliseconds(250)), "250 milliseconds")
+  assert_eq(humanize.duration(time.Duration(1_500)), "1 microsecond 500 nanoseconds")
+  let en = humanize.language("en")
+  assert_eq(en.short().duration(time.seconds(93_784)), "1d 2h 3m 4s")
+  assert_eq(en.parts(2).duration(time.seconds(93_784)), "1 day 2 hours")
+  assert_eq(en.joined().duration(time.seconds(93_784)), "1 day, 2 hours, 3 minutes and 4 seconds")
+  assert_eq(en.largest("hour").duration(time.days(3)), "72 hours")
+  assert_eq(en.largest("year").duration(time.days(400)), "1 year 1 month 4 days 7 hours 30 minutes")
+  assert_eq(en.smallest("millisecond").duration(time.milliseconds(1500)), "1 second 500 milliseconds")
+  assert_eq(en.smallest("hour").duration(time.minutes(5)), "0 hours")
+  assert_eq(en.smallest("hour").skip("hour").duration(time.minutes(5)), "0 days")
+  assert_eq(en.largest("minute").smallest("hour").duration(time.minutes(125)), "2 hours")
+  assert_eq(en.nearest().parts(1).duration(time.seconds(3_599)), "1 hour")
+  assert_eq(en.nearest().parts(1).duration(time.seconds(5_300)), "1 hour")
+  assert_eq(en.nearest().parts(1).duration(time.Duration(9_223_372_036_854_775_807)), "106,751 days")
+  assert_eq(en.with_article().duration(time.hours(1)), "an hour")
+  assert_eq(humanize.language("fr-CA").joined().duration(time.minutes(125)), "2 heures et 5 minutes")
+  assert_eq(humanize.language("pt-BR").joined().duration(time.minutes(61)), "1 hora e 1 minuto")
+}
+
+fn test_the_units_are_texts() -> ! {
+  for unit in ["year", "month", "week", "day", "hour", "minute", "second", "millisecond", "microsecond", "nanosecond"] {
+    let u = humanize.Unit.from(unit)
+    let text = humanize.language("en").largest(u).smallest(u).duration(time.days(800))
+    assert(text.ends_with(" {unit}s"), text)
+  }
+}
+
+// ================================================================ read back
+
+fn read(h: Humanizer, text: String) -> String {
+  match h.parse_duration(text) {
+    ok(d) -> "{d.ns}"
+    err(e) -> e.message
+  }
+}
+
+fn says(text: String) -> String {
+  read(humanize.ENGLISH, text)
+}
+
+fn test_lengths_read_back() -> ! {
+  assert_eq(humanize.parse_duration("1h 30m")?.ns, time.minutes(90).ns)
+  let second = 1_000_000_000
+  let cases = {
+    "1h 30m": 5400 * second,
+    "1h30m": 5400 * second,
+    "2 days": 2 * DAY * second,
+    "2 days, 4 hours and 5 min": (2 * DAY + 4 * HOUR + 300) * second,
+    "1.5 hours": 5400 * second,
+    "0.5s": second / 2,
+    "1,000 ms": second,
+    "1 year": 31_557_600 * second,
+    "1M": 2_629_800 * second,
+    "1 mo": 2_629_800 * second,
+    "1m": 60 * second,
+    "2 wks 1 d": 15 * DAY * second,
+    "10 µs 5us 3 ns": 15_003,
+    "10 μs": 10_000,
+    "3 HOURS": 3 * HOUR * second,
+    "5 min.": 300 * second,
+    "0": 0,
+    "-90 s": -90 * second,
+    "- 1 h": -HOUR * second,
+    "  2   h  ": 2 * HOUR * second,
+    "0.0000000000000000000001 s": 0,
+  }
+  for text in cases.keys() {
+    assert_eq("{text}: {says(text)}", "{text}: {cases[text] ?? -1}")
+  }
+}
+
+fn test_lengths_of_a_language() {
+  let second = 1_000_000_000
+  assert_eq(read(humanize.language("fr-CA"), "2 heures et 5 minutes"), "{7500 * second}")
+  assert_eq(read(humanize.language("fr-CA"), "1,5{NB}h"), "{5400 * second}")
+  assert_eq(read(humanize.language("fr-CA"), "2 sem. 1 j"), "{15 * DAY * second}")
+  assert_eq(read(humanize.language("pt-BR"), "1 mês e 2 dias"), "{(2_629_800 + 2 * DAY) * second}")
+  assert_eq(read(humanize.language("de"), "3 Std 5 Min"), "{(3 * HOUR + 300) * second}")
+  assert_eq(read(humanize.language("de"), "in 3 Tagen"), "this isn't a length of time, like \"1h 30m\": \"in 3 Tagen\"")
+}
+
+fn test_a_length_that_is_not_one() {
+  let bad = "this isn't a length of time, like \"1h 30m\": "
+  for text in ["", "-", "h", "abc", "1h,", "1h, ,2m", "1h and", "and 1h", "1h -2m"] {
+    assert_eq(says(text), "{bad}\"{text}\"")
+  }
+  assert_eq(says("15"), "15 of what? A length of time needs its units, like \"5 min\": \"15\"")
+  assert_eq(says("1h 30"), "30 of what? A length of time needs its units, like \"5 min\": \"1h 30\"")
+  assert_eq(says("3 fortnights"), "humanize doesn't know the unit \"fortnights\": \"3 fortnights\"")
+  assert_eq(says("3 é"), "humanize doesn't know the unit \"é\": \"3 é\"")
+  let long = "this length is too long, the most is 292 years: "
+  for text in ["293 years", "99999999999999999999 s", "1.5e", "292 years 200 days", "300.5 years"] {
+    assert(says(text).starts_with(text == "1.5e" ? "humanize doesn't know the unit \"e\"" : long), says(text))
+  }
+  assert_eq(says("1h ".repeat(400)), "this text has 1200 bytes, and the most is 1000: max_text() changes it")
+}
+
+// Every language reads what it writes.
+fn test_what_is_written_reads_back() -> ! {
+  let lengths = [0, 1, 1_500, 250_000_000, 7_500_000_000_000, 93_784_000_000_000, 40_000_000_000_000_000, 9_000_000_000_000_000_000]
+  for l in humanize.locales() {
+    let h = humanize.language(l).largest("year").smallest("nanosecond")
+    for ns in lengths {
+      for way in [h, h.short(), h.joined(), h.short().joined(), h.plain_spaces().joined()] {
+        let text = way.duration(time.Duration(ns))
+        assert_eq("{l.text()} {text} {way.parse_duration(text)?.ns}", "{l.text()} {text} {ns}")
+      }
+    }
+  }
+}

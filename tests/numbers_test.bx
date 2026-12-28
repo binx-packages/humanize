@@ -1,0 +1,303 @@
+/*
+  numbers_test.bx: numbers in full and made shorter, ordinals, percentages, SI
+  prefixes, and numbers read back.
+*/
+
+import humanize
+import numbers.{writing}
+import numbers.figure.{Figure, Rounding}
+import wording.{spaces}
+import wording.words.{Marks}
+
+let NB = spaces.NO_BREAK
+
+// What a function gives for each of these.
+fn each[T](items: List[T], f: fn(T) -> String) -> List[String] {
+  var out: List[String] = []
+  for item in items {
+    out.push(f(item))
+  }
+  out
+}
+
+// ================================================================ in full
+
+fn test_a_number_has_its_separators() {
+  assert_eq(humanize.number(0), "0")
+  assert_eq(humanize.number(999), "999")
+  assert_eq(humanize.number(1000), "1,000")
+  assert_eq(humanize.number(-1_234_567), "-1,234,567")
+  assert_eq(humanize.number(9_223_372_036_854_775_807), "9,223,372,036,854,775,807")
+  assert_eq(humanize.number(-9_223_372_036_854_775_807 - 1), "-9,223,372,036,854,775,808")
+}
+
+fn test_a_float_is_the_shortest_that_reads_back() {
+  assert_eq(humanize.number(0.1 + 0.2), "0.30000000000000004")
+  assert_eq(humanize.number(1234.5), "1,234.5")
+  assert_eq(humanize.number(3.0), "3")
+  assert_eq(humanize.number(1.5e-7), "0.00000015")
+  assert_eq(humanize.number(1e21), "1,000,000,000,000,000,000,000")
+  assert_eq(humanize.number(-1e300).len(), 1 + 301 + 100)
+  assert_eq(humanize.number(-0.0), "0")
+  assert_eq(humanize.number(0.0 / 0.0), "NaN")
+  assert_eq(humanize.number(1.0 / 0.0), "∞")
+  assert_eq(humanize.number(-1.0 / 0.0), "-∞")
+  assert_eq(humanize.bytes(1.0 / 0.0), "∞ B")
+  assert_eq(humanize.compact(0.0 / 0.0), "NaN")
+  assert_eq(humanize.si(-1.0 / 0.0, "V"), "-∞ V")
+}
+
+fn test_a_decimal_keeps_every_digit() {
+  let price: Decimal = 19.90
+  assert_eq(humanize.number(price), "19.90")
+  let long: Decimal = 12345678901234567890.123456789012345678
+  assert_eq(humanize.number(long), "12,345,678,901,234,567,890.123456789012345678")
+}
+
+fn test_a_very_big_number() -> ! {
+  assert_eq(humanize.number(humanize.big("-123456789012345678901234567890.50")), "-123,456,789,012,345,678,901,234,567,890.50")
+  assert_eq(humanize.number(humanize.big("+0007")), "7")
+  assert_eq(humanize.words(humanize.big("1" + "0".repeat(40))), "10,000,000,000,000,000,000,000,000,000 trillion")
+  assert_eq(humanize.bytes(humanize.big("1" + "0".repeat(40))), "10,000,000,000 QB")
+  for text in ["", "-", "12a", "1.2.3", "1,000", "."] {
+    assert_eq(says_big(text), "this isn't a number: \"{text}\"")
+  }
+  assert_eq(says_big("1".repeat(1001)), "this text has 1001 bytes, and the most is 1000: max_text() changes it")
+  assert_eq(humanize.number(humanize.language("en").max_text(20_000).big("1".repeat(10_001))).len(), 10_001 + 3333)
+}
+
+fn test_each_language_has_its_separators() {
+  let n = 1_234_567.5
+  assert_eq(humanize.language("en-CA").number(n), "1,234,567.5")
+  assert_eq(humanize.language("en-IN").number(n), "12,34,567.5")
+  assert_eq(humanize.language("fr").plain_spaces().number(n), "1 234 567,5")
+  assert_eq(humanize.language("fr-CA").number(n), "1{NB}234{NB}567,5")
+  assert_eq(humanize.language("pt-BR").number(n), "1.234.567,5")
+  assert_eq(humanize.language("pt-PT").number(n), "1{NB}234{NB}567,5")
+  assert_eq(humanize.language("es").number(n), "1.234.567,5")
+  assert_eq(humanize.language("es-MX").number(n), "1,234,567.5")
+  assert_eq(humanize.language("de").number(n), "1.234.567,5")
+  assert_eq(humanize.language("de-CH").number(n), "1'234'567.5")
+  assert_eq(humanize.language("it").number(n), "1.234.567,5")
+
+  // The first separator comes at 10,000 in these.
+  for l in [humanize.language("es"), humanize.language("pt-PT"), humanize.language("it")] {
+    assert_eq(l.number(1234), "1234")
+  }
+}
+
+// ================================================================ settings
+
+fn test_decimals_and_digits() {
+  let en = humanize.language("en")
+  assert_eq(en.decimals(2).number(1234.5), "1,234.50")
+  assert_eq(en.decimals(2).number(7), "7.00")
+  assert_eq(en.decimals(0).number(2.5), "3")
+  assert_eq(en.decimals(-3).number(2.5), "3")
+  assert_eq(en.max_decimals(2).number(1.005), "1.01")
+  assert_eq(en.max_decimals(2).number(1.5), "1.5")
+  assert_eq(en.max_decimals(2).number(0.001), "0")
+  assert_eq(en.max_decimals(2).number(-0.001), "0")
+  assert_eq(en.digits(3).number(1.23456), "1.23")
+  assert_eq(en.digits(3).number(1234.56), "1,235")
+  assert_eq(en.digits(3).number(0.00123456), "0.00123")
+  assert_eq(en.digits(2).number(9.96), "10")
+  assert_eq(en.digits(3).keep_zeros().number(1.2), "1.20")
+  assert_eq(en.digits(-1).number(1.2), "1")
+  assert_eq(en.decimals(1_000_000_000).number(1).len(), 1002)
+}
+
+fn test_rounding() {
+  let en = humanize.language("en")
+  assert_eq(each([2.5, 3.5, 2.51, -2.5, 2.1, 2.9], fn(n) { en.decimals(0).number(n) }), ["3", "4", "3", "-3", "2", "3"])
+  assert_eq(each([2.5, 3.5, 2.51, -2.5, 2.1, 2.9], fn(n) { en.decimals(0).rounding("half-even").number(n) }), ["2", "4", "3", "-2", "2", "3"])
+  assert_eq(each([2.5, 3.5, 2.51, -2.5, 2.1, 2.9], fn(n) { en.decimals(0).rounding("down").number(n) }), ["2", "3", "2", "-2", "2", "2"])
+  assert_eq(each([2.5, 3.5, 2.51, -2.5, 2.1, 2.0], fn(n) { en.decimals(0).rounding("up").number(n) }), ["3", "4", "3", "-3", "3", "2"])
+}
+
+// The same number short (in an Int) and long (as a text) rounds in the same way.
+fn test_long_numbers_round_like_short_ones() {
+  let ways: List[Rounding] = ["half-up", "half-even", "down", "up"]
+  let digits = ["1250", "1350", "1251", "9996", "4999", "5000", "5001", "1000", "49", "50", "51", "9", "0"]
+  for how in ways {
+    for d in digits {
+      let short = figure.of_text("123.{d}").rounded(1, how)
+      let long = figure.of_text("7000000000000000000000123.{d}").rounded(1, how)
+      assert_eq(plain(long), "7000000000000000000000" + plain(short))
+
+      let small = figure.of_text("0.{d}").rounded(0, how)
+      let tail = figure.of_text("0.{d}{"0".repeat(20)}").rounded(0, how)
+      assert_eq(plain(tail), plain(small))
+    }
+    assert_eq(plain(figure.of_text("0.00000000000000000000{"4".repeat(20)}").rounded(3, how)), how == figure.Up ? "0.001" : "0")
+    assert_eq(plain(figure.of_text("0.0000000000000000000000005").rounded(3, how)), how == figure.Up ? "0.001" : "0")
+  }
+  assert_eq(plain(figure.of_text("99999999999999999999.96").rounded(1, "half-up")), "100000000000000000000")
+  assert_eq(plain(figure.of_text("9.99999999999999999999").at_most(2, "half-up")), "10")
+}
+
+fn plain(f: Figure) -> String {
+  writing.write("", f.trimmed(), Marks(".", "", 1, 3), "")
+}
+
+fn test_signs_and_separators_of_yours() {
+  let en = humanize.language("en")
+  assert_eq(en.signed().percent(12.5), "+12.5%")
+  assert_eq(en.signed().number(-3), "-3")
+  assert_eq(en.signed().number(0), "0")
+  assert_eq(en.thousands("").number(1234567), "1234567")
+  assert_eq(en.thousands("_").point("·").number(1234567.5), "1_234_567·5")
+  assert_eq(en.thousands("'").money(1234.50, "USD"), "$1'234.50")
+}
+
+// ================================================================ shorter
+
+fn test_compact() {
+  assert_eq(each([0, 7, 999, 1000, 1234, 12_345, 123_456, 999_499, 999_500, 1_234_567], fn(n) { humanize.compact(n) }), ["0", "7", "999", "1K", "1.2K", "12K", "123K", "999K", "1M", "1.2M"])
+  assert_eq(humanize.compact(-1_500_000_000), "-1.5B")
+  assert_eq(humanize.compact(2_000_000_000_000), "2T")
+  assert_eq(humanize.compact(9_223_372_036_854_775_807), "9,223,372T")
+  assert_eq(humanize.compact(0.5), "0.5")
+  assert_eq(humanize.language("en").decimals(1).compact(1000), "1.0K")
+  assert_eq(humanize.language("en").digits(4).compact(1_234_567), "1.235M")
+}
+
+fn test_words() {
+  assert_eq(each([7, 1000, 1234, 1_000_000, 2_500_000_000, 7_100_000_000_000], fn(n) { humanize.words(n) }), ["7", "1 thousand", "1.2 thousand", "1 million", "2.5 billion", "7.1 trillion"])
+  let cases = {
+    "fr-CA": ["1,2 mille", "1 million", "1,2 million", "2,5 milliards", "3 billions"],
+    "pt-BR": ["1,2 mil", "1 milhão", "1,2 milhão", "2,5 bilhões", "3 trilhões"],
+    "pt-PT": ["1,2 mil", "1 milhão", "1,2 milhões", "2,5 mil milhões", "3 biliões"],
+    "es": ["1,2 mil", "1 millón", "1,2 millones", "2,5 mil millones", "3 billones"],
+    "de": ["1,2 Tausend", "1 Million", "1,2 Millionen", "2,5 Milliarden", "3 Billionen"],
+    "it": ["1,2 mila", "1 milione", "1,2 milioni", "2,5 miliardi", "3 mila miliardi"],
+    "en-IN": ["1.2 thousand", "10 lakh", "12 lakh", "250 crore", "3 lakh crore"],
+  }
+  for code in cases.keys() {
+    let texts = cases[code] ?? []
+    let h = (humanize.locale(code) ?? humanize.ENGLISH).plain_spaces()
+    let got = each([1234, 1_000_000, 1_234_567, 2_500_000_000, 3_000_000_000_000], fn(n) { h.words(n) })
+    assert_eq("{code}: {got.join(" | ")}", "{code}: {texts.join(" | ")}")
+  }
+
+  // Exactly a thousand has no number in some languages.
+  assert_eq(humanize.language("fr").words(1000), "mille")
+  assert_eq(humanize.language("it").words(-1000), "-mille")
+}
+
+fn test_ordinals() {
+  assert_eq(each([1, 2, 3, 4, 11, 12, 13, 21, 22, 101, 111, 1002, -1, 0], fn(n) { humanize.ordinal(n) }), ["1st", "2nd", "3rd", "4th", "11th", "12th", "13th", "21st", "22nd", "101st", "111th", "1002nd", "-1st", "0th"])
+  let cases = {"fr-CA": ["1er", "1re", "2e", "2e"], "pt-BR": ["1º", "1ª", "2º", "2ª"], "pt-PT": ["1.º", "1.ª", "2.º", "2.ª"], "es": ["1.º", "1.ª", "2.º", "2.ª"], "de": ["1.", "1.", "2.", "2."], "it": ["1º", "1ª", "2º", "2ª"]}
+  for code in cases.keys() {
+    let texts = cases[code] ?? []
+    let h = humanize.locale(code) ?? humanize.ENGLISH
+    assert_eq([h.ordinal(1), h.feminine().ordinal(1), h.ordinal(2), h.feminine().ordinal(2)], texts)
+  }
+}
+
+fn test_percent() {
+  assert_eq(humanize.percent(12.5), "12.5%")
+  assert_eq(humanize.percent(33.33333), "33.33%")
+  assert_eq(humanize.percent(1200), "1,200%")
+  assert_eq(humanize.ratio(0.125), "12.5%")
+  assert_eq(humanize.ratio(2), "200%")
+  let tax: Decimal = 14.975
+  assert_eq(humanize.language("fr-CA").max_decimals(3).percent(tax), "14,975{NB}%")
+  assert_eq(humanize.language("pt-BR").percent(12.5), "12,5%")
+  assert_eq(humanize.language("de").decimals(1).percent(-5), "-5,0{NB}%")
+}
+
+fn test_a_number_and_its_word() {
+  assert_eq(humanize.count(1, "order", "orders"), "1 order")
+  assert_eq(humanize.count(0, "order", "orders"), "0 orders")
+  assert_eq(humanize.count(1234, "order", "orders"), "1,234 orders")
+  assert_eq(humanize.language("fr-CA").count(0, "commande", "commandes"), "0 commande")
+  assert_eq(humanize.language("pt-BR").count(2, "pedido", "pedidos"), "2 pedidos")
+}
+
+// ================================================================ SI
+
+fn test_si() {
+  assert_eq(humanize.si(12_500, "Hz"), "12.5 kHz")
+  assert_eq(humanize.si(0, "Hz"), "0 Hz")
+  assert_eq(humanize.si(999, "W"), "999 W")
+  assert_eq(humanize.si(999_999, "W"), "1 MW")
+  assert_eq(humanize.si(0.0000125, "F"), "12.5 µF")
+  assert_eq(humanize.si(0.05, "m"), "50 mm")
+  assert_eq(humanize.si(-2.5e-31, "g"), "-0.25 qg")
+  assert_eq(humanize.si(1e35, "g"), "100,000 Qg")
+  assert_eq(humanize.si(1500, ""), "1.5 k")
+  assert_eq(humanize.si(15, ""), "15")
+  assert_eq(humanize.language("en").decimals(2).si(12_500, "Hz"), "12.50 kHz")
+  assert_eq(humanize.language("fr-CA").si(12_500, "Hz"), "12,5{NB}kHz")
+  let parts = humanize.language("fr-CA").plain_spaces().si_parts(12_500, "Hz")
+  assert_eq([parts.number, parts.unit], ["12,5", "kHz"])
+}
+
+fn test_si_read_back() -> ! {
+  assert_eq(humanize.parse_si("12.5 kHz", "Hz"), 12500)
+  assert_eq(humanize.parse_si("-3mV", "V"), -0.003)
+  assert_eq(humanize.parse_si("+3 mV", "V"), 0.003)
+  assert_eq(humanize.parse_si("10 µF", "F"), 0.00001)
+  assert_eq(humanize.parse_si("10 μF", "F"), 0.00001)
+  assert_eq(humanize.parse_si("7", ""), 7)
+  assert_eq(humanize.language("fr-CA").parse_si("12,5 kHz", "Hz"), 12500)
+  for text in ["", "kHz", "12.5", "12.5 xHz", "12.5 kV", "9999999999 QHz", "1 2 kHz"] {
+    match humanize.parse_si(text, "Hz") {
+      ok(n) -> panic("{text} was read as {n}")
+      err(e) -> assert(e.message.ends_with(": \"{text}\""), e.message)
+    }
+  }
+}
+
+// ================================================================ read back
+
+fn test_numbers_read_back() -> ! {
+  assert_eq(humanize.parse_number("1,234.50"), 1234.50)
+  assert_eq(humanize.parse_number(" -1,234,567 "), -1234567)
+  assert_eq(humanize.parse_number("−5"), -5)
+  assert_eq(humanize.parse_number("+5"), 5)
+  assert_eq(humanize.parse_number("1234567"), 1234567)
+  assert_eq(humanize.parse_number(".5"), 0.5)
+  assert_eq(humanize.language("fr-CA").parse_number("1 234,50"), 1234.50)
+  assert_eq(humanize.language("fr-CA").parse_number("1{NB}234,50"), 1234.50)
+  assert_eq(humanize.language("pt-BR").parse_number("1.234,50"), 1234.50)
+  assert_eq(humanize.language("de-CH").parse_number("1'234.50"), 1234.50)
+  assert_eq(humanize.language("en-IN").parse_number("12,34,567"), 1234567)
+  assert_eq(humanize.language("en").thousands("").parse_number("1234.5"), 1234.5)
+}
+
+fn test_a_text_that_reads_in_two_ways_is_refused() {
+  for text in ["12,50", "1,23,456", "1234,567", "1,2345", "1.234.567", "", "-", "abc", "12 apples", "1 234", "1e5", "0x10", "--5", "5."] {
+    match humanize.parse_number(text) {
+      ok(n) -> panic("{text} was read as {n}")
+      err(e) -> assert(e.message.starts_with("this isn't a number: \"{text}\""), e.message)
+    }
+  }
+  assert_eq(says_number("9".repeat(60)), "this number has more digits than a Decimal can hold: \"{"9".repeat(40)}...\"")
+  assert_eq(says_number("1" + ",000".repeat(300)), "this text has 1201 bytes, and the most is 1000: max_text() changes it")
+}
+
+fn says_number(text: String) -> String {
+  match humanize.parse_number(text) {
+    ok(n) -> "{n}"
+    err(e) -> e.message
+  }
+}
+
+fn says_big(text: String) -> String {
+  match humanize.big(text) {
+    ok(n) -> n.text
+    err(e) -> e.message
+  }
+}
+
+fn test_what_is_written_reads_back() -> ! {
+  let numbers: List[Decimal] = [0, 7, -999, 1000, 1234.5, -12345.678, 1234567, 98765432109.87]
+  for l in humanize.locales() {
+    let h = humanize.language(l)
+    for n in numbers {
+      assert_eq("{l.text()} {h.parse_number(h.number(n))}", "{l.text()} {n}")
+    }
+  }
+}

@@ -1,0 +1,66 @@
+/*
+  carbon_test.bx: the same as Carbon, the dates of Laravel, on the pairs of moments
+  that tools/compare/carbon took at random.
+
+    HUMANIZE_CARBON=/somewhere/big.txt binx test tests/carbon_test.bx     a longer list
+*/
+
+import env
+import fs
+import humanize.{Humanizer}
+import time
+
+fn answer(h: Humanizer, kind: String, a: time.Time, b: time.Time) -> String! {
+  match kind {
+    "ago" -> h.relative_to(a, b)
+    "ahead" -> h.relative_to(b, a)
+    "parts3" -> h.parts(3).between(a, b)
+    "all" -> h.between(a, b)
+    "joined" -> h.parts(3).joined().between(a, b)
+    "short" -> h.short().relative_to(a, b)
+    "before" -> h.compared_to(a, b)
+    _ -> Invalid("no kind {kind}")
+  }
+}
+
+// What we write in another way, on purpose.
+fn is_known(kind: String, ours: String, theirs: String, a: time.Time) -> Bool {
+  // The words are CLDR's: "in 2 days" for "2 days from now", "há 3 h" for "há 3h".
+  if kind == "ahead" or kind == "short" {
+    return digits(ours) == digits(theirs)
+  }
+
+  // For PHP, a month after January 31 is March 3, and its days are counted from there.
+  // Here it's February 28.
+  (kind == "all" or kind == "parts3" or kind == "joined") and a.day() > 28
+}
+
+fn digits(text: String) -> String {
+  var out = ""
+  for i in 0..text.len() {
+    if text.byte(i) >= 48 and text.byte(i) <= 57 {
+      out += text.slice(i, i + 1)
+    }
+  }
+  out
+}
+
+fn test_the_same_as_carbon() -> ! {
+  var compared = 0
+  var wrong: List[String] = []
+  for line in fs.lines(env.get("HUMANIZE_CARBON") ?? "tests/data/carbon.txt") {
+    if line.starts_with("#") {
+      continue
+    }
+    let parts = line.split("\t")
+    let a = time.from_unix(parts[2].to_int() ?? 0).utc()
+    let b = time.from_unix(parts[3].to_int() ?? 0).utc()
+    let ours = answer(humanize.locale(parts[0] == "pt" ? "pt-PT" : parts[0])?.plain_spaces(), parts[1], a, b)
+    compared += 1
+    if ours != parts[4] and not is_known(parts[1], ours, parts[4], a) {
+      wrong.push("{parts[0]} {parts[1]} {a.iso()} {b.iso()}: {ours}, and Carbon says {parts[4]}")
+    }
+  }
+  assert(compared > 500)
+  assert(wrong.len() == 0, "{wrong.len()} of {compared}:\n{wrong.slice(0, wrong.len() < 60 ? wrong.len() : 60).join("\n")}")
+}

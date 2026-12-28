@@ -1,0 +1,86 @@
+/*
+  go_test.bx: the same as go-humanize, the package of Go, on the numbers that
+  tools/compare/go took at random.
+
+    HUMANIZE_GO=/somewhere/big.txt binx test tests/go_test.bx     a longer list
+*/
+
+import env
+import fs
+import humanize
+import time
+
+fn answer(kind: String, given: String) -> String! {
+  let en = humanize.language("en")
+  match kind {
+    // Its sizes have two digits, and their zeros: 1.0 MB.
+    "bytes" -> en.digits(2).keep_zeros().bytes(whole(given))
+    "ibytes" -> en.digits(2).keep_zeros().binary_bytes(whole(given))
+    "bytes4" -> en.digits(4).keep_zeros().bytes(whole(given))
+    "ibytes4" -> en.digits(4).keep_zeros().binary_bytes(whole(given))
+    "bigbytes" -> en.digits(2).keep_zeros().bytes(humanize.big(given))
+    "bigibytes" -> en.digits(2).keep_zeros().binary_bytes(humanize.big(given))
+    "comma" -> humanize.number(whole(given))
+    "bigcomma" -> humanize.number(humanize.big(given))
+    "commaf" -> humanize.number(given.to_float() ?? 0.0)
+    "ordinal" -> humanize.ordinal(whole(given))
+    "si" -> en.max_decimals(2).rounding("down").si(given.to_float() ?? 0.0, "Hz")
+    "parse" -> "{humanize.parse_bytes(given)}"
+    "ago" -> {
+      let now = time.date_time(2026, 6, 24, 12, 0, 0)
+      humanize.language("en").relative_to(now.add_seconds(-whole(given)), now)
+    }
+    _ -> Invalid("no kind {kind}")
+  }
+}
+
+fn whole(text: String) -> Int {
+  text.to_int() ?? 0
+}
+
+// What we write in another way, on purpose.
+fn is_known(kind: String, given: String, ours: String, theirs: String) -> Bool {
+  // Bytes are whole: 68 B, and not 68.00 B.
+  if kind.ends_with("4") and ours.ends_with(" B") {
+    return theirs.starts_with(ours.replace(",", "").replace(" B", ".0")) or theirs == ours.replace(",", "")
+  }
+
+  // 1,008 PiB, with the separator that every other number has.
+  if ours.replace(",", "") == theirs {
+    return true
+  }
+
+  // Go counts sizes as floats: 66.13GB is 66129999999 there, and 2250 is 2.2 kB. Its
+  // last digit may be one away, and here it's exact.
+  let a = ours.split(" ")
+  let b = theirs.split(" ")
+  if (a.last() ?? "") != (b.last() ?? "") and kind != "parse" {
+    return false
+  }
+  let gap = ((a[0].to_decimal() ?? 0) - (b[0].to_decimal() ?? 0)).abs()
+  let decimal = b[0].contains(".")
+  match kind {
+    "parse" -> gap <= 1
+    "bigbytes", "bigibytes" -> decimal and gap <= 0.1 or not decimal and gap <= 1
+    "bytes4", "ibytes4" -> gap <= 0.01
+    _ -> false
+  }
+}
+
+fn test_the_same_as_go_humanize() -> ! {
+  var compared = 0
+  var wrong: List[String] = []
+  for line in fs.lines(env.get("HUMANIZE_GO") ?? "tests/data/go.txt") {
+    if line.starts_with("#") {
+      continue
+    }
+    let parts = line.split("\t")
+    let ours = answer(parts[0], parts[1])
+    compared += 1
+    if ours != parts[2] and not is_known(parts[0], parts[1], ours, parts[2]) {
+      wrong.push("{parts[0]} {parts[1]}: {ours}, and go-humanize says {parts[2]}")
+    }
+  }
+  assert(compared > 400)
+  assert(wrong.len() == 0, "{wrong.len()} of {compared}:\n{wrong.slice(0, wrong.len() < 60 ? wrong.len() : 60).join("\n")}")
+}

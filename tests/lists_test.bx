@@ -1,0 +1,60 @@
+/*
+  lists_test.bx: lists in words.
+*/
+
+import humanize
+
+let CITIES = ["Laval", "Gatineau", "Quebec", "Sherbrooke", "Rimouski"]
+
+fn test_lists() {
+  assert_eq(humanize.list([]), "")
+  assert_eq(humanize.list(["Laval"]), "Laval")
+  assert_eq(humanize.list(["Laval", "Gatineau"]), "Laval and Gatineau")
+  assert_eq(humanize.list(CITIES.slice(0, 3)), "Laval, Gatineau and Quebec")
+  assert_eq(humanize.any_of(CITIES.slice(0, 3)), "Laval, Gatineau or Quebec")
+  assert_eq(humanize.language("en").oxford().list(CITIES.slice(0, 3)), "Laval, Gatineau, and Quebec")
+  assert_eq(humanize.language("en").oxford().any_of(CITIES.slice(0, 3)), "Laval, Gatineau, or Quebec")
+  assert_eq(humanize.language("en").oxford().list(CITIES.slice(0, 2)), "Laval and Gatineau")
+}
+
+fn test_a_limit() {
+  let en = humanize.language("en")
+  assert_eq(en.limit(2).list(CITIES), "Laval, Gatineau and 3 others")
+  assert_eq(en.limit(4).list(CITIES), "Laval, Gatineau, Quebec, Sherbrooke and 1 other")
+  assert_eq(en.limit(5).list(CITIES), "Laval, Gatineau, Quebec, Sherbrooke and Rimouski")
+  assert_eq(en.limit(0).list(CITIES), "5 others")
+  assert_eq(en.limit(-1).list(CITIES), "5 others")
+  assert_eq(en.limit(1).others("more city", "more cities").list(CITIES), "Laval and 4 more cities")
+  assert_eq(en.limit(1).others("more city", "more cities").list(CITIES.slice(0, 2)), "Laval and 1 more city")
+}
+
+fn test_the_languages() {
+  let cases = {
+    "fr-CA": ["Laval, Gatineau et Quebec", "Laval, Gatineau ou Quebec", "Laval et 4 autres", "Laval et 4 autres"],
+    "pt-BR": ["Laval, Gatineau e Quebec", "Laval, Gatineau ou Quebec", "Laval e 4 outros", "Laval e 4 outras"],
+    "es": ["Laval, Gatineau y Quebec", "Laval, Gatineau o Quebec", "Laval y 4 otros", "Laval y 4 otras"],
+    "de": ["Laval, Gatineau und Quebec", "Laval, Gatineau oder Quebec", "Laval und 4 weitere", "Laval und 4 weitere"],
+    "it": ["Laval, Gatineau e Quebec", "Laval, Gatineau o Quebec", "Laval e 4 altri", "Laval e 4 altre"],
+  }
+  for code in cases.keys() {
+    let h = humanize.locale(code) ?? humanize.ENGLISH
+    let three = CITIES.slice(0, 3)
+    assert_eq([h.list(three), h.any_of(three), h.limit(1).list(CITIES), h.limit(1).feminine().list(CITIES)], cases[code] ?? [])
+  }
+}
+
+// "y" and "o" change before the same sound.
+fn test_spanish() {
+  let es = humanize.language("es")
+  assert_eq(es.list(["padres", "hijos"]), "padres e hijos")
+  assert_eq(es.list(["Laval", "Iberville"]), "Laval e Iberville")
+  assert_eq(es.list(["uno", "índice"]), "uno e índice")
+  assert_eq(es.list(["agua", "hielo"]), "agua y hielo")
+  assert_eq(es.list(["agua", "Québec"]), "agua y Québec")
+  assert_eq(es.any_of(["siete", "ocho"]), "siete u ocho")
+  assert_eq(es.any_of(["mujer", "hombre"]), "mujer u hombre")
+  assert_eq(es.any_of(["7", "8"]), "7 u 8")
+  assert_eq(es.any_of(["10", "11"]), "10 u 11")
+  assert_eq(es.any_of(["100", "110"]), "100 o 110")
+  assert_eq(es.any_of(["uno", ""]), "uno o ")
+}

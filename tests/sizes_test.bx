@@ -1,0 +1,164 @@
+/*
+  sizes_test.bx: sizes written and read back.
+*/
+
+import humanize.{Humanizer}
+import wording.{spaces}
+
+let NB = spaces.NO_BREAK
+
+// What it says, or why it fails.
+fn read(h: Humanizer, text: String) -> String {
+  match h.parse_bytes(text) {
+    ok(n) -> "{n}"
+    err(e) -> e.message
+  }
+}
+
+fn says(text: String) -> String {
+  read(humanize.ENGLISH, text)
+}
+
+// ================================================================ written
+
+fn test_bytes() {
+  assert_eq(humanize.bytes(0), "0 B")
+  assert_eq(humanize.bytes(999), "999 B")
+  assert_eq(humanize.bytes(1000), "1 kB")
+  assert_eq(humanize.bytes(1_234_567), "1.2 MB")
+  assert_eq(humanize.bytes(82_854_982), "83 MB")
+  assert_eq(humanize.bytes(999_499), "999 kB")
+  assert_eq(humanize.bytes(999_500), "1 MB")
+  assert_eq(humanize.bytes(-1500), "-1.5 kB")
+  assert_eq(humanize.bytes(9_223_372_036_854_775_807), "9.2 EB")
+  assert_eq(humanize.bytes(0.4), "0.4 B")
+}
+
+fn test_binary_bytes() {
+  assert_eq(humanize.binary_bytes(1023), "1,023 B")
+  assert_eq(humanize.binary_bytes(1024), "1 KiB")
+  assert_eq(humanize.binary_bytes(1_234_567), "1.2 MiB")
+  assert_eq(humanize.binary_bytes(1_048_575), "1 MiB")
+  assert_eq(humanize.binary_bytes(1023 * 1024), "1,023 KiB")
+  assert_eq(humanize.binary_bytes(9_223_372_036_854_775_807), "8 EiB")
+  assert_eq(humanize.binary_bytes(1536.5), "1.5 KiB")
+  assert_eq(humanize.binary_bytes(1e30), "808 RiB")
+}
+
+fn test_the_units_and_the_precision() {
+  let en = humanize.language("en")
+  assert_eq(en.sizes("KB").bytes(1536), "1.5 KB")
+  assert_eq(en.sizes("KB").bytes(5_242_880), "5 MB")
+  assert_eq(en.sizes("kB").bytes(1536), "1.5 kB")
+  assert_eq(en.sizes("KiB").decimals(2).bytes(1536), "1.50 KiB")
+  assert_eq(en.decimals(2).bytes(1_234_567), "1.23 MB")
+  assert_eq(en.decimals(2).bytes(12), "12 B")
+  assert_eq(en.digits(4).bytes(1_234_567), "1.235 MB")
+  assert_eq(en.digits(2).keep_zeros().bytes(1_000_000), "1.0 MB")
+  assert_eq(en.decimals(3).binary_bytes(1_000_000_000_000), "931.323 GiB")
+  assert_eq(en.decimals(14).binary_bytes(1025), "1.00097656250000 KiB")
+  assert_eq(en.rounding("down").bytes(1_999), "1.9 kB")
+}
+
+fn test_the_words() {
+  let long = humanize.language("en").long()
+  assert_eq(long.bytes(1), "1 byte")
+  assert_eq(long.bytes(1000), "1 kilobyte")
+  assert_eq(long.bytes(1_234_567), "1.2 megabytes")
+  assert_eq(long.binary_bytes(1536), "1.5 kibibytes")
+  assert_eq(humanize.language("fr-CA").bytes(1_234_567), "1,2{NB}Mo")
+  assert_eq(humanize.language("fr-CA").binary_bytes(1536), "1,5{NB}Kio")
+  assert_eq(humanize.language("fr-CA").sizes("KB").bytes(1536), "1,5{NB}Ko")
+  assert_eq(humanize.language("fr-CA").long().plain_spaces().bytes(2_500_000), "2,5 mégaoctets")
+  assert_eq(humanize.language("pt-BR").bytes(1_234_567), "1,2 MB")
+  assert_eq(humanize.language("de").long().bytes(5000), "5 Kilobyte")
+}
+
+fn test_the_number_and_the_unit_apart() {
+  let parts = humanize.language("en").bytes_parts(1_234_567)
+  assert_eq([parts.number, parts.unit], ["1.2", "MB"])
+}
+
+// ================================================================ read back
+
+fn test_sizes_read_back() {
+  assert_eq(says("10 MB"), "10000000")
+  assert_eq(says("1.5GiB"), "1610612736")
+  assert_eq(says("1,024 KiB"), "1048576")
+  assert_eq(says("42"), "42")
+  assert_eq(says("42 b"), "42")
+  assert_eq(says("1 byte"), "1")
+  assert_eq(says("3 bytes"), "3")
+  assert_eq(says("1.2 megabytes"), "1200000")
+  assert_eq(says("2 Mebibytes"), "2097152")
+  assert_eq(says(" 7k "), "7000")
+  assert_eq(says("7Ki"), "7168")
+  assert_eq(says("7 KB"), "7000")
+  assert_eq(says("1.9 B"), "2")
+  assert_eq(says("0.5 kB"), "500")
+  assert_eq(says(".5 kB"), "500")
+  assert_eq(says("0.000000001 ZB"), "1000000000000")
+  assert_eq(says("0.001 ZiB"), "1180591620717411303")
+  assert_eq(says("9223372036854775807"), "9223372036854775807")
+}
+
+fn test_every_unit() {
+  let letters = ["k", "M", "G", "T", "P", "E"]
+  var size = 1
+  var binary = 1
+  for letter in letters {
+    size *= 1000
+    binary *= 1024
+    assert_eq(says("2 {letter}B"), "{2 * size}")
+    assert_eq(says("2{letter.lower()}"), "{2 * size}")
+    assert_eq(says("2 {letter}iB"), "{2 * binary}")
+  }
+  assert_eq(says("0.000001 ZB"), "1000000000000000")
+  assert_eq(says("0.000000001 YB"), "1000000000000000")
+  assert_eq(says("0.000000000001 RB"), "1000000000000000")
+  assert_eq(says("0.000000000001 quettabytes"), "1000000000000000000")
+  assert_eq(says("0.000000000001 QiB"), "1267650600228229401")
+}
+
+fn test_sizes_read_back_in_other_ways() {
+  let windows = humanize.language("en").sizes("KB")
+  assert_eq(read(windows, "7 KB"), "7168")
+  assert_eq(read(windows, "7 kilobytes"), "7168")
+  let quebec = humanize.language("fr-CA")
+  assert_eq(read(quebec, "1,5 Mo"), "1500000")
+  assert_eq(read(quebec, "1,5{NB}Mio"), "1572864")
+  assert_eq(read(quebec, "1,5 MB"), "1500000")
+  assert_eq(read(quebec, "2 mégaoctets"), "2000000")
+  assert_eq(read(quebec, "3 octets"), "3")
+  assert_eq(read(humanize.language("pt-BR"), "1.024,5 kB"), "1024500")
+}
+
+fn test_a_size_that_is_not_one() {
+  assert_eq(says(""), "this isn't a size, like \"1.5 MB\": \"\"")
+  assert_eq(says("MB"), "this isn't a size, like \"1.5 MB\": \"MB\"")
+  assert_eq(says("10 XB"), "humanize doesn't know the unit \"XB\": \"10 XB\"")
+  assert_eq(says("10 MBs"), "humanize doesn't know the unit \"MBs\": \"10 MBs\"")
+  assert_eq(says("1,5 MB"), "humanize doesn't know the unit \",5 MB\": \"1,5 MB\"")
+  assert_eq(says("10 émb"), "humanize doesn't know the unit \"émb\": \"10 émb\"")
+  assert_eq(says("-10 MB"), "a size can't be below zero: \"-10 MB\"")
+  assert_eq(says("10 EB"), "this size is too big, the most is 9.2 EB: \"10 EB\"")
+  assert_eq(says("9223372036854775808"), "this size is too big, the most is 9.2 EB: \"9223372036854775808\"")
+  assert_eq(says("8 EiB"), "this size is too big, the most is 9.2 EB: \"8 EiB\"")
+  assert_eq(says("1 QiB"), "this size is too big, the most is 9.2 EB: \"1 QiB\"")
+  assert_eq(says("9".repeat(100)), "this size is too big, the most is 9.2 EB: \"{"9".repeat(40)}...\"")
+  assert_eq(says("9".repeat(1001)), "this text has 1001 bytes, and the most is 1000: max_text() changes it")
+}
+
+// Every language reads what it writes, in every way.
+fn test_what_is_written_reads_back() -> ! {
+  let sizes = [0, 1, 999, 1000, 1_500, 2_000_000, 7_300_000_000, 8_000_000_000_000_000_000]
+  for l in humanize.locales() {
+    let h = humanize.language(l).max_decimals(18)
+    for n in sizes {
+      for way in [h, h.long(), h.sizes("KiB"), h.sizes("KiB").long(), h.sizes("KB"), h.plain_spaces()] {
+        let text = way.bytes(n)
+        assert_eq("{l.text()} {text} {way.parse_bytes(text)}", "{l.text()} {text} {n}")
+      }
+    }
+  }
+}

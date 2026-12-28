@@ -1,0 +1,99 @@
+/*
+  languages_test.bx: choosing a language, and what every language must have.
+*/
+
+import humanize
+import made.{counting}
+import numbers.figure
+import time
+import wording.counting as amounts
+import wording.words.{Form, Words}
+
+// ================================================================ a code that arrives
+
+// What this code chooses, seen in "1 day ago" and in an amount.
+fn seen(code: String) -> String {
+  match humanize.locale(code) {
+    ok(h) -> "{h.plain_spaces().from_now(time.days(-2))}, {h.plain_spaces().money(12.50, "USD")}"
+    err(e) -> e.message
+  }
+}
+
+fn test_a_code_is_read_in_any_way() {
+  let quebec = "il y a 2 jours, 12,50 $ US"
+  for code in ["fr-CA", "fr_CA", "fr-ca", "FR_CA", " fr-CA ", "fr-Latn-CA"] {
+    assert_eq("{code}: {seen(code)}", "{code}: {quebec}")
+  }
+  assert_eq(seen("pt_BR"), "há 2 dias, US$ 12,50")
+  assert_eq(seen("pt"), "há 2 dias, US$ 12,50")
+  assert_eq(seen("en-US"), "2 days ago, $12.50")
+}
+
+fn test_a_region_that_is_not_there() {
+  assert_eq(seen("fr-SN"), seen("fr"))
+  assert_eq(seen("es-PE"), seen("es-419"))
+  assert_eq(seen("es-UY"), seen("es-CO"))
+  assert_eq(seen("pt-AO"), seen("pt-PT"))
+  assert_eq(seen("de-LI"), seen("de-CH"))
+}
+
+fn test_a_language_that_is_not_there() {
+  let known = "It has de, de-AT, de-CH, en, en-AU, en-CA, en-GB, en-IN, es, es-419, es-AR, es-CL, es-CO, es-MX, es-US, fr, fr-CA, fr-CH, it, it-CH, pt, pt-PT"
+  assert_eq(seen("xx"), "humanize doesn't speak \"xx\". {known}")
+  assert_eq(seen(""), "humanize doesn't speak \"\". {known}")
+  assert_eq(seen("-"), "humanize doesn't speak \"-\". {known}")
+  assert(seen("é".repeat(1_000_000)).len() < 400)
+}
+
+// ================================================================ what every one has
+
+fn test_every_language_is_whole() {
+  for l in humanize.locales() {
+    let h = humanize.language(l).language
+    assert(h.units.len() == 10 and h.short_units.len() == 10 and h.ago_units.len() == 10 and h.ago_short_units.len() == 10, l.text())
+    assert(h.one_units.len() == 7 and h.ago_one_units.len() == 7 and h.days.len() == 5, l.text())
+    assert(h.prefixes.len() == 10 and h.binary_prefixes.len() == 10, l.text())
+    assert(h.now != "" and h.comma != "" and h.and_last != "" and h.or_last != "", l.text())
+    assert(h.marks.point != h.marks.group, l.text())
+  }
+}
+
+// ================================================================ plurals
+
+fn test_big_round_numbers_count_as_big_ones() -> ! {
+  // One million is another form in the Latin languages.
+  for l in humanize.locales() {
+    let h = humanize.language(l)
+    assert(h.count(1_000_000, "one", "many").ends_with("many"), l.text())
+  }
+  let fr = humanize.language("fr")
+  assert_eq(fr.plain_spaces().words(humanize.big("3" + "0".repeat(30))), "3 000 000 000 000 000 000 billions")
+  assert_eq(fr.plain_spaces().words(3e30), "3 000 000 000 000 000 000 billions")
+  assert_eq(amounts.form_of(counting.Fr, figure.of_text("5" + "0".repeat(20))), words.Many)
+  assert_eq(amounts.form_of(counting.Fr, figure.of_text("5e20")), words.Many)
+}
+
+// 1,50 is still one in French, and the zeros that are written count.
+fn test_decimals_choose_the_form() {
+  let fr = humanize.language("fr").plain_spaces()
+  assert_eq(fr.decimals(2).words(1_500_000), "1,50 million")
+  assert_eq(fr.decimals(2).words(2_500_000), "2,50 millions")
+  assert_eq(humanize.language("en").decimals(1).long().bytes(1000), "1.0 kilobytes")
+}
+
+// Italian says l'8º and not il 8º, so CLDR gives 8, 11, 80 and 800 a form.
+fn test_places() {
+  let it = humanize.language("it")
+  assert_eq([it.ordinal(8), it.ordinal(11), it.ordinal(2)], ["8º", "11º", "2º"])
+}
+
+fn test_the_forms_of_a_word() {
+  let polish = Words("kotu", "kot", few: "koty", many: "kotów")
+  let forms: List[Form] = [words.Zero, words.One, words.Two, words.Few, words.Many, words.Other]
+  var said: List[String] = []
+  for form in forms {
+    said.push(polish.pick(form))
+  }
+  assert_eq(said, ["kotu", "kot", "kotu", "koty", "kotów", "kotu"])
+  assert_eq(polish.all(), ["kotu", "kot", "koty", "kotów"])
+}

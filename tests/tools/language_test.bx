@@ -1,0 +1,113 @@
+/*
+  language_test.bx: the command of tools/language.bx: new, check, diff and make, in a
+  folder of its own, and made/ against languages/.
+*/
+
+import fs
+import tools.making.arguments.{Places}
+import tools.making.{counting, writing}
+
+// ================================================================ what's committed
+
+// When this fails: binx run tools/language.bx make
+fn test_what_is_made_is_up_to_date() -> ! {
+  assert_eq(writing.stale(writing.files("languages"), "made"), [])
+}
+
+fn test_every_language_is_right() -> ! {
+  let says = arguments.run(["check"], Places())
+  assert(says.starts_with("Nothing is missing in de, de-AT, de-CH, en, "), says)
+}
+
+// ================================================================ the command
+
+// A folder with English and Canada's in it, and nothing made. `python` stands for the
+// program that reads CLDR, which isn't in the package.
+fn places(name: String) -> Places! {
+  let root = "{fs.temp_dir()}/{name}"
+  for folder in ["en", "en/en_ca"] {
+    fs.make_dir("{root}/languages/{folder}")
+    for file in fs.list("languages/{folder}") {
+      if file.ends_with(".txt") {
+        fs.write("{root}/languages/{folder}/{file}", fs.read("languages/{folder}/{file}"))
+      }
+    }
+  }
+  fs.write("{root}/languages/currencies.txt", fs.read("languages/currencies.txt"))
+  fs.make_dir("{root}/made")
+  Places("{root}/languages", "{root}/made", "echo", "cldr.py")
+}
+
+// What the command says, a failure too.
+fn says(args: List[String], p: Places) -> String {
+  match arguments.run(args, p) {
+    ok(text) -> text
+    err(e) -> "error: " + e.message
+  }
+}
+
+fn check_says(text: String, part: String) {
+  assert(text.contains(part), "'{part}' isn't in:\n{text}")
+}
+
+fn test_the_help() -> ! {
+  let p = places("help")
+  for args in [[], ["help"], ["--help"]] {
+    check_says(says(args, p), "binx run tools/language.bx new nl")
+  }
+  check_says(says(["mkae"], p), "error: there's no 'mkae'.")
+  check_says(says(["new"], p), "error: new what? The code of a language: new nl")
+  check_says(says(["check", "nl"], p), "error: there's no nl in ")
+  assert_eq(says(["check", "en"], p), "Nothing is missing in en.")
+}
+
+fn test_make() -> ! {
+  let p = places("make")
+  assert_eq(says(["make"], p), "Wrote en.bx, en_ca.bx, locale.bx, locales.bx, counting.bx, currency.bx.")
+  check_says(fs.read("{p.made}/en_ca.bx"), "  own_signs: OWN_SIGNS,\n  signs: en.SIGNS,\n")
+  assert_eq(says(["make"], p), "Nothing to change in {p.made}/.")
+}
+
+// The two commands that read CLDR.
+fn test_what_the_other_program_says() -> ! {
+  let p = places("cldr")
+  check_says(says(["new", "nl"], p), "cldr.py new nl\n\nNow read the files")
+  assert_eq(says(["diff", "nl"], p), "cldr.py diff nl\n")
+  assert_eq(says(["diff", "nl"], Places(python: "true")), "The same as CLDR.")
+  assert_eq(says(["diff", "nl"], Places(python: "false")), "error: ")
+}
+
+// ================================================================ a line that's wrong
+
+// What `check` says when `from` is `to` in a file of English.
+fn broken(file: String, from: String, to: String) -> String! {
+  let p = places("broken")
+  let path = "{p.languages}/en/{file}.txt"
+  let text = fs.read(path)
+  assert(text.contains(from), from)
+  fs.write(path, text.replace(from, to))
+  says(["check"], p)
+}
+
+fn test_a_mistake_is_explained() -> ! {
+  check_says(broken("times", "hour: \{0} hour", "hour \{0} hour"), "this line isn't `key: value`")
+  check_says(broken("lists", "or: \{0} or \{1}", "or: \{0} or \{1}\nor: \{0} or \{1}"), "`or:` is there twice")
+  check_says(broken("times", "ago: \{0} ago", "ago: before"), "languages/en: `ago:` needs \{0} once")
+  check_says(broken("times", "\nhour: \{0} hour", "\nhour: about \{0} hour"), "has words before the number")
+  check_says(broken("times", "\nhour: \{0} hour / \{0} hours", "\nhour: one \{0} hour"), "needs a form for the other numbers")
+  check_says(broken("lists", "comma: \{0}, \{1}", "comma: \{0}, \{1}."), "starts with \{0} and ends with \{1}")
+  check_says(broken("times", "\ndays: - / yesterday", "\ndays: yesterday"), "`days:` needs five words")
+  check_says(broken("lists", "\nor: ", "\nro: "), "or")
+  check_says(broken("numbers", "\nshort ", "\nbrief "), "languages/en has no `short 3:`, and needs it")
+  check_says(broken("times", "\nnow: ", "\nnew: "), "languages/en has no `now:`, and needs it")
+  check_says(broken("times", "\na hour: ", "\nan hour: "), "languages/en has no `a hour:`, and needs it")
+  check_says(broken("language", "one: i = 1", "one: i is 1"), "this isn't a rule of CLDR: i is 1")
+  check_says(broken("language", "one: i = 1", "one: w = 1"), "doesn't know the `w` of this rule")
+}
+
+fn test_the_rules_of_plurals() -> ! {
+  assert_eq(counting.condition_of("n = 1 and v = 0"), "t == 0 and i == 1 and v == 0")
+  assert_eq(counting.condition_of("e = 1"), "false")
+  assert_eq(counting.condition_of("e = 0"), "true")
+  assert_eq(counting.condition_of("i % 10 = 2..4 or v != 0"), "i % 10 >= 2 and i % 10 <= 4 or v != 0")
+}
