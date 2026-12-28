@@ -24,9 +24,9 @@ Most lines come from Unicode's CLDR, and `binx run tools/language.bx diff fr` sh
 
 ### A new language
 
-`tools/download.sh` once, then `binx run tools/language.bx new nl` makes the files, and the README's [A new language](README.md#a-new-language) goes through the rest. A language comes in when somebody who speaks it has read every line. Add it to `LOCALES` in `tools/compare/icu.mjs`, and write its expected values in the tests of each topic.
+`tools/download.sh` once, then `binx run tools/language.bx new nl Dutch` makes the files (the name is the whole English one: its function comes from it), and the README's [A new language](README.md#a-new-language) goes through the rest. A language comes in when somebody who speaks it has read every line. Add it to `LOCALES` in `tools/compare/icu.mjs`, and write its expected values in the tests of each topic.
 
-Never edit `made/`: `make` writes it. When a merge conflicts there, take either side (`git checkout --theirs made`) and run `make` again.
+Never edit `made/`, nor the line `export made.speaking.{...}` of `humanize.bx`: `make` writes them. When a merge conflicts there, take either side (`git checkout --theirs made`) and run `make` again.
 
 ### The comparisons
 

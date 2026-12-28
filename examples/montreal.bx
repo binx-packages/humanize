@@ -19,7 +19,7 @@ fn main() -> ! {
   let now = time.date_time(2026, 6, 24, 12, 0, 0)
   let order = Order(1042, 1234.50, now.add_minutes(-135), now.add_days(2), ["Laval", "Gatineau", "Québec", "Sherbrooke"])
 
-  let english = humanize.language("en-CA")
+  let english = humanize.canadian_english()
   print("{english.ordinal(3)} order this month: {english.money(order.total, "CAD")}")
   print("Placed {english.parts(2).relative_to(order.placed, now)}, arrives {english.relative_to(order.arrives, now)}")
   print("Stops: {english.limit(2).list(order.cities)}")
