@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+bench/rust/target/
+tools/cldr/
+tools/compare/carbon/vendor/
+tools/compare/carbon/composer.lock
