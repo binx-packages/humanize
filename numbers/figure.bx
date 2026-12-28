@@ -1,0 +1,326 @@
+/*
+  numbers/figure.bx: a number as its digits, so that nothing is lost: an Int, a
+  Float, a Decimal, or a text of any length. Moving the point and rounding are
+  exact here.
+*/
+
+// How a number loses its last digits.
+enum Rounding {
+  // To the nearest, and 2.5 to 3: what people learn at school, and Laravel does.
+  HalfUp = "half-up"
+
+  // To the nearest, and 2.5 to 2: what banks do.
+  HalfEven = "half-even"
+
+  // Toward zero: 2.9 is 2.
+  Down = "down"
+
+  // Away from zero: 2.1 is 3.
+  Up = "up"
+}
+
+// What the functions take where they say "a number". Int, Float and Decimal
+// are there; a type of yours can be too.
+interface Quantity {
+  fn figure(self) -> Figure
+}
+
+extend Int implements Quantity {
+  fn figure(self) -> Figure {
+    if self >= 0 {
+      return Figure(self)
+    }
+    if self == LOWEST {
+      return Figure(negative: true, big: "9223372036854775808")
+    }
+    Figure(-self, negative: true)
+  }
+}
+
+// The shortest text that reads back as the same Float: 0.1 is 0.1.
+extend Float implements Quantity {
+  fn figure(self) -> Figure {
+    if self.is_nan() {
+      return Figure(big: "NaN", is_odd: true)
+    }
+    if self.abs() > 1.7976931348623157e308 {
+      return Figure(negative: self < 0.0, big: "∞", is_odd: true)
+    }
+    of_text("{self}").trimmed()
+  }
+}
+
+// Its zeros are kept: 19.90 is 19.90.
+extend Decimal implements Quantity {
+  fn figure(self) -> Figure {
+    of_text("{self}")
+  }
+}
+
+// A number too long for a Decimal: humanize.big("123456789012345678901234567890").
+type Big implements Quantity {
+  text: String
+
+  fn figure(self) -> Figure {
+    of_text(self.text)
+  }
+}
+
+let LOWEST = -9223372036854775807 - 1
+
+let POWERS = [
+  1,
+  10,
+  100,
+  1000,
+  10000,
+  100000,
+  1000000,
+  10000000,
+  100000000,
+  1000000000,
+  10000000000,
+  100000000000,
+  1000000000000,
+  10000000000000,
+  100000000000000,
+  1000000000000000,
+  10000000000000000,
+  100000000000000000,
+  1000000000000000000,
+]
+
+/*
+  The digits are in `n`, or in `big` when there are more than 18 of them.
+  `places` of them are after the point: 12.5 is n 125, places 1. Below 0, that
+  many zeros follow the digits: 12e3 is n 12, places -3.
+*/
+type Figure {
+  n: Int = 0
+  places: Int = 0
+  negative: Bool = false
+  big: String = ""
+
+  // NaN and infinity: `big` is their name.
+  is_odd: Bool = false
+
+  // How many decimals to write at least, with zeros.
+  pad: Int = 0
+
+  // Which step of 1.2K, or how many thousands, it was divided by. For numbers/scales.bx.
+  step: Int = 0
+
+  fn is_zero(self) -> Bool {
+    self.n == 0 and self.big == ""
+  }
+
+  // How many digits it has.
+  fn digits(self) -> Int {
+    self.big == "" ? digits_in(self.n) : self.big.len()
+  }
+
+  // How many digits stand before the point: 3 for 125.5, 0 for 0.125, -1 for
+  // 0.0125. 1 for zero.
+  fn lead(self) -> Int {
+    self.is_zero() ? 1 : self.digits() - self.places
+  }
+
+  // Divided by ten, `tens` times.
+  fn shifted(self, tens: Int) -> Figure {
+    var f = self
+    if not self.is_zero() {
+      f.places += tens
+    }
+    f
+  }
+
+  // Without the zeros that end its decimals.
+  fn trimmed(self) -> Figure {
+    if self.places <= 0 {
+      return self
+    }
+    var f = self
+    if self.big == "" {
+      while f.places > 0 and f.n % 10 == 0 {
+        f.n /= 10
+        f.places -= 1
+      }
+      return f
+    }
+    var end = self.big.len()
+    while f.places > 0 and self.big.byte(end - 1) == 48 {
+      end -= 1
+      f.places -= 1
+    }
+    f.with_digits(self.big.slice(0, end))
+  }
+
+  // The same number with other digits. They stay in `big` only when they must.
+  private fn with_digits(self, digits: String) -> Figure {
+    var f = self
+    if digits.len() <= 18 {
+      f.n = digits.to_int() ?? 0
+      f.big = ""
+    } else {
+      f.big = digits
+    }
+    f
+  }
+
+  // Other digits, `places` of them after the point, without the last zeros.
+  fn reading(self, digits: String, places: Int) -> Figure {
+    var f = self.with_digits(digits)
+    f.places = places
+    f.trimmed()
+  }
+
+  // With at most `places` decimals.
+  fn rounded(self, places: Int, how: Rounding) -> Figure {
+    let gone = self.places - places
+    if gone <= 0 or self.is_odd {
+      return self
+    }
+    var f = self
+    f.places = places
+    if self.big != "" {
+      return f.cut_big(gone, how)
+    }
+    f.n = cut(self.n, gone, how)
+    f
+  }
+
+  // The same for many digits: `cut` of them go.
+  private fn cut_big(self, cut: Int, how: Rounding) -> Figure {
+    let digits = self.big
+    let keep = digits.len() - cut
+    if keep < 0 {
+      var f = self
+      f.big = ""
+      f.n = how == Up ? 1 : 0
+      return f
+    }
+    var more = false
+    for i in keep + 1..digits.len() {
+      if digits.byte(i) != 48 {
+        more = true
+        break
+      }
+    }
+    let last = keep > 0 ? digits.byte(keep - 1) - 48 : 0
+    let kept = digits.slice(0, keep)
+    if goes_up(last, digits.byte(keep) - 48, more, how) {
+      return self.with_digits(one_more(kept))
+    }
+    self.with_digits(kept)
+  }
+
+  // With at most `most` digits, and never fewer than it has before the point:
+  // with 2, 1234.5 is 1235, 12.34 is 12, 1.234 is 1.2 and 0.01234 is 0.012.
+  fn at_most(self, most: Int, how: Rounding) -> Figure {
+    let lead = self.lead()
+    let places = most > lead ? most - lead : 0
+    let f = self.rounded(places, how)
+    if places > 0 and f.lead() > lead {
+      // 9.96 became 10.0.
+      return f.rounded(places - 1, how)
+    }
+    f
+  }
+}
+
+// A number without its last digits, `gone` of them: 1239 without one is 124.
+fn cut(n: Int, gone: Int, how: Rounding) -> Int {
+  if gone > 18 {
+    // Less than a half of the last digit that stays, unless it's just that far.
+    return goes_up(0, gone == 19 ? n / POWERS[18] : 0, n > 0, how) ? 1 : 0
+  }
+  let kept = n / POWERS[gone]
+  let rest = n % POWERS[gone]
+  if rest == 0 {
+    return kept
+  }
+  let next = rest / POWERS[gone - 1]
+  goes_up(kept, next, rest != next * POWERS[gone - 1], how) ? kept + 1 : kept
+}
+
+// Does the last digit that stays go up? `next` is the first digit that goes,
+// `more` says whether something follows it.
+private fn goes_up(last: Int, next: Int, more: Bool, how: Rounding) -> Bool {
+  match how {
+    HalfUp -> next >= 5
+    HalfEven -> next > 5 or next == 5 and (more or last % 2 == 1)
+    Down -> false
+    Up -> next > 0 or more
+  }
+}
+
+// A number as text, plus one: "1299" is "1300".
+private fn one_more(digits: String) -> String {
+  var at = digits.len()
+  while at > 0 and digits.byte(at - 1) == 57 {
+    at -= 1
+  }
+  let nines = digits.len() - at
+  if at == 0 {
+    return "1" + "0".repeat(nines)
+  }
+  "{digits.slice(0, at - 1)}{digits.byte(at - 1) - 47}{"0".repeat(nines)}"
+}
+
+fn digits_in(n: Int) -> Int {
+  if n < 1000 {
+    return n < 10 ? 1 : (n < 100 ? 2 : 3)
+  }
+  var count = n < 1_000_000 ? 4 : 7
+  while count < 19 and n >= POWERS[count] {
+    count += 1
+  }
+  count
+}
+
+/*
+  The figure of a number as BinX writes it: "-1234.50", "1.5e-7". Anything else
+  is a bug of the caller.
+*/
+fn of_text(text: String) -> Figure {
+  var f = Figure()
+  let end = text.len()
+  var at = 0
+  if end > 0 and text.byte(0) == 45 {
+    f.negative = true
+    at = 1
+  }
+  let from = at
+  var point = -1
+  var seen = 0
+  while at < end {
+    let c = text.byte(at)
+    if c == 46 {
+      point = at
+    } else if c >= 48 and c <= 57 {
+      if seen < 18 {
+        f.n = f.n * 10 + c - 48
+      }
+      if seen > 0 or c != 48 {
+        seen += 1
+      }
+    } else {
+      break
+    }
+    at += 1
+  }
+  if point >= 0 {
+    f.places = at - point - 1
+  }
+  if seen > 18 {
+    let digits = text.slice(from, at).replace(".", "")
+    f.big = digits.slice(digits.len() - seen, digits.len())
+    f.n = 0
+  }
+
+  // What follows the e.
+  if at < end {
+    f.places -= text.slice(at + 1, end).replace("+", "").to_int() ?? 0
+  }
+  f
+}

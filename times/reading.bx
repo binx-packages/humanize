@@ -1,0 +1,193 @@
+/*
+  times/reading.bx: lengths read back: "1h 30m", "2 days, 4 hours", "2 heures et
+  5 minutes".
+*/
+
+import humanize.{Humanizer}
+import numbers.reading as numbers
+import numbers.figure.{POWERS}
+import time
+import times.unit
+import wording.{Language, spaces}
+
+fn duration(h: Humanizer, given: String) -> time.Duration! {
+  let l = h.language
+  var text = spaces.typed(given)
+  let is_negative = text.starts_with("-")
+  if is_negative {
+    text = text.slice(1, text.len()).trim()
+  }
+  if text == "0" {
+    return time.Duration(0)
+  }
+
+  var ns = 0
+  var at = 0
+  while true {
+    let found = numbers.find(text, at, l)
+    if found.end == at {
+      return Invalid("this isn't a length of time, like \"1h 30m\": {numbers.quoted(given)}")
+    }
+    at = after_spaces(text, found.end)
+
+    let end = word_end(text, at)
+    let name = text.slice(at, end)
+    let place = place_of(l, name)
+    if place < 0 {
+      if name == "" {
+        return Invalid("{numbers.short(found.digits())} of what? A length of time needs its units, like \"5 min\": {numbers.quoted(given)}")
+      }
+      return Invalid("humanize doesn't know the unit {numbers.quoted(name)}: {numbers.quoted(given)}")
+    }
+
+    let more = nanoseconds(found, place)
+    if more < 0 or ns > unit.MOST - more {
+      return Invalid("this length is too long, the most is 292 years: {numbers.quoted(given)}")
+    }
+    ns += more
+
+    at = after_gap(text, end, l.and_last)
+    if at == text.len() {
+      break
+    }
+  }
+  time.Duration(is_negative ? -ns : ns)
+}
+
+private fn after_spaces(text: String, from: Int) -> Int {
+  var at = from
+  while at < text.len() and text.byte(at) == 32 {
+    at += 1
+  }
+  at
+}
+
+// What stands between two parts: spaces, a comma, the language's "and".
+private fn after_gap(text: String, from: Int, last: String) -> Int {
+  let start = after_spaces(text, from)
+  var at = start
+  if at < text.len() and text.byte(at) == 44 {
+    at = after_spaces(text, at + 1)
+  }
+  let end = word_end(text, at)
+  if end > at and text.slice(at, end).lower() == spaces.typed(last) {
+    at = after_spaces(text, end)
+  }
+
+  // A comma or an "and" with nothing after it isn't the end.
+  at == text.len() ? start : at
+}
+
+// Where a word ends: letters, and the point of a short form.
+private fn word_end(text: String, from: Int) -> Int {
+  var at = from
+  while at < text.len() {
+    let c = text.byte(at)
+    if not (c >= 128 or c >= 97 and c <= 122 or c >= 65 and c <= 90) {
+      break
+    }
+    at += 1
+  }
+  at > from and at < text.len() and text.byte(at) == 46 ? at + 1 : at
+}
+
+// ================================================================ units
+
+// One letter stands for one unit: m is a minute, M a month.
+let USUAL = {
+  "y": 0,
+  "yr": 0,
+  "yrs": 0,
+  "year": 0,
+  "years": 0,
+  "M": 1,
+  "mo": 1,
+  "mos": 1,
+  "month": 1,
+  "months": 1,
+  "w": 2,
+  "wk": 2,
+  "wks": 2,
+  "week": 2,
+  "weeks": 2,
+  "d": 3,
+  "day": 3,
+  "days": 3,
+  "h": 4,
+  "hr": 4,
+  "hrs": 4,
+  "hour": 4,
+  "hours": 4,
+  "m": 5,
+  "min": 5,
+  "mins": 5,
+  "minute": 5,
+  "minutes": 5,
+  "s": 6,
+  "sec": 6,
+  "secs": 6,
+  "second": 6,
+  "seconds": 6,
+  "ms": 7,
+  "msec": 7,
+  "msecs": 7,
+  "millisecond": 7,
+  "milliseconds": 7,
+  "us": 8,
+  "µs": 8,
+  "μs": 8,
+  "usec": 8,
+  "usecs": 8,
+  "microsecond": 8,
+  "microseconds": 8,
+  "ns": 9,
+  "nsec": 9,
+  "nsecs": 9,
+  "nanosecond": 9,
+  "nanoseconds": 9,
+}
+
+// The place of a unit by its name, or -1.
+private fn place_of(l: Language, name: String) -> Int {
+  let bare = name.ends_with(".") ? name.slice(0, name.len() - 1) : name
+
+  // The names that every language reads.
+  if bare.len() == name.len() or bare.len() > 1 {
+    let place = USUAL[bare] ?? USUAL[bare.lower()] ?? -1
+    if place >= 0 {
+      return place
+    }
+  }
+  let place = in_language(l, name.lower())
+  if place >= 0 {
+    return place
+  }
+  let shorter = in_language(l, bare.lower())
+  shorter >= 0 ? shorter : in_language(l, bare.lower() + ".")
+}
+
+private fn in_language(l: Language, name: String) -> Int {
+  for list in [l.units, l.short_units, l.ago_units, l.ago_short_units] {
+    for place in 0..list.len() {
+      for text in list[place].all() {
+        if spaces.typed(text).lower() == name {
+          return place
+        }
+      }
+    }
+  }
+  -1
+}
+
+// "1.5" of a unit in nanoseconds, or -1 when it's too long.
+private fn nanoseconds(found: numbers.Found, place: Int) -> Int {
+  let size = unit.LENGTHS[place]
+  if found.many == "" and found.n <= unit.MOST / size {
+    return found.n * size / POWERS[found.places]
+  }
+  let n = found.decimal() ?? 1e37
+  if n > unit.MOST.to_decimal() / size.to_decimal() {
+    return -1
+  }
+  (n.trunc(18) * size.to_decimal()).to_int() ?? -1
+}

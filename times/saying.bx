@@ -1,0 +1,148 @@
+/*
+  times/saying.bx: lengths and moments in words: "2 hours 5 minutes", "3 hours ago",
+  "in 2 days", "yesterday".
+*/
+
+import humanize.{Humanizer}
+import numbers.{writing}
+import time
+import times.unit.{Range}
+import wording.{counting}
+import wording.words.{Around}
+
+// The units that the settings leave, between these two when they don't say.
+private fn range(h: Humanizer, first: Int, last: Int) -> Range {
+  let from = h.first_unit < 0 ? first : h.first_unit
+  let to = h.last_unit < 0 ? last : h.last_unit
+  // smallest("day") alone still has days, when the biggest would be hours.
+  Range(from > to ? to : from, to, h.skipped_units)
+}
+
+private fn length_of(d: time.Duration) -> Int {
+  d.ns >= 0 ? d.ns : (d.ns < -unit.MOST ? unit.MOST : -d.ns)
+}
+
+// ================================================================ lengths
+
+fn duration(h: Humanizer, d: time.Duration) -> String {
+  let ns = length_of(d)
+  var units = range(h, unit.DAY, unit.SECOND)
+  if h.last_unit < 0 and ns > 0 and ns < unit.LENGTHS[unit.SECOND] {
+    // Under a second, there would be nothing to say.
+    units = Range(unit.SECOND, unit.NANOSECOND, h.skipped_units)
+  }
+  h.finished(said(h, unit.split_length(ns, units, h.most_parts < 0 ? 0 : h.most_parts, h.rounds_last), units, false))
+}
+
+fn between(h: Humanizer, a: time.Time, b: time.Time) -> String {
+  let units = range(h, unit.YEAR, unit.SECOND)
+  h.finished(said(h, apart(h, a, b, units, h.most_parts < 0 ? 0 : h.most_parts), units, false))
+}
+
+private fn apart(h: Humanizer, a: time.Time, b: time.Time, units: Range, most: Int) -> List[Int] {
+  if a.ns <= b.ns {
+    return unit.split_calendar(a, b, units, most, h.rounds_last)
+  }
+  unit.split_calendar(time.moment(b.ns, a), a, units, most, h.rounds_last)
+}
+
+// ================================================================ from now, or from another moment
+
+fn relative(h: Humanizer, t: time.Time, now: time.Time) -> String {
+  let is_past = t.ns <= now.ns
+  let ns = is_past ? unit.length_between(t, now) : unit.length_between(now, t)
+  let units = range(h, unit.YEAR, unit.SECOND)
+
+  if h.names_days and (ns >= unit.LENGTHS[unit.DAY] or units.shortest() == unit.DAY) {
+    let day = day_word(h, unit.day_of(t) - unit.day_of(time.moment(now.ns, t)))
+    if day != "" {
+      return h.finished(day)
+    }
+  }
+  if ns < h.now_within {
+    return h.finished(h.language.now)
+  }
+  around(h, apart(h, t, now, units, h.most_parts < 0 ? 1 : h.most_parts), units, is_past)
+}
+
+// The same for a length alone: below zero, it's in the past.
+fn from_now(h: Humanizer, d: time.Duration) -> String {
+  let ns = length_of(d)
+  let units = range(h, unit.YEAR, unit.SECOND)
+  if h.names_days and (ns >= unit.LENGTHS[unit.DAY] or units.shortest() == unit.DAY) {
+    let days = ns / unit.LENGTHS[unit.DAY]
+    let day = day_word(h, d.ns < 0 ? -days : days)
+    if day != "" {
+      return h.finished(day)
+    }
+  }
+  if ns < h.now_within {
+    return h.finished(h.language.now)
+  }
+  around(h, unit.split_length(ns, units, h.most_parts < 0 ? 1 : h.most_parts, h.rounds_last), units, d.ns <= 0)
+}
+
+// yesterday, for -1. "" when there's no word.
+private fn day_word(h: Humanizer, days: Int) -> String {
+  days >= -2 and days <= 2 ? h.language.days[days + 2] : ""
+}
+
+private fn around(h: Humanizer, counts: List[Int], units: Range, is_past: Bool) -> String {
+  if unit.parts_in(counts) == 0 {
+    return h.finished(units.shortest() == unit.DAY ? h.language.days[2] : h.language.now)
+  }
+  let words = match is_past ? h.past_words : h.future_words {
+    some(mine) -> mine
+    none -> is_past ? h.language.ago : h.language.ahead
+  }
+  h.finished("{words.before}{said(h, counts, units, true)}{words.after}")
+}
+
+// "2 hours after", "2 hours before".
+fn compared(h: Humanizer, t: time.Time, other: time.Time) -> String {
+  let units = range(h, unit.YEAR, unit.SECOND)
+  let words: Around = t.ns < other.ns ? h.language.before : h.language.after
+  let counts = apart(h, t, other, units, h.most_parts < 0 ? 1 : h.most_parts)
+  h.finished("{words.before}{said(h, counts, units, false)}{words.after}")
+}
+
+// ================================================================ the words
+
+private fn said(h: Humanizer, counts: List[Int], units: Range, relative: Bool) -> String {
+  let l = h.language
+  let parts = unit.parts_in(counts)
+  if parts == 0 {
+    return one(h, units.shortest(), 0, relative)
+  }
+
+  var out = ""
+  var done = 0
+  for place in units.first..units.last + 1 {
+    let count = counts[place]
+    if count == 0 {
+      continue
+    }
+    if parts == 1 {
+      if h.says_one and count == 1 and place <= unit.SECOND and h.style != humanize.Short {
+        return (relative ? l.ago_one_units : l.one_units)[place]
+      }
+      return one(h, place, count, relative)
+    }
+    done += 1
+    let gap = not h.joins or done == 1 ? " " : (done == parts ? l.and_last : l.comma)
+    out = done == 1 ? one(h, place, count, relative) : "{out}{gap}{one(h, place, count, relative)}"
+  }
+  out
+}
+
+private fn one(h: Humanizer, place: Int, count: Int, relative: Bool) -> String {
+  let l = h.language
+  let is_short = h.style == humanize.Short
+  let words = if relative {
+    is_short ? l.ago_short_units : l.ago_units
+  } else {
+    is_short ? l.short_units : l.units
+  }
+  let word = counting.of_int(words[place], l.counts, count)
+  count < 1000 ? "{count}{word}" : writing.whole(count, l.marks) + word
+}

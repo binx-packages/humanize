@@ -1,0 +1,275 @@
+/*
+  times/unit.bx: the units of time, from the longest to the shortest.
+*/
+
+import time
+
+enum Unit {
+  Year = "year"
+  Month = "month"
+  Week = "week"
+  Day = "day"
+  Hour = "hour"
+  Minute = "minute"
+  Second = "second"
+  Millisecond = "millisecond"
+  Microsecond = "microsecond"
+  Nanosecond = "nanosecond"
+
+  // Its place in the list, which is its place in those of a Language.
+  fn place(self) -> Int {
+    match self {
+      Year -> 0
+      Month -> 1
+      Week -> 2
+      Day -> 3
+      Hour -> 4
+      Minute -> 5
+      Second -> 6
+      Millisecond -> 7
+      Microsecond -> 8
+      Nanosecond -> 9
+    }
+  }
+}
+
+let YEAR = 0
+let MONTH = 1
+let WEEK = 2
+let DAY = 3
+let HOUR = 4
+let SECOND = 6
+let NANOSECOND = 9
+
+// How long each one is, in nanoseconds. As a length alone, a year is 365.25 days, as
+// the calendar has on average, and a month a twelfth of it.
+let LENGTHS = [
+  31_557_600_000_000_000,
+  2_629_800_000_000_000,
+  604_800_000_000_000,
+  86_400_000_000_000,
+  3_600_000_000_000,
+  60_000_000_000,
+  1_000_000_000,
+  1_000_000,
+  1_000,
+  1,
+]
+
+// A length in units is ten counts, from the years to the nanoseconds: 2 hours is
+// [0, 0, 0, 0, 2, 0, 0, 0, 0, 0].
+
+// How many units have some.
+fn parts_in(counts: List[Int]) -> Int {
+  var parts = 0
+  for count in counts {
+    if count > 0 {
+      parts += 1
+    }
+  }
+  parts
+}
+
+// Which units may be used: those from `first` to `last`, without the skipped ones.
+type Range {
+  first: Int
+  last: Int
+
+  // A bit for each: 4 for the weeks, whose place is 2.
+  skipped: Int
+
+  fn has(self, unit: Int) -> Bool {
+    unit >= self.first and unit <= self.last and self.skipped & (1 << unit) == 0
+  }
+
+  // The shortest one: seconds, usually.
+  fn shortest(self) -> Int {
+    var unit = self.last
+    while unit > self.first and self.skipped & (1 << unit) != 0 {
+      unit -= 1
+    }
+    unit
+  }
+}
+
+// ================================================================ a length
+
+/*
+  A length in its units, without the skipped ones. `most` is how many parts to give, 0
+  for all of them. What's left over is dropped, or rounded.
+*/
+fn split_length(ns: Int, units: Range, most: Int, rounds: Bool) -> List[Int] {
+  let counts = split(ns, units, most)
+  if not rounds {
+    return counts
+  }
+
+  // To the nearest of the last unit written, then split again: 59.7 minutes is an hour.
+  let size = LENGTHS[last_unit(counts, units, most)]
+  let rest = ns % size
+  if rest * 2 < size {
+    return split(ns - rest, units, most)
+  }
+  split(ns - rest > MOST - size ? MOST : ns - rest + size, units, most)
+}
+
+let MOST = 9223372036854775807
+
+private fn last_unit(counts: List[Int], units: Range, most: Int) -> Int {
+  if most > 0 and parts_in(counts) == most {
+    var unit = NANOSECOND
+    while counts[unit] == 0 {
+      unit -= 1
+    }
+    return unit
+  }
+  units.shortest()
+}
+
+private fn split(ns: Int, units: Range, most: Int) -> List[Int] {
+  var counts = List.filled(10, 0)
+  split_into(counts, ns, units, units.first, most)
+}
+
+// The counts with those of a length, from the unit `first` on; `most` new ones.
+private fn split_into(before: List[Int], ns: Int, units: Range, first: Int, most: Int) -> List[Int] {
+  var counts = before
+  var left = ns
+  var parts = 0
+  for unit in first..units.last + 1 {
+    if left >= LENGTHS[unit] and units.has(unit) {
+      counts[unit] = left / LENGTHS[unit]
+      left = left % LENGTHS[unit]
+      parts += 1
+      if parts == most {
+        break
+      }
+    }
+  }
+  counts
+}
+
+// ================================================================ between two moments
+
+/*
+  From `a` to a later `b` by the calendar, where `a` is seen from: from January 31 to
+  March 1 there's a month and a day.
+*/
+fn split_calendar(first: time.Time, end: time.Time, units: Range, most: Int, rounds: Bool) -> List[Int] {
+  let a = inside(first, 9_220_000_000_000_000_000)
+  let b = inside(end, 9_220_000_000_000_000_000)
+  let counts = steps(a, b, units, most)
+
+  // In the last year of what a Time can hold there's no "one more year" to compare with.
+  if not rounds or inside(a, 9_180_000_000_000_000_000).ns != a.ns or inside(b, 9_180_000_000_000_000_000).ns != b.ns {
+    return counts
+  }
+
+  // One more of the last unit: is that nearer?
+  let unit = last_unit(counts, units, most)
+  var more = counts
+  more[unit] += 1
+  let high = walked(a, more)
+  if length_between(walked(a, counts), b) < length_between(b, high) {
+    return counts
+  }
+  steps(a, high, units, most)
+}
+
+// Forty days from the ends of what a Time can hold (in 1677 and 2262), so that a month
+// more or less is still a Time.
+private fn inside(t: time.Time, most: Int) -> time.Time {
+  if t.ns > most {
+    return time.moment(most, t)
+  }
+  t.ns < -most ? time.moment(-most, t) : t
+}
+
+// From a to b in nanoseconds. More than an Int has is the most it has.
+fn length_between(a: time.Time, b: time.Time) -> Int {
+  let ns = b.ns -% a.ns
+  b.ns >= a.ns and ns < 0 ? MOST : ns
+}
+
+// From a moment, so many years, months, weeks, days, hours... later.
+private fn walked(from: time.Time, counts: List[Int]) -> time.Time {
+  // Years and months in one step: a year and a month after February 29 is March 29.
+  let months = counts[YEAR] * 12 + counts[MONTH]
+  let days = counts[WEEK] * 7 + counts[DAY]
+  var at = months > 0 ? from.add_months_no_overflow(months) : from
+  at = days > 0 ? days_later(at, days) : at
+  for unit in HOUR..NANOSECOND + 1 {
+    if counts[unit] > 0 {
+      at = at.add(time.Duration(LENGTHS[unit] * counts[unit]))
+    }
+  }
+  at
+}
+
+private fn steps(a: time.Time, end: time.Time, units: Range, most: Int) -> List[Int] {
+  let b = time.moment(end.ns, a)
+  var counts = List.filled(10, 0)
+  var parts = 0
+  var at = a
+
+  // Under 27 days there's no month to look for.
+  if units.first <= MONTH and length_between(a, b) > 27 * LENGTHS[DAY] and (units.has(YEAR) or units.has(MONTH)) {
+    var months = a.diff_in_months(b)
+    if units.has(YEAR) and months >= 12 {
+      counts[YEAR] = months / 12
+      months = months % 12
+      parts += 1
+      if parts == most {
+        return counts
+      }
+    }
+    if units.has(MONTH) and months > 0 {
+      counts[MONTH] = months
+      parts += 1
+      if parts == most {
+        return counts
+      }
+    }
+    at = walked(a, counts)
+  }
+
+  if units.has(WEEK) or units.has(DAY) {
+    let days = days_between(at, b)
+    var used = 0
+    if units.has(WEEK) and days >= 7 {
+      counts[WEEK] = days / 7
+      used = days / 7 * 7
+      parts += 1
+      if parts == most {
+        return counts
+      }
+    }
+    if units.has(DAY) and days > used {
+      counts[DAY] = days - used
+      used = days
+      parts += 1
+      if parts == most {
+        return counts
+      }
+    }
+    at = used > 0 ? days_later(at, used) : at
+  }
+  split_into(counts, length_between(at, b), units, units.first > HOUR ? units.first : HOUR, most - parts)
+}
+
+// In two steps: more than 292 years of days don't fit in an Int of nanoseconds.
+private fn days_later(t: time.Time, days: Int) -> time.Time {
+  days < 100_000 ? t.add_days(days) : t.add_days(days / 2).add_days(days - days / 2)
+}
+
+// Whole days by the clock on the wall: a day that lasts 23 or 25 hours is a day.
+private fn days_between(a: time.Time, b: time.Time) -> Int {
+  let days = day_of(b) - day_of(a)
+  days > 0 and days_later(a, days).ns > b.ns ? days - 1 : days
+}
+
+// The number of a day, where the moment is seen from.
+fn day_of(t: time.Time) -> Int {
+  let seconds = t.unix() + t.offset
+  seconds >= 0 ? seconds / 86400 : -((86399 - seconds) / 86400)
+}

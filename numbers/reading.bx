@@ -1,0 +1,309 @@
+/*
+  numbers/reading.bx: numbers and sizes read back, as a language writes them. What
+  could be read in two ways is refused: "12,50" isn't 1250 in English.
+*/
+
+import humanize.{Humanizer}
+import numbers.{scales}
+import numbers.figure.{Big, POWERS}
+import wording.{Language, spaces}
+
+let MOST = 9223372036854775807
+
+// ================================================================ finding a number
+
+// A number found in a text: 1234.5 is n 12345 with 1 place. With more than 18 digits,
+// they're in `many`, as BinX writes them. `end` is where it ends, and where it started
+// when there's none.
+type Found {
+  n: Int
+  places: Int
+  many: String
+  end: Int
+
+  fn digits(self) -> String {
+    if self.many != "" {
+      return self.many
+    }
+    self.places == 0 ? "{self.n}" : "{self.n}e-{self.places}"
+  }
+
+  // none when a Decimal can't hold it.
+  fn decimal(self) -> Decimal? {
+    if self.many == "" and self.places == 0 {
+      return self.n.to_decimal()
+    }
+    self.digits().to_decimal()
+  }
+}
+
+private fn is_digit(text: String, at: Int) -> Bool {
+  at < text.len() and text.byte(at) >= 48 and text.byte(at) <= 57
+}
+
+// How many digits follow one another from `at` on.
+private fn digits_from(text: String, at: Int) -> Int {
+  var end = at
+  while is_digit(text, end) {
+    end += 1
+  }
+  end - at
+}
+
+private fn has(text: String, at: Int, what: String) -> Bool {
+  if what == "" or at + what.len() > text.len() {
+    return false
+  }
+  for i in 0..what.len() {
+    if text.byte(at + i) != what.byte(i) {
+      return false
+    }
+  }
+  true
+}
+
+/*
+  The number that starts at `at`, with the separators of the language. It stops where
+  they stop making sense: "1,23" is 1 in English, and ",23" is left.
+*/
+fn find(text: String, at: Int, l: Language) -> Found {
+  let first = digits_from(text, at)
+  let group = l.marks.group.len() < 2 ? l.marks.group : spaces.typed(l.marks.group) ?: " "
+  var end = at + first
+
+  // Groups of three. In India, those before the last have two.
+  if first >= 1 and first <= 3 and has(text, end, group) {
+    var next = end
+    var last = 3
+    while has(text, next, group) {
+      let size = digits_from(text, next + group.len())
+      if size != 3 and not (size == 2 and l.marks.later == 2) {
+        break
+      }
+      next += group.len() + size
+      last = size
+    }
+    if last == 3 {
+      end = next
+    }
+  }
+
+  let decimals = has(text, end, l.marks.point) ? digits_from(text, end + l.marks.point.len()) : 0
+  let last = decimals > 0 ? end + l.marks.point.len() + decimals : end
+  if last - at > 18 {
+    let whole = text.slice(at, end).replace(group == "" ? " " : group, "")
+    return Found(0, 0, decimals > 0 ? "{whole ?: "0"}.{text.slice(last - decimals, last)}" : whole, last)
+  }
+  var n = 0
+  for i in at..last {
+    if is_digit(text, i) {
+      n = n * 10 + text.byte(i) - 48
+    }
+  }
+  Found(n, decimals, "", last)
+}
+
+// ================================================================ a number alone
+
+fn number(l: Language, given: String) -> Decimal! {
+  let text = spaces.typed(given)
+  let signs = text.starts_with("-") or text.starts_with("+") ? 1 : 0
+  let found = find(text, signs, l)
+  if found.end == signs or found.end != text.len() {
+    return Invalid("this isn't a number: {quoted(given)}")
+  }
+  let n = found.decimal() ?? -1
+  if n < 0 {
+    return Invalid("this number has more digits than a Decimal can hold: {quoted(given)}")
+  }
+  text.starts_with("-") ? 0 - n : n
+}
+
+fn big(given: String) -> Big! {
+  let text = given.trim()
+  let start = text.starts_with("-") or text.starts_with("+") ? 1 : 0
+  var points = 0
+  for i in start..text.len() {
+    let c = text.byte(i)
+    if c == 46 {
+      points += 1
+    } else if c < 48 or c > 57 {
+      points = 2
+    }
+  }
+  if points > 1 or text.len() - start - points < 1 {
+    return Invalid("this isn't a number: {quoted(given)}")
+  }
+  Big(text.replace("+", ""))
+}
+
+// A text in a message, cut when it's long.
+fn quoted(text: String) -> String {
+  "\"{short(text)}\""
+}
+
+fn short(text: String) -> String {
+  var end = 0
+  var letters = 0
+  while end < text.len() and letters < 40 {
+    end += 1
+    while end < text.len() and text.byte(end) & 192 == 128 {
+      end += 1
+    }
+    letters += 1
+  }
+  end < text.len() ? text.slice(0, end) + "..." : text
+}
+
+// ================================================================ 12.5 kHz
+
+fn si(l: Language, given: String, unit: String) -> Decimal! {
+  let text = spaces.typed(given)
+  let signs = text.starts_with("-") or text.starts_with("+") ? 1 : 0
+  let found = find(text, signs, l)
+  let rest = text.slice(found.end, text.len()).trim()
+  if found.end > signs and rest.ends_with(unit) {
+    // The micro sign has a twin among the Greek letters.
+    let prefix = rest.slice(0, rest.len() - unit.len()).trim().replace("μ", "µ")
+    match scales.PREFIXES.find(prefix) {
+      some(at) -> {
+        let sign = text.starts_with("-") ? "-" : ""
+        let power = (at - 10) * 3 - found.places
+        let digits = found.many ?: "{found.n}"
+        match "{sign}{digits}e{power}".to_decimal() {
+          some(n) -> return n
+          none -> return Invalid("this number has more digits than a Decimal can hold: {quoted(given)}")
+        }
+      }
+      none -> {}
+    }
+  }
+  Invalid("this isn't a number of {quoted(unit)}: {quoted(given)}")
+}
+
+// ================================================================ sizes
+
+fn bytes(h: Humanizer, given: String) -> Int! {
+  let l = h.language
+  let text = spaces.typed(given)
+  if text.starts_with("-") {
+    return Invalid("a size can't be below zero: {quoted(given)}")
+  }
+  let found = find(text, 0, l)
+  if found.end == 0 {
+    return Invalid("this isn't a size, like {quoted(h.bytes(1_500_000))}: {quoted(given)}")
+  }
+  let name = text.slice(found.end, text.len()).trim()
+  let unit = unit_of(h, name)
+  if unit == 0 {
+    return Invalid("humanize doesn't know the unit {quoted(name)}: {quoted(given)}")
+  }
+
+  // Part of a byte goes to the nearest, so that what bytes() writes in full reads back
+  // the same.
+  if found.many == "" and unit > 0 and found.n <= MOST / unit {
+    let size = found.n * unit
+    let by = POWERS[found.places]
+    return size / by + (size % by * 2 >= by and by > 1 ? 1 : 0)
+  }
+
+  // From ZB on, a unit is too big for an Int, and only a small part of one fits.
+  let size = unit > 0 ? unit.to_decimal() : big_unit(-unit)
+  let n = found.decimal() ?? 1e37
+  if n > MOST.to_decimal() / size {
+    return Invalid("this size is too big, the most is 9.2 EB: {quoted(given)}")
+  }
+  (n.trunc(18) * size).round(0).to_int() ?? MOST
+}
+
+// The bytes of a unit; 0 when it isn't one. From ZB on, -7 to -10 for the powers of
+// 1000, and -107 to -110 for those of 1024.
+private fn unit_of(h: Humanizer, name: String) -> Int {
+  if is_byte(h.language, name, 0) {
+    return 1
+  }
+
+  // k, kB, KiB, ko
+  let is_windows = h.size_units == humanize.Windows
+  let times = letter_of(name.byte(0))
+  if times > 0 {
+    if is_byte(h.language, name, 1) {
+      return power(times, is_windows)
+    }
+    if name.byte(1) | 32 == 105 and is_byte(h.language, name, 2) {
+      return power(times, true)
+    }
+  }
+  long_unit(h.language, name.lower(), is_windows)
+}
+
+// Is there nothing after `at`, or a B, or the letter of the language: o in French?
+private fn is_byte(l: Language, name: String, at: Int) -> Bool {
+  let left = name.len() - at
+  left == 0 or left == 1 and name.byte(at) | 32 == 98 or left == l.byte.len() and name.slice(at, name.len()).lower() == l.byte.lower()
+}
+
+// 1 for k, 2 for M; 0 for a letter that isn't one of these.
+private fn letter_of(c: Int) -> Int {
+  match c | 32 {
+    107 -> 1
+    109 -> 2
+    103 -> 3
+    116 -> 4
+    112 -> 5
+    101 -> 6
+    122 -> 7
+    121 -> 8
+    114 -> 9
+    113 -> 10
+    _ -> 0
+  }
+}
+
+// bytes, kilobytes, mébioctets
+private fn long_unit(l: Language, word: String, is_windows: Bool) -> Int {
+  if is_bytes(l, word) {
+    return 1
+  }
+  for i in 0..10 {
+    for binary in [false, true] {
+      let prefix = (binary ? l.binary_prefixes[i] : l.prefixes[i]).lower()
+      if word.starts_with(prefix) and is_bytes(l, word.slice(prefix.len(), word.len())) {
+        return power(i + 1, binary or is_windows)
+      }
+    }
+  }
+  0
+}
+
+private fn is_bytes(l: Language, word: String) -> Bool {
+  if word == "byte" or word == "bytes" {
+    return true
+  }
+  for text in l.bytes.all() {
+    if text.trim().lower() == word {
+      return true
+    }
+  }
+  false
+}
+
+private fn power(times: Int, binary: Bool) -> Int {
+  if times > 6 {
+    return binary ? -100 - times : -times
+  }
+  var size = 1
+  for _ in 0..times {
+    size *= binary ? 1024 : 1000
+  }
+  size
+}
+
+private fn big_unit(code: Int) -> Decimal {
+  let by: Decimal = code > 100 ? 1024 : 1000
+  var size: Decimal = 1
+  for _ in 0..code % 100 {
+    size = size * by
+  }
+  size
+}

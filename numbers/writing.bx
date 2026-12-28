@@ -1,0 +1,142 @@
+/*
+  numbers/writing.bx: the text of a number, its separators, and what stands
+  around it, written in one go.
+*/
+
+import numbers.figure.{Figure, POWERS, digits_in}
+import wording.words.{Marks}
+
+// `before`, the number without its sign, and `after`.
+fn write(before: String, f: Figure, marks: Marks, after: String) -> String {
+  if f.is_odd {
+    return before + f.big + after
+  }
+
+  // 12e3 has three zeros after its digits.
+  let zeros = f.places < 0 ? -f.places : 0
+  let places = f.places > 0 ? f.places : 0
+  let pad = f.pad > places ? f.pad - places : 0
+
+  // Without separators, a text of its parts is the quickest.
+  if f.big == "" and zeros == 0 and places + pad < 18 {
+    let part = f.n / POWERS[places]
+    if part < 1000 or marks.group == "" {
+      if places + pad == 0 {
+        return "{before}{part}{after}"
+      }
+      let rest = f.n % POWERS[places] * POWERS[pad]
+      let more = places + pad - digits_in(rest)
+      if more == 0 {
+        return "{before}{part}{marks.point}{rest}{after}"
+      }
+      return "{before}{part}{marks.point}{"0".repeat(more)}{rest}{after}"
+    }
+  }
+
+  if f.big == "" and zeros == 0 and places + pad == 0 and marks.group.len() == 1 {
+    return grouped(before, f.n, marks, after)
+  }
+
+  let count = f.digits()
+  let whole = count > places ? count - places + zeros : 1
+  var groups = 0
+  if marks.group != "" and whole >= 3 + marks.least {
+    groups = 1 + (whole - 4) / marks.later
+  }
+  var size = before.len() + whole + groups * marks.group.len() + after.len()
+  if places + pad > 0 {
+    size += marks.point.len() + places + pad
+  }
+
+  // From the end, so that the digits come one by one.
+  var out: List[Byte] = List.filled(size, 48)
+  var at = size - after.len()
+  for i in 0..after.len() {
+    out[at + i] = after.byte(i)
+  }
+  at -= pad
+
+  var n = f.n
+  var left = f.big.len()
+  let is_big = left > 0
+  for _ in 0..places {
+    at -= 1
+    if is_big {
+      left -= 1
+      if left >= 0 {
+        out[at] = f.big.byte(left)
+      }
+    } else {
+      out[at] = 48 + n % 10
+      n /= 10
+    }
+  }
+  if places + pad > 0 {
+    at -= marks.point.len()
+    for i in 0..marks.point.len() {
+      out[at + i] = marks.point.byte(i)
+    }
+  }
+
+  var next = 3
+  for i in 0..whole {
+    if i == next and groups > 0 {
+      at -= marks.group.len()
+      for k in 0..marks.group.len() {
+        out[at + k] = marks.group.byte(k)
+      }
+      next += marks.later
+    }
+    at -= 1
+    if i >= zeros {
+      if is_big {
+        left -= 1
+        if left >= 0 {
+          out[at] = f.big.byte(left)
+        }
+      } else {
+        out[at] = 48 + n % 10
+        n /= 10
+      }
+    }
+  }
+
+  for i in 0..before.len() {
+    out[i] = before.byte(i)
+  }
+  out.to_bytes().to_string() ?? ""
+}
+
+// The same for the most usual ones: a whole number and a separator of one byte.
+private fn grouped(before: String, whole: Int, marks: Marks, after: String) -> String {
+  let count = digits_in(whole)
+  let groups = count >= 3 + marks.least ? 1 + (count - 4) / marks.later : 0
+  var out: List[Byte] = List.filled(before.len() + count + groups + after.len(), 48)
+  for i in 0..before.len() {
+    out[i] = before.byte(i)
+  }
+  var at = before.len() + count + groups
+  for i in 0..after.len() {
+    out[at + i] = after.byte(i)
+  }
+
+  var n = whole
+  var left = groups > 0 ? 3 : count
+  for _ in 0..count {
+    if left == 0 {
+      at -= 1
+      out[at] = marks.group.byte(0)
+      left = marks.later
+    }
+    at -= 1
+    out[at] = 48 + n % 10
+    n /= 10
+    left -= 1
+  }
+  out.to_bytes().to_string() ?? ""
+}
+
+// A whole number, not negative, as most counts are: "1,234".
+fn whole(n: Int, marks: Marks) -> String {
+  n < 1000 ? "{n}" : write("", Figure(n), marks, "")
+}

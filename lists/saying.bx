@@ -1,0 +1,64 @@
+/*
+  lists/saying.bx: "Laval, Gatineau and Quebec", and "Laval, Gatineau and 3 others".
+*/
+
+import humanize.{Humanizer}
+import numbers.{writing}
+import wording.{counting}
+
+fn list(h: Humanizer, items: List[String], is_or: Bool) -> String {
+  let l = h.language
+  let most = h.most_items
+  var said = items
+  if most >= 0 and items.len() > most {
+    let left = items.len() - most
+    let words = match h.other_words {
+      some(mine) -> mine
+      none -> h.is_feminine ? l.others_feminine : l.others
+    }
+    said = items.slice(0, most)
+    said.push("{writing.whole(left, l.marks)}{counting.of_int(words, l.counts, left)}")
+  }
+
+  let count = said.len()
+  if count < 2 {
+    return said.first() ?? ""
+  }
+  let last = said[count - 1]
+  var gap = is_or ? l.or_last : l.and_last
+  if h.uses_oxford and count > 2 {
+    gap = is_or ? l.oxford_or : l.oxford_and
+  }
+
+  // Only Spanish has these; elsewhere they're the usual words.
+  if is_or and l.or_before_o != l.or_last and starts_with_o(last) {
+    gap = l.or_before_o
+  } else if not is_or and l.and_before_i != l.and_last and starts_with_i(last) {
+    gap = l.and_before_i
+  }
+  h.finished("{said.slice(0, count - 1).join(l.comma)}{gap}{last}")
+}
+
+// Spanish: padres e hijos, and y hielo, which starts with another sound.
+private fn starts_with_i(word: String) -> Bool {
+  let w = word.slice(0, ascii_start(word)).lower()
+  if w.starts_with("hi") {
+    return not (w.starts_with("hia") or w.starts_with("hie"))
+  }
+  w.starts_with("i") or word.starts_with("í") or word.starts_with("Í")
+}
+
+// Spanish: siete u ocho, and u 8.
+private fn starts_with_o(word: String) -> Bool {
+  let w = word.slice(0, ascii_start(word)).lower()
+  w.starts_with("o") or w.starts_with("ho") or w.starts_with("8") or w == "11" or w == "11 "
+}
+
+// The first three bytes, or fewer when a letter with an accent comes first.
+private fn ascii_start(word: String) -> Int {
+  var end = 0
+  while end < word.len() and end < 3 and word.byte(end) < 128 {
+    end += 1
+  }
+  end
+}

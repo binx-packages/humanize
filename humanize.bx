@@ -1,0 +1,708 @@
+/*
+  humanize: values written the way people say them, for BinX, and read back.
+
+    import humanize
+
+    humanize.bytes(1_234_567)                       // 1.2 MB
+    humanize.ago(order.created_at)                  // 3 hours ago
+    humanize.duration(time.minutes(125))            // 2 hours 5 minutes
+    humanize.number(1_234_567)                      // 1,234,567
+    humanize.compact(1_234_567)                     // 1.2M
+    humanize.money(12.50, "CAD")                    // CA$12.50
+    humanize.list(["Laval", "Gatineau", "Quebec"])  // Laval, Gatineau and Quebec
+
+    humanize.parse_bytes("1.5 GiB")?                // 1610612736
+    humanize.parse_duration("1h 30m")?              // a time.Duration
+
+  The functions above speak English. Another language, or a setting, starts with a
+  value that has the same functions. Make it once and keep it:
+
+    let quebec = humanize.language("fr-CA")
+    quebec.money(12.50, "CAD")                      // 12,50 $
+    quebec.ago(order.created_at)                    // il y a 3 heures
+    quebec.short().parts(2).ago(order.created_at)   // il y a 3 h 12 min
+
+    let theirs = humanize.locale(user.language)?    // a text that arrives
+
+  This file is the door: every public name, and the settings. The work is done in
+  the folders beside it: numbers/, times/, money/ and lists/. languages/ holds what
+  each language says, a folder for each, as text; tools/language.bx makes made/ from
+  it.
+*/
+
+export made.currency.{Currency}
+export made.locale.{Locale}
+export numbers.figure.{Big, Figure, Quantity, Rounding}
+export numbers.scales.{Parts}
+export times.unit.{Unit}
+
+import lists.saying as lists
+import made.{en, locales}
+import money.writing as moneys
+import numbers.{reading}
+import time
+import times.reading as lengths
+import times.{saying}
+import wording.{Language, counting, spaces}
+import wording.words.{Around, Words}
+
+// ================================================================ languages
+
+let ENGLISH = Humanizer(language: en.LANGUAGE)
+
+/*
+  A language, or a region of one: humanize.language("pt-BR"). The compiler knows
+  them all, and so does the editor. humanize.Locale lists them.
+*/
+fn language(l: Locale) -> Humanizer {
+  Humanizer(language: locales.language_of(l))
+}
+
+/*
+  The language of a code that arrives while the program runs, from a browser or a
+  setting: locale("fr-CA"). fr_CA and fr-ca are the same. A region that isn't there
+  speaks as its nearest one: es-PE as es-419, fr-SN as fr. Fails for a language that
+  humanize doesn't have.
+*/
+fn locale(code: String) -> Humanizer! {
+  let parts = code.trim().replace("_", "-").split("-")
+  let base = parts[0].lower()
+  let name = parts.len() == 1 ? base : "{base}-{(parts.last() ?? "").upper()}"
+  match Locale.from(name) {
+    ok(l) -> return language(l)
+    err(_) -> {}
+  }
+  match locales.covering(name) {
+    some(l) -> return language(l)
+    none -> {}
+  }
+  match Locale.from(base) {
+    ok(l) -> language(l)
+    err(_) -> Invalid("humanize doesn't speak {reading.quoted(code)}. It has {codes()}")
+  }
+}
+
+// The languages and the regions that write something their own way.
+fn locales() -> List[Locale] {
+  locales.all()
+}
+
+private fn codes() -> String {
+  var out: List[String] = []
+  for l in locales.all() {
+    out.push(l.text())
+  }
+  out.join(", ")
+}
+
+// ================================================================ the short functions
+
+// A size: 1.2 MB. The units count by 1000, as disks and networks do.
+fn bytes[T: Quantity](n: T) -> String {
+  ENGLISH.bytes(n)
+}
+
+// A size with the units that count by 1024: 1.2 MiB.
+fn binary_bytes[T: Quantity](n: T) -> String {
+  ENGLISH.binary_bytes(n)
+}
+
+// The bytes of a size: parse_bytes("10 MB") is 10000000.
+fn parse_bytes(text: String) -> Int! {
+  ENGLISH.parse_bytes(text)
+}
+
+// How long ago: 3 hours ago. in 2 days, for a moment that's still to come.
+fn ago(t: time.Time) -> String {
+  ENGLISH.ago(t)
+}
+
+// A length seen from now: from_now(time.hours(2)) is "in 2 hours".
+fn from_now(d: time.Duration) -> String {
+  ENGLISH.from_now(d)
+}
+
+// A length: 2 hours 5 minutes.
+fn duration(d: time.Duration) -> String {
+  ENGLISH.duration(d)
+}
+
+// The length from one moment to another, by the calendar: 1 month 3 days.
+fn between(a: time.Time, b: time.Time) -> String {
+  ENGLISH.between(a, b)
+}
+
+// "1h 30m", "2 days, 4 hours", "1.5 hours".
+fn parse_duration(text: String) -> time.Duration! {
+  ENGLISH.parse_duration(text)
+}
+
+// 1,234,567.89, with every digit it has.
+fn number[T: Quantity](n: T) -> String {
+  ENGLISH.number(n)
+}
+
+// The number of a text: parse_number("1,234.50") is 1234.50.
+fn parse_number(text: String) -> Decimal! {
+  ENGLISH.parse_number(text)
+}
+
+// 1.2K, 12K, 1.2M
+fn compact[T: Quantity](n: T) -> String {
+  ENGLISH.compact(n)
+}
+
+// 1.2 thousand, 12 thousand, 1.2 million
+fn words[T: Quantity](n: T) -> String {
+  ENGLISH.words(n)
+}
+
+// 1st, 2nd, 3rd
+fn ordinal(n: Int) -> String {
+  ENGLISH.ordinal(n)
+}
+
+// percent(12.5) is 12.5%.
+fn percent[T: Quantity](n: T) -> String {
+  ENGLISH.percent(n)
+}
+
+// ratio(0.125) is 12.5%.
+fn ratio[T: Quantity](n: T) -> String {
+  ENGLISH.ratio(n)
+}
+
+// A unit with its prefix: si(12500, "Hz") is 12.5 kHz.
+fn si[T: Quantity](n: T, unit: String) -> String {
+  ENGLISH.si(n, unit)
+}
+
+// The number back: parse_si("12.5 kHz", "Hz") is 12500.
+fn parse_si(text: String, unit: String) -> Decimal! {
+  ENGLISH.parse_si(text, unit)
+}
+
+// money(12.50, "CAD") is CA$12.50 in American English, and $12.50 in "en-CA".
+fn money(amount: Decimal, currency: Currency) -> String {
+  ENGLISH.money(amount, currency)
+}
+
+// The same for an amount in cents: cents(1250, "USD") is $12.50.
+fn cents(amount: Int, currency: Currency) -> String {
+  ENGLISH.cents(amount, currency)
+}
+
+// The number and its word: count(3, "order", "orders") is "3 orders".
+fn count(n: Int, one: String, many: String) -> String {
+  ENGLISH.count(n, one, many)
+}
+
+// Laval, Gatineau and Quebec
+fn list(items: List[String]) -> String {
+  ENGLISH.list(items)
+}
+
+// Laval, Gatineau or Quebec
+fn any_of(items: List[String]) -> String {
+  ENGLISH.any_of(items)
+}
+
+/*
+  A number too long for a Decimal, for the functions that take a number:
+  humanize.number(humanize.big("123456789012345678901234567890")?). It may have a
+  sign and decimals.
+*/
+fn big(text: String) -> Big! {
+  ENGLISH.big(text)
+}
+
+// ================================================================ settings
+
+// Which units a size has.
+enum SizeUnits {
+  // By 1000: 1 kB is 1000 bytes. What disks, networks and the SI use.
+  Thousands = "kB"
+
+  // By 1024, with a name that says so: 1 KiB is 1024 bytes.
+  Binary = "KiB"
+
+  // By 1024, under the names of the others: 1 KB is 1024 bytes. What Windows and
+  // Laravel write.
+  Windows = "KB"
+}
+
+// How long the words are. As usual is long for times ("3 hours") and short for sizes
+// ("1.2 MB").
+enum Style {
+  Usual
+  Short
+  Long
+}
+
+// How a currency is written.
+enum MoneySign {
+  // $ at home, and US$ or $ US elsewhere.
+  Symbol = "symbol"
+
+  // Always the short one: $ for every dollar.
+  Narrow = "narrow"
+
+  // CAD
+  Code = "code"
+}
+
+/*
+  A language and how to write in it. Start from humanize.language("fr-CA"), and add
+  settings; each one gives a new value, so keep the one you use often:
+
+    let prices = humanize.language("en-CA").drop_zero_cents()
+*/
+type Humanizer {
+  language: Language
+
+  // Numbers
+  most_decimals: Int = -1
+  most_digits: Int = -1
+  keeps_zeros: Bool = false
+  how: Rounding = "half-up"
+  has_sign: Bool = false
+  is_plain: Bool = false
+  most_text: Int = 1000
+  size_units: SizeUnits = Thousands
+
+  // Times. -1 is as usual.
+  style: Style = Usual
+  most_parts: Int = -1
+  first_unit: Int = -1
+  last_unit: Int = -1
+  skipped_units: Int = 0
+  joins: Bool = false
+  rounds_last: Bool = false
+  says_one: Bool = false
+  names_days: Bool = false
+  now_within: Int = 0
+  past_words: Around? = none
+  future_words: Around? = none
+
+  // Lists and money
+  is_feminine: Bool = false
+  uses_oxford: Bool = false
+  most_items: Int = -1
+  other_words: Words? = none
+  money_sign: MoneySign = Symbol
+  drops_cents: Bool = false
+
+  // ---------------------------------------------------------------- how numbers are cut
+
+  // Exactly this many decimals: decimals(2) writes 12.50.
+  fn decimals(self, n: Int) -> Humanizer {
+    var o = self
+    o.most_decimals = within(n)
+    o.keeps_zeros = true
+    o
+  }
+
+  // At most this many decimals, without zeros at the end: 12.5.
+  fn max_decimals(self, n: Int) -> Humanizer {
+    var o = self
+    o.most_decimals = within(n)
+    o.keeps_zeros = false
+    o
+  }
+
+  // At most this many digits, and never fewer than the number has before its point:
+  // digits(3) writes 1.23, 12.3, 123 and 1234.
+  fn digits(self, n: Int) -> Humanizer {
+    var o = self
+    o.most_digits = within(n)
+    o.most_decimals = -1
+    o
+  }
+
+  // Zeros at the end stay: digits(3).keep_zeros() writes 1.20.
+  fn keep_zeros(self) -> Humanizer {
+    var o = self
+    o.keeps_zeros = true
+    o
+  }
+
+  // Which way: "half-up", "half-even", "down" or "up".
+  fn rounding(self, how: Rounding) -> Humanizer {
+    var o = self
+    o.how = how
+    o
+  }
+
+  // +12.5%, for a number that says a change.
+  fn signed(self) -> Humanizer {
+    var o = self
+    o.has_sign = true
+    o
+  }
+
+  // What goes between the thousands: thousands("") for nothing. Money too.
+  fn thousands(self, between: String) -> Humanizer {
+    var o = self
+    o.language.marks.group = between
+    o.language.short_marks.group = between
+    o.language.money_marks.group = between
+    o
+  }
+
+  // What goes before the decimals. Money too.
+  fn point(self, mark: String) -> Humanizer {
+    var o = self
+    o.language.marks.point = mark
+    o.language.short_marks.point = mark
+    o.language.money_marks.point = mark
+    o
+  }
+
+  // Ordinary spaces in place of those that a line isn't cut at, which French and
+  // others put in numbers: for a file, or to compare in a test.
+  fn plain_spaces(self) -> Humanizer {
+    var o = self
+    o.is_plain = true
+    o
+  }
+
+  // The longest text that the parse functions read, in bytes. It's 1000: a text that
+  // arrives from outside can't keep the program busy.
+  fn max_text(self, bytes: Int) -> Humanizer {
+    var o = self
+    o.most_text = bytes
+    o
+  }
+
+  // ---------------------------------------------------------------- how much is said
+
+  // 3h ago, 2h 5m
+  fn short(self) -> Humanizer {
+    var o = self
+    o.style = Short
+    o
+  }
+
+  // 1.2 megabytes
+  fn long(self) -> Humanizer {
+    var o = self
+    o.style = Long
+    o
+  }
+
+  // The units of sizes: "kB" (by 1000), "KiB" or "KB" (by 1024).
+  fn sizes(self, units: SizeUnits) -> Humanizer {
+    var o = self
+    o.size_units = units
+    o
+  }
+
+  // Ordinals and "others" for a feminine word: 1re in French, 2 outras in Portuguese.
+  fn feminine(self) -> Humanizer {
+    var o = self
+    o.is_feminine = true
+    o
+  }
+
+  // ---------------------------------------------------------------- times
+
+  // At most this many parts: parts(2) writes 2 hours 5 minutes. 0 is all of them.
+  fn parts(self, most: Int) -> Humanizer {
+    var o = self
+    o.most_parts = most < 0 ? 0 : most
+    o
+  }
+
+  // The longest unit used: largest("day") writes 45 days, not 1 month.
+  fn largest(self, unit: Unit) -> Humanizer {
+    var o = self
+    o.first_unit = unit.place()
+    o
+  }
+
+  // The shortest unit used.
+  fn smallest(self, unit: Unit) -> Humanizer {
+    var o = self
+    o.last_unit = unit.place()
+    o
+  }
+
+  // Never this unit: skip("week") writes 10 days, not 1 week.
+  fn skip(self, unit: Unit) -> Humanizer {
+    var o = self
+    o.skipped_units = self.skipped_units | (1 << unit.place())
+    o
+  }
+
+  // 2 hours, 5 minutes and 3 seconds
+  fn joined(self) -> Humanizer {
+    var o = self
+    o.joins = true
+    o
+  }
+
+  // To the nearest: 59.7 minutes is 1 hour. Without it, what's left over is dropped,
+  // as a person's age does.
+  fn nearest(self) -> Humanizer {
+    var o = self
+    o.rounds_last = true
+    o
+  }
+
+  // an hour ago, and not 1 hour ago
+  fn with_article(self) -> Humanizer {
+    var o = self
+    o.says_one = true
+    o
+  }
+
+  // yesterday, tomorrow; hier, avant-hier, by the calendar where the moment is seen.
+  fn named_days(self) -> Humanizer {
+    var o = self
+    o.names_days = true
+    o
+  }
+
+  // "just now" for anything under this many seconds. Without it, under one.
+  fn just_now(self, seconds: Int) -> Humanizer {
+    var o = self
+    o.now_within = time.seconds(seconds).ns
+    o
+  }
+
+  // Your own words around the length, with :time where it goes:
+  // labels(":time earlier", ":time later").
+  fn labels(self, past: String, future: String) -> Humanizer {
+    var o = self
+    o.past_words = around(past)
+    o.future_words = around(future)
+    o
+  }
+
+  // ---------------------------------------------------------------- lists and money
+
+  // Laval, Gatineau, and Quebec. Only English has this comma.
+  fn oxford(self) -> Humanizer {
+    var o = self
+    o.uses_oxford = true
+    o
+  }
+
+  // At most this many items, and how many others there are.
+  fn limit(self, items: Int) -> Humanizer {
+    var o = self
+    o.most_items = items < 0 ? 0 : items
+    o
+  }
+
+  // What the others are: others("more city", "more cities").
+  fn others(self, one: String, many: String) -> Humanizer {
+    var o = self
+    o.other_words = Words(" " + many, " " + one)
+    o
+  }
+
+  // How a currency is written: "symbol", "narrow" or "code".
+  fn symbol(self, sign: MoneySign) -> Humanizer {
+    var o = self
+    o.money_sign = sign
+    o
+  }
+
+  // $12, and $12.50
+  fn drop_zero_cents(self) -> Humanizer {
+    var o = self
+    o.drops_cents = true
+    o
+  }
+
+  // ================================================================ numbers
+
+  // With every digit it has, unless a setting says otherwise.
+  fn number[T: Quantity](self, n: T) -> String {
+    scales.number(self, n.figure())
+  }
+
+  // The number of a text, with the separators of the language. Fails with a text that
+  // could be read in two ways: 12,50 in English.
+  fn parse_number(self, text: String) -> Decimal! {
+    self.check_length(text)?
+    reading.number(self.language, text)
+  }
+
+  // A number of up to 1000 digits; max_text() takes longer ones. Its text is as programs
+  // write it, in every language: -1234.50.
+  fn big(self, text: String) -> Big! {
+    self.check_length(text)?
+    reading.big(text)
+  }
+
+  // 1.2K. At most two digits, or those before the point; decimals() and digits() ask
+  // for others.
+  fn compact[T: Quantity](self, n: T) -> String {
+    scales.compact(self, n.figure(), self.language.short_steps, "", "")
+  }
+
+  // 1.2 million
+  fn words[T: Quantity](self, n: T) -> String {
+    scales.compact(self, n.figure(), self.language.long_steps, "", "")
+  }
+
+  // 2nd, 2e, 2º
+  fn ordinal(self, n: Int) -> String {
+    scales.ordinal(self, n)
+  }
+
+  // 12.5 is 12.5%. At most two decimals.
+  fn percent[T: Quantity](self, n: T) -> String {
+    scales.percent(self, n.figure())
+  }
+
+  // 0.125 is 12.5%.
+  fn ratio[T: Quantity](self, n: T) -> String {
+    scales.percent(self, n.figure().shifted(-2))
+  }
+
+  // 12500 Hz is 12.5 kHz, 0.0000125 F is 12.5 µF. At most three digits, or those
+  // before the point.
+  fn si[T: Quantity](self, n: T, unit: String) -> String {
+    scales.si(self, n.figure(), unit)
+  }
+
+  // The number and the unit apart, to give each its own style on a page.
+  fn si_parts[T: Quantity](self, n: T, unit: String) -> Parts {
+    scales.si_parts(self, n.figure(), unit)
+  }
+
+  // The number back, of a text that ends with this unit.
+  fn parse_si(self, text: String, unit: String) -> Decimal! {
+    self.check_length(text)?
+    reading.si(self.language, text, unit)
+  }
+
+  // The number and its word: count(1234, "commande", "commandes"). The language says
+  // which one: French writes 1,5 commande. For plurals without writing them, there's
+  // the inflect package.
+  fn count(self, n: Int, one: String, many: String) -> String {
+    let word = counting.of_figure(Words(many, one), self.language.counts, n.figure())
+    "{self.number(n)} {word}"
+  }
+
+  // ================================================================ sizes
+
+  // 1.2 MB. At most two digits, or those before the point.
+  fn bytes[T: Quantity](self, n: T) -> String {
+    scales.bytes(self, n.figure())
+  }
+
+  // 1.2 MiB: the same as sizes("KiB").bytes(n).
+  fn binary_bytes[T: Quantity](self, n: T) -> String {
+    self.sizes(Binary).bytes(n)
+  }
+
+  // The number and the unit apart.
+  fn bytes_parts[T: Quantity](self, n: T) -> Parts {
+    scales.bytes_parts(self, n.figure())
+  }
+
+  // The bytes of a size, with the units of the language and those of English, by 1000
+  // or by 1024 as they say. With sizes("KB"), 1 KB is 1024.
+  fn parse_bytes(self, text: String) -> Int! {
+    self.check_length(text)?
+    reading.bytes(self, text)
+  }
+
+  // ================================================================ times
+
+  // 3 hours ago, or in 2 days for a moment that's still to come.
+  fn ago(self, t: time.Time) -> String {
+    saying.relative(self, t, time.now())
+  }
+
+  // The same, from another moment than now.
+  fn relative_to(self, t: time.Time, other: time.Time) -> String {
+    saying.relative(self, t, other)
+  }
+
+  // 3 hours before, or 2 days after the other one.
+  fn compared_to(self, t: time.Time, other: time.Time) -> String {
+    saying.compared(self, t, other)
+  }
+
+  // in 2 hours, or 3 hours ago for a length below zero.
+  fn from_now(self, d: time.Duration) -> String {
+    saying.from_now(self, d)
+  }
+
+  // 2 hours 5 minutes. Days are the longest unit, unless largest() says otherwise.
+  fn duration(self, d: time.Duration) -> String {
+    saying.duration(self, d)
+  }
+
+  // From one moment to the other, by the calendar: 1 year 2 months.
+  fn between(self, a: time.Time, b: time.Time) -> String {
+    saying.between(self, a, b)
+  }
+
+  // A length, with the words of the language, long and short, and those of English.
+  fn parse_duration(self, text: String) -> time.Duration! {
+    self.check_length(text)?
+    lengths.duration(self, text)
+  }
+
+  // ================================================================ money
+
+  // $12.50, 12,50 $, R$ 12,50, with the decimals of the currency.
+  fn money(self, amount: Decimal, currency: Currency) -> String {
+    moneys.money(self, amount, currency)
+  }
+
+  // The same for an amount in the smallest unit of the currency, as banks and cards
+  // count: 1250 cents, or 1250 yens.
+  fn cents(self, amount: Int, currency: Currency) -> String {
+    moneys.cents(self, amount, currency)
+  }
+
+  // $1.2M
+  fn compact_money(self, amount: Decimal, currency: Currency) -> String {
+    moneys.compact(self, amount, currency)
+  }
+
+  // ================================================================ lists
+
+  // Laval, Gatineau and Quebec; with limit(1), Laval and 2 others.
+  fn list(self, items: List[String]) -> String {
+    lists.list(self, items, false)
+  }
+
+  // Laval, Gatineau or Quebec
+  fn any_of(self, items: List[String]) -> String {
+    lists.list(self, items, true)
+  }
+
+  // ================================================================ inner steps
+
+  // The text as it goes out. For the package.
+  fn finished(self, text: String) -> String {
+    self.is_plain ? spaces.plain(text) : text
+  }
+
+  private fn check_length(self, text: String) -> ! {
+    if text.len() > self.most_text {
+      return Invalid("this text has {text.len()} bytes, and the most is {self.most_text}: max_text() changes it")
+    }
+  }
+}
+
+// Decimals and digits asked for: from 0 to 1000, so that a wrong number can't fill the
+// memory with zeros.
+private fn within(n: Int) -> Int {
+  n < 0 ? 0 : (n > 1000 ? 1000 : n)
+}
+
+// ":time earlier" is what's before and after :time.
+private fn around(label: String) -> Around {
+  let at = label.find(":time") ?? label.len()
+  let end = at + 5 > label.len() ? label.len() : at + 5
+  Around(label.slice(0, at), label.slice(end, label.len()))
+}

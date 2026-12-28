@@ -1,0 +1,309 @@
+/*
+  numbers/scales.bx: numbers made shorter: 1.2K and 1.2 million, 12.5 kHz, 1.2 MB
+  and 1.1 MiB, percentages and places in a row.
+*/
+
+import humanize.{Humanizer}
+import numbers.figure.{Figure}
+import numbers.{writing}
+import wording.{counting}
+import wording.words.{Step}
+
+// The prefixes of the SI, from 10^-30 to 10^30. The one in the middle is no prefix.
+let PREFIXES = ["q", "r", "y", "z", "a", "f", "p", "n", "µ", "m", "", "k", "M", "G", "T", "P", "E", "Z", "Y", "R", "Q"]
+
+// Those of KiB and of KB.
+let CAPITALS = ["", "K", "M", "G", "T", "P", "E", "Z", "Y", "R", "Q"]
+
+// ================================================================ as asked
+
+/*
+  The number with the decimals that the settings ask for. Without any, it has at
+  most `digits` digits, and never fewer than before its point; -1 leaves it alone.
+*/
+fn shaped(h: Humanizer, f: Figure, digits: Int) -> Figure {
+  divided_and_shaped(h, f, 0, digits, 0)
+}
+
+// The same after dividing by ten `tens` times. `step` says which step that was.
+private fn divided_and_shaped(h: Humanizer, given: Figure, tens: Int, digits: Int, step: Int) -> Figure {
+  let by_decimals = h.most_decimals >= 0
+  let most = by_decimals ? h.most_decimals : (h.most_digits >= 0 ? h.most_digits : digits)
+  if given.big != "" {
+    var f = given.shifted(tens)
+    f.step = step
+    if most < 0 {
+      return f
+    }
+    f = by_decimals ? f.rounded(most, h.how) : f.at_most(most, h.how)
+    if h.keeps_zeros {
+      f.pad = by_decimals ? most : most - f.lead()
+      return f
+    }
+    return f.trimmed()
+  }
+  if most < 0 {
+    return given
+  }
+
+  // The usual numbers, whose digits fit in an Int, in one step.
+  var n = given.n
+  let has = n == 0 ? 0 : given.places + tens
+  let lead = n == 0 ? 1 : figure.digits_in(n) - has
+  var places = by_decimals ? most : (most > lead ? most - lead : 0)
+  if places >= has {
+    places = has
+  } else {
+    n = figure.cut(n, has - places, h.how)
+    if not by_decimals and places > 0 and n >= figure.POWERS[most] {
+      // 9.96 became 10.0.
+      n /= 10
+      places -= 1
+    }
+  }
+
+  if h.keeps_zeros {
+    // Few digits before the point leave more for after it.
+    let pad = by_decimals ? most : most - (n == 0 ? 1 : figure.digits_in(n) - places)
+    return Figure(n, places, given.negative, pad: pad, step: step)
+  }
+  while places > 0 and n % 10 == 0 {
+    n /= 10
+    places -= 1
+  }
+  Figure(n, places, given.negative, step: step)
+}
+
+// The sign in front of it. Zero has none, not even when it was -0.001.
+fn sign(h: Humanizer, f: Figure) -> String {
+  if f.is_zero() {
+    return ""
+  }
+  if f.negative {
+    return h.language.minus
+  }
+  h.has_sign ? "+" : ""
+}
+
+// ================================================================ whole numbers
+
+fn number(h: Humanizer, n: Figure) -> String {
+  let f = shaped(h, n, -1)
+  h.finished(writing.write(sign(h, f), f, h.language.marks, ""))
+}
+
+fn percent(h: Humanizer, n: Figure) -> String {
+  let has_settings = h.most_decimals >= 0 or h.most_digits >= 0
+  let f = has_settings ? shaped(h, n, -1) : n.rounded(2, h.how).trimmed()
+  let around = h.language.percent
+  h.finished(writing.write(sign(h, f) + around.before, f, h.language.marks, around.after))
+}
+
+fn ordinal(h: Humanizer, n: Int) -> String {
+  let l = h.language
+  let words = h.is_feminine ? l.ordinals_feminine : l.ordinals
+  "{n}{counting.of_int(words, l.places, n < 0 ? -(n % 1000) : n)}"
+}
+
+// ================================================================ 1.2K
+
+// A number made shorter; its `step` is the place in `steps`, or -1.
+private fn shortened(h: Humanizer, f: Figure, steps: List[Step]) -> Figure {
+  let power = f.lead() - 1
+  var at = -1
+  while at + 1 < steps.len() and steps[at + 1].from <= power {
+    at += 1
+  }
+  let by = at < 0 ? 0 : steps[at].by
+  let short = divided_and_shaped(h, f, by, 2, at)
+  if at + 1 < steps.len() and short.lead() - 1 + by >= steps[at + 1].from {
+    // 999,999 is 1M, not 1000K.
+    return divided_and_shaped(h, f, steps[at + 1].by, 2, at + 1)
+  }
+  short
+}
+
+// `before` and `after` are for the sign of a currency.
+fn compact(h: Humanizer, n: Figure, steps: List[Step], before: String, after: String) -> String {
+  let l = h.language
+  let f = shortened(h, n, steps)
+  if f.step < 0 {
+    return h.finished(writing.write(sign(h, f) + before, f, l.short_marks, after))
+  }
+  let words = steps[f.step].words
+  if words.exact != "" and f.n == 1 and f.places == 0 and f.pad <= 0 and f.big == "" {
+    return h.finished("{sign(h, f)}{before}{words.exact}{after}")
+  }
+  h.finished(writing.write(sign(h, f) + before, f, l.short_marks, counting.of_figure(words, l.counts, f) + after))
+}
+
+// ================================================================ units
+
+// A number and its unit, apart: "1.2" and "MB".
+type Parts {
+  number: String
+  unit: String
+}
+
+private fn parts(h: Humanizer, f: Figure, unit: String) -> Parts {
+  Parts(h.finished(writing.write(sign(h, f), f, h.language.marks, "")), unit)
+}
+
+// 12500 Hz is 12.5 kHz.
+fn si(h: Humanizer, n: Figure, unit: String) -> String {
+  let f = in_thousands(h, n)
+  let after = unit == "" and f.step == 0 ? "" : "{h.language.unit_space}{PREFIXES[f.step + 10]}{unit}"
+  h.finished(writing.write(sign(h, f), f, h.language.marks, after))
+}
+
+fn si_parts(h: Humanizer, n: Figure, unit: String) -> Parts {
+  let f = in_thousands(h, n)
+  parts(h, f, PREFIXES[f.step + 10] + unit)
+}
+
+private fn in_thousands(h: Humanizer, n: Figure) -> Figure {
+  let tens = floor_third(n.lead() - 1)
+  let f = divided_and_shaped(h, n, tens * 3, 3, tens)
+  f.lead() > 3 and tens < 10 ? divided_and_shaped(h, n, tens * 3 + 3, 3, tens + 1) : f
+}
+
+// How many thousands a power of ten has: -1 for 10^-1. From -10 to 10.
+private fn floor_third(power: Int) -> Int {
+  let tens = power >= 0 ? power / 3 : -((2 - power) / 3)
+  if tens > 10 {
+    return 10
+  }
+  tens < -10 ? -10 : tens
+}
+
+// ================================================================ sizes
+
+fn bytes(h: Humanizer, n: Figure) -> String {
+  let f = sized(h, n)
+  let after = h.style == humanize.Long ? h.language.unit_space + long_unit(h, f) : short_unit(h, f.step, h.language.unit_space)
+  h.finished(writing.write(sign(h, f), f, h.language.marks, after))
+}
+
+fn bytes_parts(h: Humanizer, n: Figure) -> Parts {
+  let f = sized(h, n)
+  parts(h, f, h.style == humanize.Long ? long_unit(h, f) : short_unit(h, f.step, ""))
+}
+
+// Divided by 1000 or by 1024, `step` times.
+private fn sized(h: Humanizer, n: Figure) -> Figure {
+  let is_binary = h.size_units != humanize.Thousands
+  let lead = n.lead()
+  let times = is_binary ? kibis(n) : (lead > 30 ? 10 : (lead < 1 ? 0 : (lead - 1) / 3))
+
+  // Bytes have no decimals, unless the number has some.
+  if times == 0 and n.places <= 0 {
+    return n
+  }
+  let f = is_binary ? divided_and_shaped(h, divided(h, n, times), 0, 2, times) : divided_and_shaped(h, n, times * 3, 2, times)
+  if times < 10 and f.lead() >= 4 and whole_part(f) >= (is_binary ? 1024 : 1000) {
+    // 999,999 is 1 MB, not 1000 kB.
+    return is_binary ? divided_and_shaped(h, divided(h, n, times + 1), 0, 2, times + 1) : divided_and_shaped(h, n, times * 3 + 3, 2, times + 1)
+  }
+  f
+}
+
+private fn short_unit(h: Humanizer, times: Int, space: String) -> String {
+  let byte = h.language.byte
+  if times == 0 {
+    return space + byte
+  }
+  match h.size_units {
+    Thousands -> "{space}{PREFIXES[times + 10]}{byte}"
+    Binary -> "{space}{CAPITALS[times]}i{byte}"
+    Windows -> "{space}{CAPITALS[times]}{byte}"
+  }
+}
+
+private fn long_unit(h: Humanizer, f: Figure) -> String {
+  let l = h.language
+  let words = counting.of_figure(f.step == 0 ? l.bytes : l.prefixed_bytes, l.counts, f).trim()
+  if f.step == 0 {
+    return words
+  }
+  (h.size_units == humanize.Binary ? l.binary_prefixes : l.prefixes)[f.step - 1] + words
+}
+
+// Its whole part, when it has at most 18 digits.
+private fn whole_part(f: Figure) -> Int {
+  let digits = f.big == "" ? "{f.n}" : f.big
+  let lead = f.lead()
+  digits.slice(0, lead < digits.len() ? lead : digits.len()).to_int() ?? 0
+}
+
+// How many times a number divides by 1024 and stays above 1. At most 10.
+private fn kibis(n: Figure) -> Int {
+  if n.big == "" and n.places == 0 {
+    var times = 0
+    var left = n.n >> 10
+    while left > 0 {
+      times += 1
+      left = left >> 10
+    }
+    return times
+  }
+  var times = 0
+  var f = n
+  while times < 10 and f.lead() >= 4 and (f.lead() > 18 or whole_part(f) >= 1024) {
+    f = halved(f)
+    times += 1
+  }
+  times
+}
+
+// Divided by 1024, `times` times.
+private fn divided(h: Humanizer, n: Figure, times: Int) -> Figure {
+  // The usual sizes: the digits that will be written, one more, and a 1 when
+  // something is left after them, so that it rounds as the whole number does.
+  let asked = h.most_decimals >= 0 ? h.most_decimals : (h.most_digits >= 0 ? h.most_digits : 2)
+  if n.big == "" and n.places == 0 and times < 6 and asked < 12 {
+    let bits = times * 10
+    let mask = (1 << bits) - 1
+    var f = n
+    f.n = n.n >> bits
+    var rest = n.n & mask
+    while rest > 0 and f.places <= asked {
+      rest *= 10
+      f.n = f.n * 10 + (rest >> bits)
+      f.places += 1
+      rest = rest & mask
+    }
+    if rest > 0 {
+      f.n = f.n * 10 + 1
+      f.places += 1
+    }
+    return f
+  }
+
+  var f = n
+  for _ in 0..times {
+    f = halved(f)
+  }
+  f
+}
+
+// Divided by 1024 with every digit: it adds at most ten decimals.
+private fn halved(f: Figure) -> Figure {
+  let zeros = f.places < 0 ? -f.places : 0
+  let digits = (f.big == "" ? "{f.n}" : f.big) + "0".repeat(zeros + 10)
+  var out: List[Byte] = List.filled(digits.len(), 48)
+  var rest = 0
+  var first = -1
+  for i in 0..digits.len() {
+    rest = rest * 10 + digits.byte(i) - 48
+    let digit = rest >> 10
+    if digit > 0 {
+      out[i] = 48 + digit
+      if first < 0 {
+        first = i
+      }
+    }
+    rest = rest & 1023
+  }
+  let text = out.to_bytes().to_string() ?? ""
+  f.reading(text.slice(first < 0 ? digits.len() - 1 : first, digits.len()), (f.places > 0 ? f.places : 0) + 10)
+}

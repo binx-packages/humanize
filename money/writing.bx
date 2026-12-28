@@ -1,0 +1,75 @@
+/*
+  money/writing.bx: an amount and its currency, as a language writes them.
+*/
+
+import humanize.{Humanizer}
+import made.currency.{Currency}
+import numbers.{scales, writing}
+import numbers.figure.{Figure}
+import wording.spaces
+
+fn money(h: Humanizer, amount: Decimal, currency: Currency) -> String {
+  let places = h.most_decimals >= 0 ? h.most_decimals : currency.decimals()
+  written(h, amount.figure(), currency, places)
+}
+
+// 1250 cents. Every decimal of the smallest unit is written.
+fn cents(h: Humanizer, amount: Int, currency: Currency) -> String {
+  let places = currency.minor_decimals()
+  written(h, amount.figure().shifted(places), currency, h.most_decimals >= 0 ? h.most_decimals : places)
+}
+
+private fn written(h: Humanizer, n: Figure, currency: Currency, places: Int) -> String {
+  let l = h.language
+  var f = n.rounded(places, h.how)
+  f.pad = places
+  if h.drops_cents and f.trimmed().places <= 0 {
+    f = f.trimmed()
+    f.pad = 0
+  }
+  let ends = around(h, currency)
+  let sign = scales.sign(h, f)
+  // CHF-12.50 in Switzerland, where the minus takes the place of the space.
+  let before = l.money_minus_inside and sign != "" ? ends.sign + sign : sign + ends.before
+  h.finished(writing.write(before, f, l.money_marks, ends.after))
+}
+
+// $1.2M, 1,2 M $
+fn compact(h: Humanizer, amount: Decimal, currency: Currency) -> String {
+  let ends = around(h, currency)
+  scales.compact(h, amount.figure(), h.language.short_steps, ends.before, ends.after)
+}
+
+// ================================================================ signs
+
+private type Ends {
+  sign: String = ""
+  before: String = ""
+  after: String = ""
+}
+
+private fn around(h: Humanizer, currency: Currency) -> Ends {
+  let l = h.language
+  let sign = sign_of(h, currency)
+  if l.money_first {
+    let gap = l.money_space == "" and is_letter(sign.byte(sign.len() - 1)) ? spaces.NO_BREAK : l.money_space
+    return Ends(sign, sign + gap)
+  }
+  Ends(after: l.money_space + sign)
+}
+
+// A sign that ends with a letter or a point stands apart from the number: CHF 12.50.
+private fn is_letter(last: Int) -> Bool {
+  last < 128 and last != 36
+}
+
+private fn sign_of(h: Humanizer, currency: Currency) -> String {
+  let l = h.language
+  let code = currency.text()
+  let sign = l.own_signs[code] ?? l.signs[code] ?? code
+  match h.money_sign {
+    Code -> code
+    Symbol -> sign
+    Narrow -> l.own_narrow_signs[code] ?? l.narrow_signs[code] ?? sign
+  }
+}
