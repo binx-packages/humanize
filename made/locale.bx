@@ -1,0 +1,92 @@
+// Made by `binx run tools/language.bx make` from languages/.
+// Change that, never this file.
+
+// Every language and region, with its code as its text.
+enum Locale {
+  // German
+  De = "de"
+
+  // the same as de
+  DeDE = "de-DE"
+
+  // German, Austria
+  DeAT = "de-AT"
+
+  // German, Switzerland
+  DeCH = "de-CH"
+
+  // English
+  En = "en"
+
+  // the same as en
+  EnUS = "en-US"
+
+  // English, Australia
+  EnAU = "en-AU"
+
+  // English, Canada
+  EnCA = "en-CA"
+
+  // English, the United Kingdom
+  EnGB = "en-GB"
+
+  // English, India
+  EnIN = "en-IN"
+
+  // Spanish
+  Es = "es"
+
+  // the same as es
+  EsES = "es-ES"
+
+  // Spanish, Latin America
+  Es419 = "es-419"
+
+  // Spanish, Argentina
+  EsAR = "es-AR"
+
+  // Spanish, Chile
+  EsCL = "es-CL"
+
+  // Spanish, Colombia
+  EsCO = "es-CO"
+
+  // Spanish, Mexico
+  EsMX = "es-MX"
+
+  // Spanish, the United States
+  EsUS = "es-US"
+
+  // French
+  Fr = "fr"
+
+  // the same as fr
+  FrFR = "fr-FR"
+
+  // the same as fr
+  FrBE = "fr-BE"
+
+  // French, Canada
+  FrCA = "fr-CA"
+
+  // French, Switzerland
+  FrCH = "fr-CH"
+
+  // Italian
+  It = "it"
+
+  // the same as it
+  ItIT = "it-IT"
+
+  // Italian, Switzerland
+  ItCH = "it-CH"
+
+  // Portuguese
+  Pt = "pt"
+
+  // the same as pt
+  PtBR = "pt-BR"
+
+  // Portuguese, Portugal
+  PtPT = "pt-PT"
+}

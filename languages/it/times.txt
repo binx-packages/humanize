@@ -1,0 +1,43 @@
+# Italian: times and lengths.
+
+now: proprio ora
+ago: {0} fa
+ahead: tra {0}
+before: {0} prima
+after: {0} dopo
+
+# Two days ago, yesterday, today, tomorrow, in two days. - when there is no word for it.
+days: l’altro ieri / ieri / oggi / domani / dopodomani
+
+# A length: one, then more.
+year: {0} anno / {0} anni
+month: {0} mese / {0} mesi
+week: {0} settimana / {0} settimane
+day: {0} giorno / {0} giorni
+hour: {0} ora / {0} ore
+minute: {0} minuto / {0} minuti
+second: {0} secondo / {0} secondi
+millisecond: {0} millisecondo / {0} millisecondi
+microsecond: {0} microsecondo / {0} microsecondi
+nanosecond: {0} nanosecondo / {0} nanosecondi
+
+# In short.
+short year: {0} anno / {0} anni
+short month: {0} mese / {0} mesi
+short week: {0} sett.
+short day: {0} g / {0} gg
+short hour: {0} h
+short minute: {0} min
+short second: {0} s
+short millisecond: {0} ms
+short microsecond: {0} µs
+short nanosecond: {0} ns
+
+# With a word for 1.
+a year: un anno
+a month: un mese
+a week: una settimana
+a day: un giorno
+a hour: un’ora
+a minute: un minuto
+a second: un secondo

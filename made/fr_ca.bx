@@ -1,0 +1,121 @@
+// Made by `binx run tools/language.bx make` from languages/.
+// Change that, never this file.
+
+import made.{counting, fr}
+import wording.{Language}
+import wording.words.{Around, Marks, Step, Words}
+
+// French, Canada.
+
+let SHORT_STEPS = [
+  Step(3, 3, Words(" k")),
+  Step(6, 6, Words(" M")),
+  Step(9, 9, Words(" G")),
+  Step(12, 12, Words(" T")),
+]
+
+let LONG_STEPS = [
+  Step(3, 3, Words(" mille")),
+  Step(6, 6, Words(" millions", " million")),
+  Step(9, 9, Words(" milliards", " milliard")),
+  Step(12, 12, Words(" billions", " billion")),
+]
+
+let OWN_SIGNS = {
+  "ARS": "ARS",
+  "AUD": "$ AU",
+  "BMD": "BMD",
+  "BND": "BND",
+  "BZD": "BZD",
+  "CAD": "$",
+  "CLP": "CLP",
+  "CNY": "CN¥",
+  "COP": "COP",
+  "FJD": "FJD",
+  "FKP": "FKP",
+  "GBP": "£",
+  "GIP": "GIP",
+  "HKD": "$ HK",
+  "ILS": "ILS",
+  "INR": "INR",
+  "JPY": "¥",
+  "KRW": "KRW",
+  "LBP": "LBP",
+  "MXN": "MXN",
+  "NAD": "NAD",
+  "NZD": "$ NZ",
+  "SBD": "SBD",
+  "SGD": "$ SG",
+  "SRD": "SRD",
+  "TTD": "TTD",
+  "USD": "$ US",
+  "UYU": "UYU",
+  "VND": "VND",
+  "WST": "WST",
+  "XAF": "XAF",
+  "XOF": "XOF",
+  "XPF": "XPF",
+}
+
+let OWN_NARROW_SIGNS = {
+  "BYN": "Br",
+  "CAD": "$",
+  "GBP": "£",
+  "GEL": "GEL",
+  "ILS": "₪",
+  "INR": "₹",
+  "JPY": "¥",
+  "KMF": "CF",
+  "KRW": "₩",
+  "NIO": "C$",
+  "VND": "₫",
+  "ZMW": "ZK",
+}
+
+let LANGUAGE = Language(
+  marks: Marks(",", " ", 1, 3),
+  short_marks: Marks(",", " ", 2, 3),
+  minus: "-",
+  percent: Around("", " %"),
+  short_steps: SHORT_STEPS,
+  long_steps: LONG_STEPS,
+  counts: counting.Fr,
+  places: counting.OrdinalFr,
+  ordinals: Words("e", "er"),
+  ordinals_feminine: Words("e", "re"),
+  unit_space: " ",
+  byte: "o",
+  bytes: Words(" octets", " octet"),
+  prefixed_bytes: Words(" octets", " octet"),
+  prefixes: fr.PREFIXES,
+  binary_prefixes: fr.BINARY_PREFIXES,
+  now: "à l’instant",
+  ago: Around("il y a ", ""),
+  ahead: Around("dans ", ""),
+  before: Around("", " avant"),
+  after: Around("", " après"),
+  days: fr.DAYS,
+  units: fr.UNITS,
+  short_units: fr.SHORT_UNITS,
+  ago_units: fr.UNITS,
+  ago_short_units: fr.SHORT_UNITS,
+  one_units: fr.ONE_UNITS,
+  ago_one_units: fr.ONE_UNITS,
+  comma: ", ",
+  and_last: " et ",
+  or_last: " ou ",
+  oxford_and: " et ",
+  oxford_or: " ou ",
+  and_before_i: " et ",
+  or_before_o: " ou ",
+  others: Words(" autres", " autre"),
+  others_feminine: Words(" autres", " autre"),
+  money_first: false,
+  money_space: " ",
+  money_minus_inside: false,
+  money_marks: Marks(",", " ", 1, 3),
+  own_signs: OWN_SIGNS,
+  signs: fr.SIGNS,
+  own_narrow_signs: OWN_NARROW_SIGNS,
+  narrow_signs: fr.NARROW_SIGNS,
+)

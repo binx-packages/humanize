@@ -1,0 +1,3 @@
+# Portuguese, Portugal: times and lengths. Only what differs from ../times.txt.
+
+ahead: dentro de {0}

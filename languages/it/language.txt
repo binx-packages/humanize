@@ -1,0 +1,11 @@
+# Italian: what it's called, and how it counts.
+
+name: Italian
+aliases: it-IT
+
+# How it counts, in CLDR's own words: https://unicode.org/reports/tr35/tr35-numbers.html#Language_Plural_Rules
+one: i = 1 and v = 0
+many: e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5
+
+# The same for a place in a row.
+ordinal many: n = 11,8,80,800

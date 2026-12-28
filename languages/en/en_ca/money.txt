@@ -1,0 +1,10 @@
+# English, Canada: money. Only what differs from ../money.txt.
+
+sign CAD: $
+sign JPY: JP¥
+sign USD: US$
+sign XCG: Cg
+
+narrow sign JPY: ¥
+narrow sign USD: $
+narrow sign CAD: -

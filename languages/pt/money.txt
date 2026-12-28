@@ -1,0 +1,118 @@
+# Portuguese: money.
+
+# {sign} is the currency's sign.
+money: {sign}~{0}
+
+# A currency without a line is written with its code.
+sign AUD: AU$
+sign BRL: R$
+sign CAD: CA$
+sign CNY: CN¥
+sign EUR: €
+sign GBP: £
+sign HKD: HK$
+sign ILS: ₪
+sign INR: ₹
+sign JPY: JP¥
+sign KRW: ₩
+sign MXN: MX$
+sign NZD: NZ$
+sign THB: ฿
+sign TWD: NT$
+sign USD: US$
+sign VND: ₫
+sign XAF: FCFA
+sign XCD: EC$
+sign XCG: Cg.
+sign XOF: F~~CFA
+sign XPF: CFPF
+
+# What symbol("narrow") writes instead: a $ that says nothing of the country. - is the sign above.
+narrow sign AFN: ؋
+narrow sign AMD: ֏
+narrow sign AOA: Kz
+narrow sign ARS: $
+narrow sign AUD: $
+narrow sign AZN: ₼
+narrow sign BAM: KM
+narrow sign BBD: $
+narrow sign BDT: ৳
+narrow sign BMD: $
+narrow sign BND: $
+narrow sign BOB: Bs
+narrow sign BSD: $
+narrow sign BWP: P
+narrow sign BYN: р.
+narrow sign BZD: $
+narrow sign CAD: $
+narrow sign CHF: Fr.
+narrow sign CLP: $
+narrow sign CNY: ¥
+narrow sign COP: $
+narrow sign CRC: ₡
+narrow sign CUP: $
+narrow sign CZK: Kč
+narrow sign DKK: kr
+narrow sign DOP: $
+narrow sign EGP: E£
+narrow sign FJD: $
+narrow sign FKP: £
+narrow sign GEL: ₾
+narrow sign GHS: GH₵
+narrow sign GIP: £
+narrow sign GNF: FG
+narrow sign GTQ: Q
+narrow sign GYD: $
+narrow sign HKD: $
+narrow sign HNL: L
+narrow sign HUF: Ft
+narrow sign IDR: Rp
+narrow sign ISK: kr
+narrow sign JMD: $
+narrow sign JPY: ¥
+narrow sign KGS: ⃀
+narrow sign KHR: ៛
+narrow sign KMF: CF
+narrow sign KPW: ₩
+narrow sign KYD: $
+narrow sign KZT: ₸
+narrow sign LAK: ₭
+narrow sign LBP: L£
+narrow sign LKR: Rs
+narrow sign LRD: $
+narrow sign MGA: Ar
+narrow sign MMK: K
+narrow sign MNT: ₮
+narrow sign MUR: Rs
+narrow sign MXN: $
+narrow sign MYR: RM
+narrow sign NAD: $
+narrow sign NGN: ₦
+narrow sign NIO: C$
+narrow sign NOK: kr
+narrow sign NPR: Rs
+narrow sign NZD: $
+narrow sign PHP: ₱
+narrow sign PKR: Rs
+narrow sign PLN: zł
+narrow sign PYG: ₲
+narrow sign RON: L
+narrow sign RUB: ₽
+narrow sign RWF: RF
+narrow sign SBD: $
+narrow sign SEK: kr
+narrow sign SGD: $
+narrow sign SHP: £
+narrow sign SRD: $
+narrow sign SSP: £
+narrow sign STN: Db
+narrow sign SYP: S£
+narrow sign TOP: T$
+narrow sign TRY: ₺
+narrow sign TTD: $
+narrow sign UAH: ₴
+narrow sign USD: $
+narrow sign UYU: $
+narrow sign XCD: $
+narrow sign ZAR: R
+narrow sign ZMW: ZK

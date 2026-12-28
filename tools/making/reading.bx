@@ -1,0 +1,122 @@
+/*
+  tools/making/reading.bx: reads languages/. A line is `key: value`; a line that
+  starts with # is a comment.
+*/
+
+import fs
+
+// A language, or a region: its lines, and those of the language it's a region of.
+type Source {
+  code: String                      // fr-CA
+  own: Map[String, String]
+  base: String = ""                 // fr, for a region
+  parent: Map[String, String] = {}
+
+  // The value of a key, from the region or else from its language.
+  fn get(self, key: String) -> String? {
+    match self.own[key] {
+      some(v) -> v
+      none -> self.parent[key]
+    }
+  }
+
+  fn has(self, key: String) -> Bool {
+    self.own.has(key) or self.parent.has(key)
+  }
+
+  // The first of these keys that is there, or the last one.
+  fn first_key(self, keys: List[String]) -> String {
+    for key in keys {
+      if self.has(key) {
+        return key
+      }
+    }
+    keys.last() ?? ""
+  }
+
+  fn need(self, key: String) -> String! {
+    match self.get(key) {
+      some(v) -> v
+      none -> NotFound("languages/{self.code} has no `{key}:`, and needs it")
+    }
+  }
+
+  // fr_ca: the name of its file in made/.
+  fn module(self) -> String {
+    self.code.lower().replace("-", "_")
+  }
+
+  // The keys that start with this, the region's and its language's, sorted.
+  fn keys(self, start: String) -> List[String] {
+    var out: List[String] = []
+    for map in [self.own, self.parent] {
+      for key in map.keys() {
+        if key.starts_with(start) and not out.contains(key) {
+          out.push(key)
+        }
+      }
+    }
+    out.sort()
+    out
+  }
+}
+
+// Every language, each one followed by its regions.
+fn every(folder: String) -> List[Source]! {
+  var out: List[Source] = []
+  for name in fs.list(folder) {
+    let here = "{folder}/{name}"
+    if not fs.is_dir(here) {
+      continue
+    }
+    let own = lines_of(here)
+    out.push(Source(name, own))
+    for region in fs.list(here) {
+      if fs.is_dir("{here}/{region}") {
+        let code = "{name}-{region.slice(name.len() + 1, region.len()).upper()}"
+        out.push(Source(code, lines_of("{here}/{region}"), name, own))
+      }
+    }
+  }
+  out
+}
+
+// The lines of every text file of a folder.
+private fn lines_of(folder: String) -> Map[String, String]! {
+  var out: Map[String, String] = {}
+  for file in fs.list(folder) {
+    if file.ends_with(".txt") {
+      for key in lines("{folder}/{file}", out) {
+        out[key.name] = key.value
+      }
+    }
+  }
+  out
+}
+
+type Line {
+  name: String
+  value: String
+}
+
+// The lines of one file, none of which may be in `known`.
+fn lines(path: String, known: Map[String, String]) -> List[Line]! {
+  var out: List[Line] = []
+  var seen: List[String] = []
+  for line in fs.lines(path) {
+    if line.trim() == "" or line.starts_with("#") {
+      continue
+    }
+    let at = line.find(":") ?? -1
+    if at < 1 {
+      return Invalid("{path}: this line isn't `key: value`: {line}")
+    }
+    let name = line.slice(0, at).trim()
+    if known.has(name) or seen.contains(name) {
+      return Invalid("{path}: `{name}:` is there twice")
+    }
+    seen.push(name)
+    out.push(Line(name, line.slice(at + 1, line.len()).trim()))
+  }
+  out
+}

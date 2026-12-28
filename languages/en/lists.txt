@@ -1,0 +1,12 @@
+# English: lists.
+
+comma: {0}, {1}
+and: {0} and {1}
+or: {0} or {1}
+
+# With the comma of Oxford, from three on.
+oxford and: {0}, and {1}
+oxford or: {0}, or {1}
+
+# What limit() leaves out.
+others: {0} other / {0} others

@@ -1,0 +1,8 @@
+# French: lists.
+
+comma: {0}, {1}
+and: {0} et {1}
+or: {0} ou {1}
+
+# What limit() leaves out.
+others: {0} autre / {0} autres

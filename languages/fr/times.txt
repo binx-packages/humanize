@@ -1,0 +1,45 @@
+# French: times and lengths.
+
+# ~ is a no-break space.
+now: à l’instant
+ago: il y a {0}
+ahead: dans {0}
+before: {0} avant
+after: {0} après
+
+# Two days ago, yesterday, today, tomorrow, in two days. - when there is no word for it.
+days: avant-hier / hier / aujourd’hui / demain / après-demain
+
+# A length: one, then more.
+year: {0} an / {0} ans
+month: {0} mois
+week: {0} semaine / {0} semaines
+day: {0} jour / {0} jours
+hour: {0} heure / {0} heures
+minute: {0} minute / {0} minutes
+second: {0} seconde / {0} secondes
+millisecond: {0} milliseconde / {0} millisecondes
+microsecond: {0} microseconde / {0} microsecondes
+nanosecond: {0} nanoseconde / {0} nanosecondes
+
+# In short.
+short year: {0}~an / {0}~ans
+# CLDR has "3 m.", which reads as metres.
+short month: {0}~mois
+short week: {0}~sem.
+short day: {0}~j
+short hour: {0}~h
+short minute: {0}~min
+short second: {0}~s
+short millisecond: {0}~ms
+short microsecond: {0}~µs
+short nanosecond: {0}~ns
+
+# With a word for 1.
+a year: un an
+a month: un mois
+a week: une semaine
+a day: un jour
+a hour: une heure
+a minute: une minute
+a second: une seconde

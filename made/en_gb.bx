@@ -1,0 +1,73 @@
+// Made by `binx run tools/language.bx make` from languages/.
+// Change that, never this file.
+
+import made.{counting, en}
+import wording.{Language}
+import wording.words.{Around, Marks, Step, Words}
+
+// English, the United Kingdom.
+
+let SHORT_STEPS = [
+  Step(3, 3, Words("k")),
+  Step(6, 6, Words("m")),
+  Step(9, 9, Words("bn")),
+  Step(12, 12, Words("tn")),
+]
+
+let OWN_SIGNS = {
+  "JPY": "JP¥",
+  "USD": "US$",
+}
+
+let OWN_NARROW_SIGNS = {
+  "JPY": "¥",
+  "USD": "$",
+}
+
+let LANGUAGE = Language(
+  marks: Marks(".", ",", 1, 3),
+  short_marks: Marks(".", ",", 2, 3),
+  minus: "-",
+  percent: Around("", "%"),
+  short_steps: SHORT_STEPS,
+  long_steps: en.LONG_STEPS,
+  counts: counting.De,
+  places: counting.OrdinalEn,
+  ordinals: Words("th", "st", two: "nd", few: "rd"),
+  ordinals_feminine: Words("th", "st", two: "nd", few: "rd"),
+  unit_space: " ",
+  byte: "B",
+  bytes: Words(" bytes", " byte"),
+  prefixed_bytes: Words(" bytes", " byte"),
+  prefixes: en.PREFIXES,
+  binary_prefixes: en.BINARY_PREFIXES,
+  now: "just now",
+  ago: Around("", " ago"),
+  ahead: Around("in ", ""),
+  before: Around("", " before"),
+  after: Around("", " after"),
+  days: en.DAYS,
+  units: en.UNITS,
+  short_units: en.SHORT_UNITS,
+  ago_units: en.UNITS,
+  ago_short_units: en.SHORT_UNITS,
+  one_units: en.ONE_UNITS,
+  ago_one_units: en.ONE_UNITS,
+  comma: ", ",
+  and_last: " and ",
+  or_last: " or ",
+  oxford_and: ", and ",
+  oxford_or: ", or ",
+  and_before_i: " and ",
+  or_before_o: " or ",
+  others: Words(" others", " other"),
+  others_feminine: Words(" others", " other"),
+  money_first: true,
+  money_space: "",
+  money_minus_inside: false,
+  money_marks: Marks(".", ",", 1, 3),
+  own_signs: OWN_SIGNS,
+  signs: en.SIGNS,
+  own_narrow_signs: OWN_NARROW_SIGNS,
+  narrow_signs: en.NARROW_SIGNS,
+)

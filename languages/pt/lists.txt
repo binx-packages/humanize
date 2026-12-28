@@ -1,0 +1,9 @@
+# Portuguese: lists.
+
+comma: {0}, {1}
+and: {0} e {1}
+or: {0} ou {1}
+
+# What limit() leaves out.
+others: {0} outro / {0} outros
+others feminine: {0} outra / {0} outras

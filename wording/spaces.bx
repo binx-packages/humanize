@@ -1,0 +1,30 @@
+/*
+  wording/spaces.bx: the spaces that a line isn't cut at, between a number and what
+  goes with it.
+*/
+
+// These two look like a space here, and aren't: U+00A0, and the narrow U+202F.
+let NO_BREAK = " "
+let NARROW = " "
+
+// The text with ordinary spaces.
+fn plain(text: String) -> String {
+  text.replace(NO_BREAK, " ").replace(NARROW, " ")
+}
+
+// What somebody typed or copied, with ordinary spaces and apostrophes.
+fn typed(text: String) -> String {
+  if is_ascii(text) {
+    return text.trim()
+  }
+  plain(text).replace("’", "'").replace("−", "-").trim()
+}
+
+private fn is_ascii(text: String) -> Bool {
+  for i in 0..text.len() {
+    if text.byte(i) >= 128 {
+      return false
+    }
+  }
+  true
+}

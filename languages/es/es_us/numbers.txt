@@ -1,0 +1,8 @@
+# Spanish, the United States: numbers and sizes. Only what differs from ../numbers.txt.
+
+point: .
+group: ,
+least group: 1
+percent: {0}%
+
+short 3: {0}~K

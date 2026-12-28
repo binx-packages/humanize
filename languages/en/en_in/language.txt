@@ -1,0 +1,3 @@
+# English, India: what it's called, and how it counts. Only what differs from ../language.txt.
+
+name: English, India

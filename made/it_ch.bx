@@ -1,0 +1,56 @@
+// Made by `binx run tools/language.bx make` from languages/.
+// Change that, never this file.
+
+import made.{counting, it}
+import wording.{Language}
+import wording.words.{Around, Marks, Words}
+
+// Italian, Switzerland.
+
+let LANGUAGE = Language(
+  marks: Marks(".", "'", 2, 3),
+  short_marks: Marks(".", "'", 2, 3),
+  minus: "-",
+  percent: Around("", "%"),
+  short_steps: it.SHORT_STEPS,
+  long_steps: it.LONG_STEPS,
+  counts: counting.It,
+  places: counting.OrdinalIt,
+  ordinals: Words("º"),
+  ordinals_feminine: Words("ª"),
+  unit_space: " ",
+  byte: "B",
+  bytes: Words(" byte"),
+  prefixed_bytes: Words(" byte"),
+  prefixes: it.PREFIXES,
+  binary_prefixes: it.BINARY_PREFIXES,
+  now: "proprio ora",
+  ago: Around("", " fa"),
+  ahead: Around("tra ", ""),
+  before: Around("", " prima"),
+  after: Around("", " dopo"),
+  days: it.DAYS,
+  units: it.UNITS,
+  short_units: it.SHORT_UNITS,
+  ago_units: it.UNITS,
+  ago_short_units: it.SHORT_UNITS,
+  one_units: it.ONE_UNITS,
+  ago_one_units: it.ONE_UNITS,
+  comma: ", ",
+  and_last: " e ",
+  or_last: " o ",
+  oxford_and: " e ",
+  oxford_or: " o ",
+  and_before_i: " e ",
+  or_before_o: " o ",
+  others: Words(" altri", " altro"),
+  others_feminine: Words(" altre", " altra"),
+  money_first: true,
+  money_space: " ",
+  money_minus_inside: true,
+  money_marks: Marks(".", "'", 2, 3),
+  own_signs: {},
+  signs: it.SIGNS,
+  own_narrow_signs: {},
+  narrow_signs: it.NARROW_SIGNS,
+)

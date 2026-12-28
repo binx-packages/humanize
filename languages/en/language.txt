@@ -1,0 +1,12 @@
+# English: what it's called, and how it counts.
+
+name: English
+aliases: en-US
+
+# How it counts, in CLDR's own words: https://unicode.org/reports/tr35/tr35-numbers.html#Language_Plural_Rules
+one: i = 1 and v = 0
+
+# The same for a place in a row.
+ordinal one: n % 10 = 1 and n % 100 != 11
+ordinal two: n % 10 = 2 and n % 100 != 12
+ordinal few: n % 10 = 3 and n % 100 != 13

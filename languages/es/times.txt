@@ -1,0 +1,43 @@
+# Spanish: times and lengths.
+
+now: ahora mismo
+ago: hace {0}
+ahead: dentro de {0}
+before: {0} antes
+after: {0} después
+
+# Two days ago, yesterday, today, tomorrow, in two days. - when there is no word for it.
+days: anteayer / ayer / hoy / mañana / pasado mañana
+
+# A length: one, then more.
+year: {0} año / {0} años
+month: {0} mes / {0} meses
+week: {0} semana / {0} semanas
+day: {0} día / {0} días
+hour: {0} hora / {0} horas
+minute: {0} minuto / {0} minutos
+second: {0} segundo / {0} segundos
+millisecond: {0} milisegundo / {0} milisegundos
+microsecond: {0} microsegundo / {0} microsegundos
+nanosecond: {0} nanosegundo / {0} nanosegundos
+
+# In short.
+short year: {0} a
+short month: {0} mes / {0} meses
+short week: {0} sem.
+short day: {0} d
+short hour: {0} h
+short minute: {0} min
+short second: {0} s
+short millisecond: {0} ms
+short microsecond: {0} µs
+short nanosecond: {0} ns
+
+# With a word for 1.
+a year: un año
+a month: un mes
+a week: una semana
+a day: un día
+a hour: una hora
+a minute: un minuto
+a second: un segundo

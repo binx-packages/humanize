@@ -1,0 +1,3 @@
+# German, Austria: numbers and sizes. Only what differs from ../numbers.txt.
+
+group: ~

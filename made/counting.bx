@@ -1,0 +1,104 @@
+// Made by `binx run tools/language.bx make` from languages/.
+// Change that, never this file.
+
+import wording.words.{Form}
+
+// How a language counts. Always has one form for every number.
+enum Rule {
+  Always
+  De
+  OrdinalEn
+  Es
+  OrdinalEs
+  Fr
+  OrdinalFr
+  It
+  OrdinalIt
+}
+
+// The form for a number: `i` is its whole part, `v` how many decimals are written,
+// `f` what they say with their last zeros, `t` without.
+fn form(rule: Rule, i: Int, v: Int, f: Int, t: Int) -> Form {
+  match rule {
+    Always -> words.Other
+    De -> de(i, v, f, t)
+    OrdinalEn -> ordinalen(i, v, f, t)
+    Es -> es(i, v, f, t)
+    OrdinalEs -> ordinales(i, v, f, t)
+    Fr -> fr(i, v, f, t)
+    OrdinalFr -> ordinalfr(i, v, f, t)
+    It -> it(i, v, f, t)
+    OrdinalIt -> ordinalit(i, v, f, t)
+  }
+}
+
+private fn de(i: Int, v: Int, f: Int, t: Int) -> Form {
+  if i == 1 and v == 0 {
+    return words.One
+  }
+  words.Other
+}
+
+private fn ordinalen(i: Int, v: Int, f: Int, t: Int) -> Form {
+  if t == 0 and i % 10 == 1 and (t > 0 or not (i % 100 == 11)) {
+    return words.One
+  }
+  if t == 0 and i % 10 == 2 and (t > 0 or not (i % 100 == 12)) {
+    return words.Two
+  }
+  if t == 0 and i % 10 == 3 and (t > 0 or not (i % 100 == 13)) {
+    return words.Few
+  }
+  words.Other
+}
+
+private fn es(i: Int, v: Int, f: Int, t: Int) -> Form {
+  if t == 0 and i == 1 {
+    return words.One
+  }
+  if i != 0 and i % 1000000 == 0 and v == 0 {
+    return words.Many
+  }
+  words.Other
+}
+
+private fn ordinales(i: Int, v: Int, f: Int, t: Int) -> Form {
+  if t == 0 and (i % 10 == 1 or i % 10 == 3) and (t > 0 or not (i % 100 == 11)) {
+    return words.One
+  }
+  words.Other
+}
+
+private fn fr(i: Int, v: Int, f: Int, t: Int) -> Form {
+  if i <= 1 {
+    return words.One
+  }
+  if i != 0 and i % 1000000 == 0 and v == 0 {
+    return words.Many
+  }
+  words.Other
+}
+
+private fn ordinalfr(i: Int, v: Int, f: Int, t: Int) -> Form {
+  if t == 0 and i == 1 {
+    return words.One
+  }
+  words.Other
+}
+
+private fn it(i: Int, v: Int, f: Int, t: Int) -> Form {
+  if i == 1 and v == 0 {
+    return words.One
+  }
+  if i != 0 and i % 1000000 == 0 and v == 0 {
+    return words.Many
+  }
+  words.Other
+}
+
+private fn ordinalit(i: Int, v: Int, f: Int, t: Int) -> Form {
+  if t == 0 and (i == 11 or i == 8 or i == 80 or i == 800) {
+    return words.Many
+  }
+  words.Other
+}

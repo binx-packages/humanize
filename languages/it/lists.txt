@@ -1,0 +1,9 @@
+# Italian: lists.
+
+comma: {0}, {1}
+and: {0} e {1}
+or: {0} o {1}
+
+# What limit() leaves out.
+others: {0} altro / {0} altri
+others feminine: {0} altra / {0} altre

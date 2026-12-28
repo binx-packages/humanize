@@ -1,0 +1,6 @@
+# English, the United Kingdom: numbers and sizes. Only what differs from ../numbers.txt.
+
+short 3: {0}k
+short 6: {0}m
+short 9: {0}bn
+short 12: {0}tn

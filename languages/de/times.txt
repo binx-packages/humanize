@@ -1,0 +1,58 @@
+# German: times and lengths.
+
+now: gerade eben
+ago: vor {0}
+ahead: in {0}
+before: {0} zuvor
+after: {0} danach
+
+# Two days ago, yesterday, today, tomorrow, in two days. - when there is no word for it.
+days: vorgestern / gestern / heute / morgen / übermorgen
+
+# A length: one, then more.
+year: {0} Jahr / {0} Jahre
+month: {0} Monat / {0} Monate
+week: {0} Woche / {0} Wochen
+day: {0} Tag / {0} Tage
+hour: {0} Stunde / {0} Stunden
+minute: {0} Minute / {0} Minuten
+second: {0} Sekunde / {0} Sekunden
+millisecond: {0} Millisekunde / {0} Millisekunden
+microsecond: {0} Mikrosekunde / {0} Mikrosekunden
+nanosecond: {0} Nanosekunde / {0} Nanosekunden
+
+# After `ago` and `ahead`, where the words change.
+ago year: {0} Jahr / {0} Jahren
+ago month: {0} Monat / {0} Monaten
+ago day: {0} Tag / {0} Tagen
+ago short year: {0} Jahr / {0} Jahren
+ago short month: {0} Monat / {0} Monaten
+ago short day: {0} Tag / {0} Tagen
+ago a year: einem Jahr
+ago a month: einem Monat
+ago a week: einer Woche
+ago a day: einem Tag
+ago a hour: einer Stunde
+ago a minute: einer Minute
+ago a second: einer Sekunde
+
+# In short.
+short year: {0} Jahr / {0} Jahre
+short month: {0} Monat / {0} Monate
+short week: {0} Woche / {0} Wochen
+short day: {0} Tag / {0} Tage
+short hour: {0} Std.
+short minute: {0} Min.
+short second: {0} Sek.
+short millisecond: {0} ms
+short microsecond: {0} µs
+short nanosecond: {0} ns
+
+# With a word for 1.
+a year: ein Jahr
+a month: ein Monat
+a week: eine Woche
+a day: ein Tag
+a hour: eine Stunde
+a minute: eine Minute
+a second: eine Sekunde

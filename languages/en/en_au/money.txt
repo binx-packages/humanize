@@ -1,0 +1,43 @@
+# English, Australia: money. Only what differs from ../money.txt.
+
+sign AUD: $
+sign SCR: Rs
+sign XPF: CFP
+sign BRL: BRL
+sign CAD: CAD
+sign CNY: CNY
+sign EUR: EUR
+sign GBP: GBP
+sign HKD: HKD
+sign ILS: ILS
+sign INR: INR
+sign JPY: JPY
+sign KRW: KRW
+sign MXN: MXN
+sign NZD: NZD
+sign PHP: PHP
+sign TWD: TWD
+sign USD: USD
+sign VND: VND
+sign XAF: XAF
+sign XCD: XCD
+sign XOF: XOF
+
+narrow sign BDT: Tk
+narrow sign BRL: R$
+narrow sign CUP: ₱
+narrow sign EGP: £
+narrow sign EUR: €
+narrow sign GBP: £
+narrow sign ILS: ₪
+narrow sign INR: ₹
+narrow sign ISK: Kr
+narrow sign JPY: ¥
+narrow sign KRW: ₩
+narrow sign PHP: ₱
+narrow sign PYG: Gs
+narrow sign SEK: Kr
+narrow sign USD: $
+narrow sign UYU: $U
+narrow sign VND: ₫
+narrow sign AUD: -

@@ -1,0 +1,4 @@
+# German, Switzerland: what it's called, and how it counts. Only what differs from ../language.txt.
+
+name: German, Switzerland
+covers: de-LI

@@ -1,0 +1,89 @@
+/*
+  tools/making/arguments.bx: what tools/language.bx does with its arguments.
+*/
+
+import command
+import tools.making.{counting, reading, writing}
+
+let HELP = """
+  The languages of humanize. Each one is a folder of languages/, with a text file
+  for each topic, and a folder in it for each region that writes something in
+  another way.
+
+    binx run tools/language.bx new nl
+        The files of a language, from Unicode's CLDR (tools/download.sh first,
+        once). What CLDR doesn't have is explained in them, for you to write.
+
+    binx run tools/language.bx new nl-BE
+        A region: only what differs from its language.
+
+    binx run tools/language.bx check nl
+        Is something missing or wrong? Without a code, in every language.
+
+    binx run tools/language.bx diff nl
+        Where the files say something else than CLDR.
+
+    binx run tools/language.bx make
+        Writes made/, which programs use. Run it after every change; the tests
+        fail when you forget.
+  """
+
+// Where the languages are, where what's made from them goes, and the program that
+// reads CLDR.
+type Places {
+  languages: String = "languages"
+  made: String = "made"
+  python: String = "python3"
+  cldr: String = "tools/cldr.py"
+}
+
+// What to print. Fails with what to say when something is wrong.
+fn run(args: List[String], places: Places) -> String! {
+  let code = args.len() > 1 ? args[1] : ""
+  match args.first() ?? "help" {
+    "help", "--help" -> HELP
+    "make" -> make(places)
+    "check" -> check(places, code)
+    "new", "diff" -> cldr(places, args[0], code)
+    _ -> Invalid("there's no '{args[0]}'.\n\n{HELP}")
+  }
+}
+
+private fn make(places: Places) -> String! {
+  let changed = writing.make(places.languages, places.made)
+  if changed.len() == 0 {
+    return "Nothing to change in {places.made}/."
+  }
+  "Wrote {changed.join(", ")}."
+}
+
+private fn check(places: Places, code: String) -> String! {
+  var names: List[String] = []
+  let sources = reading.every(places.languages)
+  let rules = counting.rules(sources)
+  for l in sources {
+    if code == "" or l.code == code {
+      let _ = writing.language_file(l, rules)
+      names.push(l.code)
+    }
+  }
+  if names.len() == 0 {
+    return NotFound("there's no {code} in {places.languages}/")
+  }
+  "Nothing is missing in {names.join(", ")}."
+}
+
+private fn cldr(places: Places, what: String, code: String) -> String! {
+  if code == "" {
+    return Invalid("{what} what? The code of a language: {what} nl")
+  }
+  let done = command.new(places.python).args([places.cldr, what, code]).run()
+  if done.code != 0 {
+    return Failed("{done.errors()}{done.output()}")
+  }
+  let notes = done.errors() + done.output()
+  if what == "diff" {
+    return notes ?: "The same as CLDR."
+  }
+  "{notes}\nNow read the files, write what's explained at their end, then: binx run tools/language.bx make"
+}

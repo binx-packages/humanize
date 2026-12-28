@@ -1,0 +1,4 @@
+# French, Switzerland: numbers and sizes. Only what differs from ../numbers.txt.
+
+group: '
+percent: {0}%

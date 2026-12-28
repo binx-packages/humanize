@@ -1,0 +1,4 @@
+# Spanish, Colombia: what it's called, and how it counts. Only what differs from ../language.txt.
+
+name: Spanish, Colombia
+covers: es-BO es-EC es-PY es-UY es-VE

@@ -1,0 +1,82 @@
+// Made by `binx run tools/language.bx make` from languages/.
+// Change that, never this file.
+
+import made.{counting, es}
+import wording.{Language}
+import wording.words.{Around, Marks, Step, Words}
+
+// Spanish, Mexico.
+
+let SHORT_STEPS = [
+  Step(3, 3, Words(" k")),
+  Step(6, 6, Words(" M")),
+  Step(10, 9, Words(" mil M")),
+  Step(12, 12, Words(" B")),
+]
+
+let OWN_SIGNS = {
+  "EUR": "EUR",
+  "MRU": "UM",
+  "MXN": "$",
+  "THB": "THB",
+  "USD": "USD",
+  "VND": "VND",
+}
+
+let OWN_NARROW_SIGNS = {
+  "BYN": "p.",
+  "EGP": "E£",
+  "EUR": "€",
+  "MXN": "$",
+  "RON": "lei",
+  "THB": "฿",
+  "VND": "₫",
+}
+
+let LANGUAGE = Language(
+  marks: Marks(".", ",", 1, 3),
+  short_marks: Marks(".", ",", 2, 3),
+  minus: "-",
+  percent: Around("", "%"),
+  short_steps: SHORT_STEPS,
+  long_steps: es.LONG_STEPS,
+  counts: counting.Es,
+  places: counting.OrdinalEs,
+  ordinals: Words(".º"),
+  ordinals_feminine: Words(".ª"),
+  unit_space: " ",
+  byte: "B",
+  bytes: Words(" bytes", " byte"),
+  prefixed_bytes: Words(" bytes", " byte"),
+  prefixes: es.PREFIXES,
+  binary_prefixes: es.BINARY_PREFIXES,
+  now: "ahora mismo",
+  ago: Around("hace ", ""),
+  ahead: Around("dentro de ", ""),
+  before: Around("", " antes"),
+  after: Around("", " después"),
+  days: es.DAYS,
+  units: es.UNITS,
+  short_units: es.SHORT_UNITS,
+  ago_units: es.UNITS,
+  ago_short_units: es.SHORT_UNITS,
+  one_units: es.ONE_UNITS,
+  ago_one_units: es.ONE_UNITS,
+  comma: ", ",
+  and_last: " y ",
+  or_last: " o ",
+  oxford_and: " y ",
+  oxford_or: " o ",
+  and_before_i: " e ",
+  or_before_o: " u ",
+  others: Words(" otros", " otro"),
+  others_feminine: Words(" otras", " otra"),
+  money_first: true,
+  money_space: "",
+  money_minus_inside: false,
+  money_marks: Marks(".", ",", 1, 3),
+  own_signs: OWN_SIGNS,
+  signs: es.SIGNS,
+  own_narrow_signs: OWN_NARROW_SIGNS,
+  narrow_signs: es.NARROW_SIGNS,
+)

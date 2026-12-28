@@ -1,0 +1,48 @@
+# French, Canada: money. Only what differs from ../money.txt.
+
+sign AUD: $~AU
+sign CAD: $
+sign CNY: CN¥
+sign GBP: £
+sign HKD: $~HK
+sign JPY: ¥
+sign NZD: $~NZ
+sign SGD: $~SG
+sign USD: $~US
+sign ARS: ARS
+sign BMD: BMD
+sign BND: BND
+sign BZD: BZD
+sign CLP: CLP
+sign COP: COP
+sign FJD: FJD
+sign FKP: FKP
+sign GIP: GIP
+sign ILS: ILS
+sign INR: INR
+sign KRW: KRW
+sign LBP: LBP
+sign MXN: MXN
+sign NAD: NAD
+sign SBD: SBD
+sign SRD: SRD
+sign TTD: TTD
+sign UYU: UYU
+sign VND: VND
+sign WST: WST
+sign XAF: XAF
+sign XOF: XOF
+sign XPF: XPF
+
+narrow sign BYN: Br
+narrow sign ILS: ₪
+narrow sign INR: ₹
+narrow sign KMF: CF
+narrow sign KRW: ₩
+narrow sign NIO: C$
+narrow sign VND: ₫
+narrow sign ZMW: ZK
+narrow sign CAD: -
+narrow sign GBP: -
+narrow sign GEL: -
+narrow sign JPY: -

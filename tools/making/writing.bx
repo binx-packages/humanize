@@ -1,0 +1,406 @@
+/*
+  tools/making/writing.bx: writes made/ from languages/.
+*/
+
+import fs
+import tools.making.{money}
+import tools.making.counting.{Rule}
+import tools.making.reading.{Source}
+
+let HEADER = "// Made by `binx run tools/language.bx make` from languages/.\n// Change that, never this file.\n\n"
+
+let UNITS = ["year", "month", "week", "day", "hour", "minute", "second", "millisecond", "microsecond", "nanosecond"]
+
+// Writes the files that changed, and gives their names.
+fn make(languages: String, made: String) -> List[String]! {
+  let all = files(languages)
+  let changed = stale(all, made)
+  for name in changed {
+    fs.write("{made}/{name}", all[name] ?? "")
+  }
+  changed
+}
+
+// The files that aren't in `made` as they should be.
+fn stale(all: Map[String, String], made: String) -> List[String] {
+  var out: List[String] = []
+  for name in all.keys() {
+    if (fs.read("{made}/{name}") ?? "") != (all[name] ?? "") {
+      out.push(name)
+    }
+  }
+  out
+}
+
+// Every file of made/, by its name.
+fn files(languages: String) -> Map[String, String]! {
+  let sources = reading.every(languages)
+  let rules = counting.rules(sources)
+  var out: Map[String, String] = {}
+  for l in sources {
+    out["{l.module()}.bx"] = language_file(l, rules)
+  }
+  out["locale.bx"] = locale_file(sources)
+  out["locales.bx"] = locales_file(sources)
+  out["counting.bx"] = counting.file(rules)
+  out["currency.bx"] = money.file("{languages}/currencies.txt")
+  out
+}
+
+// ================================================================ texts
+
+// A text of BinX, ~ and ~~ as the spaces they stand for.
+fn quoted(text: String) -> String {
+  let spaces = text.replace("~~", character([226, 128, 175])).replace("~", character([194, 160]))
+  "\"" + spaces.replace("\\", "\\\\").replace("\"", "\\\"").replace("\{", "\\\{") + "\""
+}
+
+private fn character(bytes: List[Int]) -> String {
+  String.from_bytes(bytes) ?? ""
+}
+
+fn texts(list: List[String]) -> String {
+  var out: List[String] = []
+  for t in list {
+    out.push(quoted(t))
+  }
+  "[{out.join(", ")}]"
+}
+
+// A list, an item a line, as `binx fmt` writes it.
+fn rows(list: List[String]) -> String {
+  "[\n  {list.join(",\n  ")},\n]"
+}
+
+// What's before and after {0}. Fails when there's no {0}.
+fn around(l: Source, key: String, hole: String) -> List[String]! {
+  let parts = l.need(key).split(hole)
+  if parts.len() != 2 {
+    return Invalid("languages/{l.code}: `{key}:` needs {hole} once")
+  }
+  parts
+}
+
+private fn around_value(l: Source, key: String) -> String! {
+  let parts = around(l, key, "\{0}")
+  "Around({quoted(parts[0])}, {quoted(parts[1])})"
+}
+
+// Words(" hours", " hour"), from `{0} hour / {0} hours`.
+fn words(l: Source, key: String) -> String! {
+  words_of(l, key, l.need(key))
+}
+
+private fn words_of(l: Source, key: String, text: String) -> String! {
+  let parts = text.split(" / ")
+  var given: Map[String, String] = {}
+  for i in 0..parts.len() {
+    var form = i == parts.len() - 1 ? "other" : "one"
+    var words = parts[i]
+    let space = words.find(" ") ?? 0
+    let first = words.slice(0, space)
+    if ["1", "zero", "one", "two", "few", "many", "other"].contains(first) {
+      form = first
+      words = words.slice(space + 1, words.len())
+    }
+    if form == "1" or not words.contains("\{0}") {
+      given["exact"] = words
+    } else if words.starts_with("\{0}") {
+      given[form] = words.slice(3, words.len())
+    } else {
+      return Invalid("languages/{l.code}: `{key}:` has words before the number, which humanize can't write yet")
+    }
+  }
+  match given["other"] {
+    some(other) -> {
+      var out = [quoted(other)]
+      for form in ["one", "zero", "two", "few", "many", "exact"] {
+        match given[form] {
+          some(w) -> out.push(out.len() == 1 and form == "one" ? quoted(w) : "{form}: {quoted(w)}")
+          none -> {}
+        }
+      }
+      "Words({out.join(", ")})"
+    }
+    none -> Invalid("languages/{l.code}: `{key}:` needs a form for the other numbers, the last one")
+  }
+}
+
+// ================================================================ one language
+
+// A field of Language with its value. One that's long is a constant of the file,
+// which a region takes from its language when it's the same.
+private type Field {
+  name: String
+  value: String
+  is_long: Bool = false
+}
+
+fn language_file(l: Source, rules: List[Rule]) -> String! {
+  let mine = fields_of(l, rules)
+  var known: Map[String, String] = {}
+  if l.base != "" {
+    for f in fields_of(Source(l.base, l.parent), rules) {
+      if f.is_long and not known.has(f.value) {
+        known[f.value] = "{l.base}.{f.name.upper()}"
+      }
+    }
+  }
+
+  var constants = ""
+  var fields: List[String] = []
+  for f in mine {
+    if not f.is_long or f.value == "\{}" {
+      fields.push("  {f.name}: {f.value},")
+      continue
+    }
+    if not known.has(f.value) {
+      known[f.value] = f.name.upper()
+      constants += "let {f.name.upper()} = {f.value}\n\n"
+    }
+    fields.push("  {f.name}: {known[f.value] ?? ""},")
+  }
+  let body = "{constants}let LANGUAGE = Language(\n{fields.join("\n")}\n)\n"
+
+  var kinds: List[String] = []
+  for kind in ["Around", "Marks", "Step", "Words"] {
+    if body.contains("{kind}(") {
+      kinds.push(kind)
+    }
+  }
+  let modules = body.contains(" {l.base}.") ? "counting, {l.base}" : "counting"
+  let imports = "import made.\{{modules}}\nimport wording.\{Language}\nimport wording.words.\{{kinds.join(", ")}}"
+  "{HEADER}{imports}\n\n// {l.need("name")}.\n\n{body}"
+}
+
+// The separators, from the keys that have them.
+private fn marks(l: Source, point: String, group: String, least: String) -> String! {
+  "Marks({quoted(l.need(point))}, {quoted(l.need(group))}, {least}, {l.get("later groups") ?? "3"})"
+}
+
+// In the order of the type: wording/language.bx says what each one is.
+private fn fields_of(l: Source, rules: List[Rule]) -> List[Field]! {
+  let sign = around(l, "money", "\{sign}")
+  let first = sign[0] == ""
+  let least = l.need("least group")
+  let pay = l.get("money least group") ?? least
+  let prefixed = l.first_key(["prefixed bytes", "bytes"])
+  [
+    Field("marks", marks(l, "point", "group", least)),
+    Field("short_marks", marks(l, "point", "group", least == "1" ? "2" : least)),
+    Field("minus", quoted(l.need("minus"))),
+    Field("percent", around_value(l, "percent")),
+    Field("short_steps", steps(l, "short "), true),
+    Field("long_steps", steps(l, "long "), true),
+    Field("counts", "counting.{counting.name_of(rules, l, "")}"),
+    Field("places", "counting.{counting.name_of(rules, l, "ordinal ")}"),
+    Field("ordinals", words(l, "ordinal")),
+    Field("ordinals_feminine", words(l, l.first_key(["ordinal feminine", "ordinal"]))),
+
+    Field("unit_space", quoted(around(l, "unit", "\{unit}")[0].replace("\{0}", ""))),
+    Field("byte", quoted(l.need("byte"))),
+    Field("bytes", words(l, "bytes")),
+    Field("prefixed_bytes", words(l, prefixed)),
+    Field("prefixes", texts(l.need("prefixes").split(" ")), true),
+    Field("binary_prefixes", texts(l.need("binary prefixes").split(" ")), true),
+
+    Field("now", quoted(l.need("now"))),
+    Field("ago", around_value(l, "ago")),
+    Field("ahead", around_value(l, "ahead")),
+    Field("before", around_value(l, "before")),
+    Field("after", around_value(l, "after")),
+    Field("days", texts(days(l)), true),
+    Field("units", units(l, [""]), true),
+    Field("short_units", units(l, ["short "]), true),
+    Field("ago_units", units(l, ["ago ", ""]), true),
+    Field("ago_short_units", units(l, ["ago short ", "short "]), true),
+    Field("one_units", ones(l, ["a "]), true),
+    Field("ago_one_units", ones(l, ["ago a ", "a "]), true),
+
+    Field("comma", quoted(between(l, "comma"))),
+    Field("and_last", quoted(between(l, "and"))),
+    Field("or_last", quoted(between(l, "or"))),
+    Field("oxford_and", quoted(between(l, l.first_key(["oxford and", "and"])))),
+    Field("oxford_or", quoted(between(l, l.first_key(["oxford or", "or"])))),
+    Field("and_before_i", quoted(between(l, l.first_key(["and before i", "and"])))),
+    Field("or_before_o", quoted(between(l, l.first_key(["or before o", "or"])))),
+    Field("others", words(l, "others")),
+    Field("others_feminine", words(l, l.first_key(["others feminine", "others"]))),
+
+    Field("money_first", "{first}"),
+    Field("money_space", quoted((first ? sign[1] : sign[0]).replace("\{0}", ""))),
+    Field("money_minus_inside", "{(l.get("negative money") ?? "").starts_with("\{sign}-")}"),
+    Field("money_marks", marks(l, l.first_key(["money point", "point"]), l.first_key(["money group", "group"]), pay)),
+    Field("own_signs", l.base == "" ? "\{}" : signs(l, l.own, "sign "), true),
+    Field("signs", signs(l, l.base == "" ? l.own : l.parent, "sign "), true),
+    Field("own_narrow_signs", l.base == "" ? "\{}" : signs(l, l.own, "narrow sign "), true),
+    Field("narrow_signs", signs(l, l.base == "" ? l.own : l.parent, "narrow sign "), true),
+  ]
+}
+
+// The steps of 1.2K or of 1.2 thousand: `short 10 by 9: {0}~mil~M`.
+private fn steps(l: Source, start: String) -> String! {
+  var found: List[Int] = []
+  for key in l.keys(start) {
+    // - takes a step of its language away from a region.
+    if (l.get(key) ?? "") == "-" {
+      continue
+    }
+    match key.slice(start.len(), key.len()).split(" ")[0].to_int() {
+      some(power) -> found.push(power)
+      none -> {}
+    }
+  }
+  found.sort()
+  var out: List[String] = []
+  for power in found {
+    let by = l.keys("{start}{power} by ").first() ?? "{start}{power} by {power}"
+    let key = l.first_key(["{start}{power}", by])
+    out.push("Step({power}, {by.split(" ").last() ?? ""}, {words(l, key)})")
+  }
+  if out.len() == 0 {
+    return NotFound("languages/{l.code} has no `{start}3:`, and needs it")
+  }
+  rows(out)
+}
+
+private fn days(l: Source) -> List[String]! {
+  var out = l.need("days").split(" / ")
+  if out.len() != 5 {
+    return Invalid("languages/{l.code}: `days:` needs five words, with - where there's none")
+  }
+  for i in 0..5 {
+    if out[i] == "-" {
+      out[i] = ""
+    }
+  }
+  out
+}
+
+// The words of every unit, looked for with each of these starts.
+private fn units(l: Source, starts: List[String]) -> String! {
+  var out: List[String] = []
+  for unit in UNITS {
+    var keys: List[String] = []
+    for start in starts {
+      keys.push(start + unit)
+    }
+    out.push(words(l, l.first_key(keys)))
+  }
+  rows(out)
+}
+
+// "an hour", for the units that people count by hand.
+private fn ones(l: Source, starts: List[String]) -> String! {
+  var out: List[String] = []
+  for unit in UNITS.slice(0, 7) {
+    var keys: List[String] = []
+    for start in starts {
+      keys.push(start + unit)
+    }
+    out.push(l.need(l.first_key(keys)))
+  }
+  texts(out)
+}
+
+// What stands between two items: ", " from `{0}, {1}`.
+private fn between(l: Source, key: String) -> String! {
+  let text = l.need(key)
+  if not (text.starts_with("\{0}") and text.ends_with("\{1}")) {
+    return Invalid("languages/{l.code}: `{key}:` starts with \{0} and ends with \{1}")
+  }
+  text.slice(3, text.len() - 3)
+}
+
+// The signs of the currencies. In a region, - is the usual sign again.
+private fn signs(l: Source, from: Map[String, String], start: String) -> String {
+  var out: List[String] = []
+  var keys = from.keys()
+  keys.sort()
+  for key in keys {
+    if key.starts_with(start) {
+      let currency = key.slice(start.len(), key.len())
+      let text = from[key] ?? ""
+      let sign = text == "-" ? l.get("sign {currency}") ?? currency : text
+      out.push("  {quoted(currency)}: {quoted(sign)},\n")
+    }
+  }
+  out.len() == 0 ? "\{}" : "\{\n{out.join("")}}"
+}
+
+// ================================================================ all of them
+
+private fn case_name(code: String) -> String {
+  let parts = code.split("-")
+  let first = parts[0]
+  let start = first.slice(0, 1).upper() + first.slice(1, first.len())
+  parts.len() == 1 ? start : start + parts[1]
+}
+
+private fn names_of(l: Source) -> List[String] {
+  var out = [l.code]
+  // Not the aliases of its language, for a region.
+  for name in (l.own["aliases"] ?? "").split(" ") {
+    if name != "" {
+      out.push(name)
+    }
+  }
+  out
+}
+
+private fn locale_file(sources: List[Source]) -> String! {
+  var cases: List[String] = []
+  for l in sources {
+    for code in names_of(l) {
+      let note = code == l.code ? l.need("name") : "the same as {l.code}"
+      cases.push("  // {note}\n  {case_name(code)} = {quoted(code)}\n")
+    }
+  }
+  "{HEADER}// Every language and region, with its code as its text.\nenum Locale \{\n{cases.join("\n")}}\n"
+}
+
+private fn locales_file(sources: List[Source]) -> String! {
+  var modules: List[String] = []
+  var arms: List[String] = []
+  var alone: List[String] = []
+  var covers: List[String] = []
+  for l in sources {
+    modules.push(l.module())
+    var cases: List[String] = []
+    for code in names_of(l) {
+      cases.push(case_name(code))
+    }
+    arms.push("    {cases.join(", ")} -> {l.module()}.LANGUAGE")
+    alone.push("locale.{case_name(l.code)}")
+    match l.own["covers"] {
+      some(codes) -> covers.push("    \"{codes.split(" ").join("\", \"")}\" -> locale.{case_name(l.code)}")
+      none -> {}
+    }
+  }
+  """
+  {HEADER}import made.locale.\{Locale}
+  import made.\{{modules.join(", ")}}
+  import wording.\{Language}
+
+  // What a language knows.
+  fn language_of(l: Locale) -> Language \{
+    match l \{
+  {arms.join("\n")}
+    }
+  }
+
+  // The languages and the regions that write something in their own way.
+  fn all() -> List[Locale] \{
+    {rows(alone).replace("\n", "\n  ")}
+  }
+
+  // The region that a country without a file of its own writes like.
+  fn covering(code: String) -> Locale? \{
+    match code \{
+  {covers.join("\n")}
+      _ -> none
+    }
+  }
+
+  """
+}

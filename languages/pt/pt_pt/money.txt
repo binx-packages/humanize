@@ -1,0 +1,5 @@
+# Portuguese, Portugal: money. Only what differs from ../money.txt.
+
+money: {0}~{sign}
+
+narrow sign SYP: £

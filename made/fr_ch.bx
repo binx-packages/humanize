@@ -1,0 +1,56 @@
+// Made by `binx run tools/language.bx make` from languages/.
+// Change that, never this file.
+
+import made.{counting, fr}
+import wording.{Language}
+import wording.words.{Around, Marks, Words}
+
+// French, Switzerland.
+
+let LANGUAGE = Language(
+  marks: Marks(",", "'", 1, 3),
+  short_marks: Marks(",", "'", 2, 3),
+  minus: "-",
+  percent: Around("", "%"),
+  short_steps: fr.SHORT_STEPS,
+  long_steps: fr.LONG_STEPS,
+  counts: counting.Fr,
+  places: counting.OrdinalFr,
+  ordinals: Words("e", "er"),
+  ordinals_feminine: Words("e", "re"),
+  unit_space: " ",
+  byte: "o",
+  bytes: Words(" octets", " octet"),
+  prefixed_bytes: Words(" octets", " octet"),
+  prefixes: fr.PREFIXES,
+  binary_prefixes: fr.BINARY_PREFIXES,
+  now: "à l’instant",
+  ago: Around("il y a ", ""),
+  ahead: Around("dans ", ""),
+  before: Around("", " avant"),
+  after: Around("", " après"),
+  days: fr.DAYS,
+  units: fr.UNITS,
+  short_units: fr.SHORT_UNITS,
+  ago_units: fr.UNITS,
+  ago_short_units: fr.SHORT_UNITS,
+  one_units: fr.ONE_UNITS,
+  ago_one_units: fr.ONE_UNITS,
+  comma: ", ",
+  and_last: " et ",
+  or_last: " ou ",
+  oxford_and: " et ",
+  oxford_or: " ou ",
+  and_before_i: " et ",
+  or_before_o: " ou ",
+  others: Words(" autres", " autre"),
+  others_feminine: Words(" autres", " autre"),
+  money_first: false,
+  money_space: " ",
+  money_minus_inside: false,
+  money_marks: Marks(".", "'", 1, 3),
+  own_signs: {},
+  signs: fr.SIGNS,
+  own_narrow_signs: {},
+  narrow_signs: fr.NARROW_SIGNS,
+)

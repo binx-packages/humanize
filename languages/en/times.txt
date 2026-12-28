@@ -1,0 +1,43 @@
+# English: times and lengths.
+
+now: just now
+ago: {0} ago
+ahead: in {0}
+before: {0} before
+after: {0} after
+
+# Two days ago, yesterday, today, tomorrow, in two days. - when there is no word for it.
+days: - / yesterday / today / tomorrow / -
+
+# A length: one, then more.
+year: {0} year / {0} years
+month: {0} month / {0} months
+week: {0} week / {0} weeks
+day: {0} day / {0} days
+hour: {0} hour / {0} hours
+minute: {0} minute / {0} minutes
+second: {0} second / {0} seconds
+millisecond: {0} millisecond / {0} milliseconds
+microsecond: {0} microsecond / {0} microseconds
+nanosecond: {0} nanosecond / {0} nanoseconds
+
+# In short.
+short year: {0}y
+short month: {0}mo
+short week: {0}w
+short day: {0}d
+short hour: {0}h
+short minute: {0}m
+short second: {0}s
+short millisecond: {0}ms
+short microsecond: {0}µs
+short nanosecond: {0}ns
+
+# With a word for 1.
+a year: a year
+a month: a month
+a week: a week
+a day: a day
+a hour: an hour
+a minute: a minute
+a second: a second

@@ -1,0 +1,17 @@
+# Spanish, the United States: money. Only what differs from ../money.txt.
+
+money: {sign}{0}
+
+sign JPY: ¥
+sign USD: $
+sign EUR: EUR
+sign THB: THB
+sign VND: VND
+
+narrow sign EGP: E£
+narrow sign EUR: €
+narrow sign RON: lei
+narrow sign THB: ฿
+narrow sign VND: ₫
+narrow sign JPY: -
+narrow sign USD: -

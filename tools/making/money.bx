@@ -1,0 +1,64 @@
+/*
+  tools/making/money.bx: the enum of the currencies, from languages/currencies.txt.
+*/
+
+import tools.making.{reading}
+
+let HEADER = "// Made by `binx run tools/language.bx make` from languages/.\n// Change that, never this file.\n\n"
+
+fn file(path: String) -> String! {
+  var cases: List[String] = []
+  var shown: Map[String, String] = {}
+  var minor: Map[String, String] = {}
+  for line in reading.lines(path, {}) {
+    let parts = line.value.split(" ")
+    let digits = parts[0]
+    let has_two = (parts[1].to_int() ?? -1) >= 0
+    let name = parts.slice(has_two ? 2 : 1, parts.len()).join(" ")
+    cases.push("  // {name}\n  {line.name}\n")
+    shown = with(shown, digits, line.name)
+    minor = with(minor, has_two ? parts[1] : digits, line.name)
+  }
+  """
+  {HEADER}// The currencies in use, by their ISO 4217 codes.
+  enum Currency \{
+  {cases.join("\n")}
+    // How many decimals its amounts are written with.
+    fn decimals(self) -> Int \{
+      match self \{
+  {arms(shown)}
+      }
+    }
+
+    // How many decimals its smallest unit is, by ISO 4217: 2 for cents. A few
+    // currencies have cents that nobody writes any more.
+    fn minor_decimals(self) -> Int \{
+      match self \{
+  {arms(minor)}
+      }
+    }
+  }
+
+  """
+}
+
+private fn with(map: Map[String, String], digits: String, code: String) -> Map[String, String] {
+  var out = map
+  let before = out[digits] ?? ""
+  out[digits] = before == "" ? code : "{before}, {code}"
+  out
+}
+
+// The usual 2 comes last.
+private fn arms(map: Map[String, String]) -> String {
+  var out: List[String] = []
+  var keys = map.keys()
+  keys.sort()
+  for digits in keys {
+    if digits != "2" {
+      out.push("      {map[digits] ?? ""} -> {digits}")
+    }
+  }
+  out.push("      _ -> 2")
+  out.join("\n")
+}

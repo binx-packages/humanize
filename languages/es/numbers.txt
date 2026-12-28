@@ -1,0 +1,32 @@
+# Spanish: numbers and sizes.
+
+# ~ is a no-break space, ~~ a narrow one. `least group` is how many digits stand before
+# the first separator: 2 leaves 1234 alone, and writes 12.345.
+point: ,
+group: .
+least group: 2
+minus: -
+percent: {0}~%
+
+# 1.2K. The number is a power of ten: 3 is thousands. A step goes on until the next.
+short 3: {0}~mil
+short 6: {0}~M
+short 10 by 9: {0}~mil~M
+short 12: {0}~B
+
+# 1.2 million. A form may have a name: `one`, `few`, `many`, `other`, and `1` for exactly 1.
+long 3: {0} mil
+long 6: {0} millón / {0} millones
+long 9: {0} mil millones
+long 12: {0} billón / {0} billones
+
+# 2nd.
+ordinal: {0}.º
+ordinal feminine: {0}.ª
+
+# 12 MB, 12 megabytes, 12 mebibytes.
+unit: {0} {unit}
+byte: B
+bytes: {0} byte / {0} bytes
+prefixes: kilo mega giga tera peta exa zetta yotta ronna quetta
+binary prefixes: kibi mebi gibi tebi pebi exbi zebi yobi robi quebi

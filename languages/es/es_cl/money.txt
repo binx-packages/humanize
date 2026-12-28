@@ -1,0 +1,18 @@
+# Spanish, Chile: money. Only what differs from ../money.txt.
+
+money: {sign}{0}
+negative money: {sign}-{0}
+
+sign CLP: $
+sign EUR: EUR
+sign THB: THB
+sign VND: VND
+
+narrow sign EGP: E£
+narrow sign EUR: €
+narrow sign FKP: FK£
+narrow sign SSP: SD£
+narrow sign SYP: S£
+narrow sign THB: ฿
+narrow sign VND: ₫
+narrow sign CLP: -

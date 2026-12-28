@@ -1,0 +1,90 @@
+/*
+  wording/language.bx: what a language tells the package. The values are in made/,
+  which tools/language.bx writes from languages/. No field has a default, so that a
+  language can't forget one.
+*/
+
+import made.counting.{Rule}
+import wording.words.{Around, Marks, Step, Words}
+
+type Language {
+  // ---------------------------------------------------------------- numbers
+
+  marks: Marks
+
+  // 1234 K, and not 1,234 K: a short number has its first separator at 10,000.
+  short_marks: Marks
+  minus: String
+  percent: Around
+
+  // 1.2K and 1.2 thousand.
+  short_steps: List[Step]
+  long_steps: List[Step]
+
+  // Which form a number asks for, and a place in a row.
+  counts: Rule
+  places: Rule
+  ordinals: Words
+  ordinals_feminine: Words
+
+  // ---------------------------------------------------------------- sizes
+
+  unit_space: String
+  byte: String
+  bytes: Words
+  prefixed_bytes: Words
+  prefixes: List[String]
+  binary_prefixes: List[String]
+
+  // ---------------------------------------------------------------- times
+
+  now: String
+  ago: Around
+  ahead: Around
+  before: Around
+  after: Around
+
+  // Two days ago, yesterday, today, tomorrow, in two days. "" when it has no word.
+  days: List[String]
+
+  // From the year to the nanosecond, as times.Unit.
+  units: List[Words]
+  short_units: List[Words]
+
+  // The same after `ago` and `ahead`: vor 2 Tagen, and 2 Tage.
+  ago_units: List[Words]
+  ago_short_units: List[Words]
+
+  // "an hour", from the year to the second.
+  one_units: List[String]
+  ago_one_units: List[String]
+
+  // ---------------------------------------------------------------- lists
+
+  comma: String
+  and_last: String
+  or_last: String
+  oxford_and: String
+  oxford_or: String
+  and_before_i: String
+  or_before_o: String
+  others: Words
+  others_feminine: Words
+
+  // ---------------------------------------------------------------- money
+
+  // $12.50, or 12,50 $, and what stands between.
+  money_first: Bool
+  money_space: String
+
+  // CHF-12.50, and not -CHF 12.50.
+  money_minus_inside: Bool
+  money_marks: Marks
+
+  // The signs by the code of the currency. A region has its own, and looks for the
+  // others in those of its language.
+  own_signs: Map[String, String]
+  signs: Map[String, String]
+  own_narrow_signs: Map[String, String]
+  narrow_signs: Map[String, String]
+}

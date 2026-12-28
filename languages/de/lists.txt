@@ -1,0 +1,9 @@
+# German: lists.
+
+comma: {0}, {1}
+and: {0} und {1}
+or: {0} oder {1}
+
+# What limit() leaves out.
+others: {0} weiterer / {0} weitere
+others feminine: {0} weitere

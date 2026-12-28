@@ -1,0 +1,8 @@
+# French, Canada: numbers and sizes. Only what differs from ../numbers.txt.
+
+group: ~
+
+short 9: {0}~G
+short 12: {0}~T
+
+long 3: {0} mille

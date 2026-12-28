@@ -1,0 +1,32 @@
+# Italian: numbers and sizes.
+
+# ~ is a no-break space, ~~ a narrow one. `least group` is how many digits stand before
+# the first separator: 2 leaves 1234 alone, and writes 12.345.
+point: ,
+group: .
+least group: 2
+minus: -
+percent: {0}%
+
+# 1.2K. The number is a power of ten: 3 is thousands. A step goes on until the next.
+short 3: {0}K
+short 6: {0}~Mln
+short 9: {0}~Mld
+short 12: {0}~Bln
+
+# 1.2 million. A form may have a name: `one`, `few`, `many`, `other`, and `1` for exactly 1.
+long 3: mille / {0} mila
+long 6: {0} milione / {0} milioni
+long 9: {0} miliardo / {0} miliardi
+long 12: {0} mille miliardi / {0} mila miliardi
+
+# 2nd.
+ordinal: {0}º
+ordinal feminine: {0}ª
+
+# 12 MB, 12 megabytes, 12 mebibytes.
+unit: {0} {unit}
+byte: B
+bytes: {0} byte
+prefixes: kilo mega giga tera peta exa zetta yotta ronna quetta
+binary prefixes: kibi mebi gibi tebi pebi exbi zebi yobi robi quebi

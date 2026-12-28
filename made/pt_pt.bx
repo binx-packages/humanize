@@ -1,0 +1,74 @@
+// Made by `binx run tools/language.bx make` from languages/.
+// Change that, never this file.
+
+import made.{counting, pt}
+import wording.{Language}
+import wording.words.{Around, Marks, Step, Words}
+
+// Portuguese, Portugal.
+
+let SHORT_STEPS = [
+  Step(3, 3, Words(" mil")),
+  Step(6, 6, Words(" M")),
+  Step(9, 9, Words(" mM")),
+  Step(12, 12, Words(" Bi")),
+]
+
+let LONG_STEPS = [
+  Step(3, 3, Words(" mil")),
+  Step(6, 6, Words(" milhões", " milhão")),
+  Step(9, 9, Words(" mil milhões")),
+  Step(12, 12, Words(" biliões", " bilião")),
+]
+
+let OWN_NARROW_SIGNS = {
+  "SYP": "£",
+}
+
+let LANGUAGE = Language(
+  marks: Marks(",", " ", 2, 3),
+  short_marks: Marks(",", " ", 2, 3),
+  minus: "-",
+  percent: Around("", "%"),
+  short_steps: SHORT_STEPS,
+  long_steps: LONG_STEPS,
+  counts: counting.De,
+  places: counting.Always,
+  ordinals: Words(".º"),
+  ordinals_feminine: Words(".ª"),
+  unit_space: " ",
+  byte: "B",
+  bytes: Words(" bytes", " byte"),
+  prefixed_bytes: Words(" bytes", " byte"),
+  prefixes: pt.PREFIXES,
+  binary_prefixes: pt.BINARY_PREFIXES,
+  now: "agora mesmo",
+  ago: Around("há ", ""),
+  ahead: Around("dentro de ", ""),
+  before: Around("", " antes"),
+  after: Around("", " depois"),
+  days: pt.DAYS,
+  units: pt.UNITS,
+  short_units: pt.SHORT_UNITS,
+  ago_units: pt.UNITS,
+  ago_short_units: pt.SHORT_UNITS,
+  one_units: pt.ONE_UNITS,
+  ago_one_units: pt.ONE_UNITS,
+  comma: ", ",
+  and_last: " e ",
+  or_last: " ou ",
+  oxford_and: " e ",
+  oxford_or: " ou ",
+  and_before_i: " e ",
+  or_before_o: " ou ",
+  others: Words(" outros", " outro"),
+  others_feminine: Words(" outras", " outra"),
+  money_first: false,
+  money_space: " ",
+  money_minus_inside: false,
+  money_marks: Marks(",", " ", 2, 3),
+  own_signs: {},
+  signs: pt.SIGNS,
+  own_narrow_signs: OWN_NARROW_SIGNS,
+  narrow_signs: pt.NARROW_SIGNS,
+)

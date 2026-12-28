@@ -1,0 +1,45 @@
+/*
+  wording/counting.bx: which words a number asks for, by the rules of Unicode
+  CLDR that made/counting.bx has.
+*/
+
+import made.{counting}
+import numbers.figure.{Figure}
+import wording.words.{Form, Words}
+
+// The words for a whole number, not negative.
+fn of_int(words: Words, rule: counting.Rule, n: Int) -> String {
+  words.pick(counting.form(rule, n, 0, 0, 0))
+}
+
+// The words for a number as it's written: 1.0 may ask for others than 1.
+fn of_figure(words: Words, rule: counting.Rule, f: Figure) -> String {
+  words.pick(form_of(rule, f))
+}
+
+fn form_of(rule: counting.Rule, f: Figure) -> Form {
+  let places = f.places > f.pad ? f.places : f.pad
+  if places <= 0 and f.places == 0 and f.big == "" {
+    return counting.form(rule, f.n, 0, 0, 0)
+  }
+
+  // The rules look at the whole part, at how many decimals it has, and at what they
+  // say with their last zeros and without. The last 12 digits of each are enough.
+  let digits = f.big == "" ? "{f.n}" : f.big
+  let split = digits.len() - (f.places > 0 ? f.places : 0)
+  let whole = split > 0 ? digits.slice(split > 12 ? split - 12 : 0, split) : "0"
+  let decimals = f.places > 0 ? digits.slice(split > 0 ? split : 0, digits.len()) : ""
+  var i = decimals == "" and f.places < 0 ? 0 : whole.to_int() ?? 0
+
+  // 12e3, or a whole part whose last 12 digits are zeros, is a big round number.
+  if i == 0 and split > 0 and digits != "0" and (split > 12 or f.places < 0) {
+    i = 1000000000000
+  }
+  let all = decimals + "0".repeat(places > decimals.len() ? places - decimals.len() : 0)
+  let last = all.slice(0, all.len() < 12 ? all.len() : 12).to_int() ?? 0
+  var short = last
+  while short > 0 and short % 10 == 0 {
+    short /= 10
+  }
+  counting.form(rule, i, places, last, short)
+}

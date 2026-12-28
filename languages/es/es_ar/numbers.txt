@@ -1,0 +1,6 @@
+# Spanish, Argentina: numbers and sizes. Only what differs from ../numbers.txt.
+
+least group: 1
+percent: {0}%
+
+short 3: {0}~K

@@ -1,0 +1,31 @@
+# German: numbers and sizes.
+
+# ~ is a no-break space, ~~ a narrow one. `least group` is how many digits stand before
+# the first separator: 2 leaves 1234 alone, and writes 12.345.
+point: ,
+group: .
+least group: 1
+minus: -
+percent: {0}~%
+
+# 1.2K. The number is a power of ten: 3 is thousands. A step goes on until the next.
+short 6: {0}~Mio.
+short 9: {0}~Mrd.
+short 12: {0}~Bio.
+
+# 1.2 million. A form may have a name: `one`, `few`, `many`, `other`, and `1` for exactly 1.
+long 3: {0} Tausend
+long 6: {0} Million / {0} Millionen
+long 9: {0} Milliarde / {0} Milliarden
+long 12: {0} Billion / {0} Billionen
+
+# 2nd.
+ordinal: {0}.
+
+# 12 MB, 12 megabytes, 12 mebibytes.
+unit: {0} {unit}
+byte: B
+bytes: {0} Byte
+prefixed bytes: {0}byte
+prefixes: Kilo Mega Giga Tera Peta Exa Zetta Yotta Ronna Quetta
+binary prefixes: Kibi Mebi Gibi Tebi Pebi Exbi Zebi Yobi Robi Quebi

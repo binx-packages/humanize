@@ -1,0 +1,18 @@
+# Spanish, Mexico: money. Only what differs from ../money.txt.
+
+money: {sign}{0}
+
+sign MRU: UM
+sign MXN: $
+sign EUR: EUR
+sign THB: THB
+sign USD: USD
+sign VND: VND
+
+narrow sign BYN: p.
+narrow sign EGP: E£
+narrow sign EUR: €
+narrow sign RON: lei
+narrow sign THB: ฿
+narrow sign VND: ₫
+narrow sign MXN: -

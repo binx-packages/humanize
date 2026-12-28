@@ -1,0 +1,43 @@
+# Portuguese: times and lengths.
+
+now: agora mesmo
+ago: há {0}
+ahead: em {0}
+before: {0} antes
+after: {0} depois
+
+# Two days ago, yesterday, today, tomorrow, in two days. - when there is no word for it.
+days: anteontem / ontem / hoje / amanhã / depois de amanhã
+
+# A length: one, then more.
+year: {0} ano / {0} anos
+month: {0} mês / {0} meses
+week: {0} semana / {0} semanas
+day: {0} dia / {0} dias
+hour: {0} hora / {0} horas
+minute: {0} minuto / {0} minutos
+second: {0} segundo / {0} segundos
+millisecond: {0} milissegundo / {0} milissegundos
+microsecond: {0} microssegundo / {0} microssegundos
+nanosecond: {0} nanossegundo / {0} nanossegundos
+
+# In short.
+short year: {0} ano / {0} anos
+short month: {0} mês / {0} meses
+short week: {0} sem.
+short day: {0} dia / {0} dias
+short hour: {0} h
+short minute: {0} min
+short second: {0} s
+short millisecond: {0} ms
+short microsecond: {0} µs
+short nanosecond: {0} ns
+
+# With a word for 1.
+a year: um ano
+a month: um mês
+a week: uma semana
+a day: um dia
+a hour: uma hora
+a minute: um minuto
+a second: um segundo

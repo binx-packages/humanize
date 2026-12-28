@@ -1,0 +1,76 @@
+/*
+  wording/words.bx: words that follow a number, and what stands around a text.
+*/
+
+// Which words a number asks for: 1 hour, 2 hours; 1 kot, 2 koty, 5 kotów.
+enum Form {
+  Zero
+  One
+  Two
+  Few
+  Many
+  Other
+}
+
+// What follows the number, its space included: " hour" and " hours". An empty
+// one is written as `other`.
+type Words {
+  other: String
+  one: String = ""
+  zero: String = ""
+  two: String = ""
+  few: String = ""
+  many: String = ""
+
+  // Said in place of 1 and its word: mille in French, not 1 mille.
+  exact: String = ""
+
+  fn pick(self, form: Form) -> String {
+    let found = match form {
+      One -> self.one
+      Other -> self.other
+      Zero -> self.zero
+      Two -> self.two
+      Few -> self.few
+      Many -> self.many
+    }
+    found ?: self.other
+  }
+
+  // Every text it has, to read them back.
+  fn all(self) -> List[String] {
+    var out = [self.other]
+    for text in [self.one, self.zero, self.two, self.few, self.many] {
+      if text != "" {
+        out.push(text)
+      }
+    }
+    out
+  }
+}
+
+// "il y a " and "", or "" and " ago".
+type Around {
+  before: String
+  after: String
+}
+
+// A word of the big numbers: from 10^from on, the number is divided by 10^by and
+// followed by the words. In Spanish, 10^9 is still 1000 M, and 10^10 is 10 mil M.
+type Step {
+  from: Int
+  by: Int
+  words: Words
+}
+
+// The separators of a language.
+type Marks {
+  point: String
+  group: String
+
+  // How many digits stand before the first separator, at least.
+  least: Int
+
+  // How many digits the groups after the first have: 2 in India.
+  later: Int
+}

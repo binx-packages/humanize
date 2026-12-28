@@ -1,0 +1,13 @@
+# Spanish: lists.
+
+comma: {0}, {1}
+and: {0} y {1}
+or: {0} o {1}
+
+# Before the sound of the word itself: padres e hijos, siete u ocho.
+and before i: {0} e {1}
+or before o: {0} u {1}
+
+# What limit() leaves out.
+others: {0} otro / {0} otros
+others feminine: {0} otra / {0} otras

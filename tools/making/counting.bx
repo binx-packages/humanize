@@ -1,0 +1,177 @@
+/*
+  tools/making/counting.bx: the rules that say which words a number asks for, from
+  CLDR's own words ("v = 0 and i % 10 = 2..4") into BinX.
+*/
+
+import tools.making.reading.{Source}
+
+let HEADER = "// Made by `binx run tools/language.bx make` from languages/.\n// Change that, never this file.\n\n"
+
+let FORMS = ["zero", "one", "two", "few", "many"]
+
+// One rule, which several languages may share.
+type Rule {
+  name: String       // the case of the enum: En, OrdinalEn
+  body: String       // the lines of its function
+}
+
+// The rules of every language, each one once.
+fn rules(sources: List[Source]) -> List[Rule]! {
+  var out = [Rule("Always", "")]
+  for l in sources {
+    for start in ["", "ordinal "] {
+      let body = body_of(l, start)
+      var known = false
+      for r in out {
+        known = known or r.body == body
+      }
+      if not known {
+        let code = l.code.replace("-", "")
+        out.push(Rule((start == "" ? "" : "Ordinal") + code.slice(0, 1).upper() + code.slice(1, code.len()), body))
+      }
+    }
+  }
+  out
+}
+
+// The name of a language's rule.
+fn name_of(rules: List[Rule], l: Source, start: String) -> String! {
+  let body = body_of(l, start)
+  var name = "Always"
+  for r in rules {
+    if r.body == body {
+      name = r.name
+    }
+  }
+  name
+}
+
+fn file(rules: List[Rule]) -> String {
+  var cases: List[String] = []
+  var arms: List[String] = []
+  var functions: List[String] = []
+  for r in rules {
+    cases.push("  {r.name}")
+    if r.body == "" {
+      arms.push("    {r.name} -> words.Other")
+      continue
+    }
+    let name = r.name.lower()
+    arms.push("    {r.name} -> {name}(i, v, f, t)")
+    functions.push("private fn {name}(i: Int, v: Int, f: Int, t: Int) -> Form \{\n{r.body}  words.Other\n}\n")
+  }
+  """
+  {HEADER}import wording.words.\{Form}
+
+  // How a language counts. Always has one form for every number.
+  enum Rule \{
+  {cases.join("\n")}
+  }
+
+  // The form for a number: `i` is its whole part, `v` how many decimals are written,
+  // `f` what they say with their last zeros, `t` without.
+  fn form(rule: Rule, i: Int, v: Int, f: Int, t: Int) -> Form \{
+    match rule \{
+  {arms.join("\n")}
+    }
+  }
+
+  {functions.join("\n")}
+  """
+}
+
+// ================================================================ one rule
+
+private fn body_of(l: Source, start: String) -> String! {
+  // A region that says something of its own says it all.
+  var from = l.parent
+  for form in FORMS {
+    if l.own.has(start + form) {
+      from = l.own
+    }
+  }
+  if l.base == "" {
+    from = l.own
+  }
+  var body = ""
+  for form in FORMS {
+    match from[start + form] {
+      some(text) -> {
+        let condition = condition_of(text)
+        if condition != "false" {
+          body += "  if {condition} \{\n    return words.{form.slice(0, 1).upper()}{form.slice(1, form.len())}\n  }\n"
+        }
+      }
+      none -> {}
+    }
+  }
+  body
+}
+
+// "n = 1 and v = 0 or ..." as BinX: "false" when it's never true.
+fn condition_of(text: String) -> String! {
+  var any: List[String] = []
+  for part in text.split(" or ") {
+    var all: List[String] = []
+    var never = false
+    for one in part.split(" and ") {
+      let relation = relation_of(one.trim())
+      if relation == "false" {
+        never = true
+      } else if relation != "true" {
+        all.push(relation)
+      }
+    }
+    if not never {
+      any.push(all.len() == 0 ? "true" : all.join(" and "))
+    }
+  }
+  any.len() == 0 ? "false" : any.join(" or ")
+}
+
+// "i % 10 = 2..4".
+private fn relation_of(text: String) -> String! {
+  let not_equal = text.contains("!=")
+  let sides = text.replace("!=", "=").split("=")
+  if sides.len() != 2 {
+    return Invalid("this isn't a rule of CLDR: {text}")
+  }
+  let left = sides[0].trim()
+  let letter = left.slice(0, 1)
+
+  // e and c are for 1.2e6, which humanize doesn't write: always 0.
+  let is_exponent = letter == "e" or letter == "c"
+  if not is_exponent and not ["n", "i", "v", "f", "t"].contains(letter) {
+    return Invalid("humanize doesn't know the `{letter}` of this rule yet: {text}")
+  }
+  let value = letter == "n" ? "i{left.slice(1, left.len())}" : left
+
+  var same: List[String] = []
+  var has_zero = false
+  for range in sides[1].trim().split(",") {
+    let ends = range.trim().split("..")
+    has_zero = has_zero or ends[0] == "0"
+    if ends.len() == 1 {
+      same.push("{value} == {ends[0]}")
+    } else if ends[0] == "0" {
+      same.push("{value} <= {ends[1]}")
+    } else {
+      same.push("{value} >= {ends[0]} and {value} <= {ends[1]}")
+    }
+  }
+  if is_exponent {
+    return "{has_zero != not_equal}"
+  }
+
+  // n is the whole number, decimals included: 1.5 isn't 1.
+  if letter == "n" and not_equal {
+    return "(t > 0 or not ({same.join(" or ")}))"
+  }
+  if letter == "n" {
+    return same.len() == 1 ? "t == 0 and {same[0]}" : "t == 0 and ({same.join(" or ")})"
+  }
+  if not_equal {
+    return same.len() == 1 and not same[0].contains(" and ") and same[0].contains("==") ? same[0].replace("==", "!=") : "not ({same.join(" or ")})"
+  }
+  same.len() == 1 ? same[0] : "({same.join(" or ")})"
+}

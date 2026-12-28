@@ -1,0 +1,73 @@
+// Made by `binx run tools/language.bx make` from languages/.
+// Change that, never this file.
+
+import made.locale.{Locale}
+import made.{de, de_at, de_ch, en, en_au, en_ca, en_gb, en_in, es, es_419, es_ar, es_cl, es_co, es_mx, es_us, fr, fr_ca, fr_ch, it, it_ch, pt, pt_pt}
+import wording.{Language}
+
+// What a language knows.
+fn language_of(l: Locale) -> Language {
+  match l {
+    De, DeDE -> de.LANGUAGE
+    DeAT -> de_at.LANGUAGE
+    DeCH -> de_ch.LANGUAGE
+    En, EnUS -> en.LANGUAGE
+    EnAU -> en_au.LANGUAGE
+    EnCA -> en_ca.LANGUAGE
+    EnGB -> en_gb.LANGUAGE
+    EnIN -> en_in.LANGUAGE
+    Es, EsES -> es.LANGUAGE
+    Es419 -> es_419.LANGUAGE
+    EsAR -> es_ar.LANGUAGE
+    EsCL -> es_cl.LANGUAGE
+    EsCO -> es_co.LANGUAGE
+    EsMX -> es_mx.LANGUAGE
+    EsUS -> es_us.LANGUAGE
+    Fr, FrFR, FrBE -> fr.LANGUAGE
+    FrCA -> fr_ca.LANGUAGE
+    FrCH -> fr_ch.LANGUAGE
+    It, ItIT -> it.LANGUAGE
+    ItCH -> it_ch.LANGUAGE
+    Pt, PtBR -> pt.LANGUAGE
+    PtPT -> pt_pt.LANGUAGE
+  }
+}
+
+// The languages and the regions that write something in their own way.
+fn all() -> List[Locale] {
+  [
+    locale.De,
+    locale.DeAT,
+    locale.DeCH,
+    locale.En,
+    locale.EnAU,
+    locale.EnCA,
+    locale.EnGB,
+    locale.EnIN,
+    locale.Es,
+    locale.Es419,
+    locale.EsAR,
+    locale.EsCL,
+    locale.EsCO,
+    locale.EsMX,
+    locale.EsUS,
+    locale.Fr,
+    locale.FrCA,
+    locale.FrCH,
+    locale.It,
+    locale.ItCH,
+    locale.Pt,
+    locale.PtPT,
+  ]
+}
+
+// The region that a country without a file of its own writes like.
+fn covering(code: String) -> Locale? {
+  match code {
+    "de-LI" -> locale.DeCH
+    "es-BR", "es-BZ", "es-CU", "es-DO", "es-GT", "es-HN", "es-NI", "es-PA", "es-PE", "es-PR", "es-SV" -> locale.Es419
+    "es-BO", "es-EC", "es-PY", "es-UY", "es-VE" -> locale.EsCO
+    "pt-AO", "pt-CH", "pt-CV", "pt-GQ", "pt-GW", "pt-LU", "pt-MO", "pt-MZ", "pt-ST", "pt-TL" -> locale.PtPT
+    _ -> none
+  }
+}

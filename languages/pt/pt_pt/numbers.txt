@@ -1,0 +1,14 @@
+# Portuguese, Portugal: numbers and sizes. Only what differs from ../numbers.txt.
+
+group: ~
+least group: 2
+
+short 6: {0}~M
+short 9: {0}~mM
+short 12: {0}~Bi
+
+long 9: {0} mil milhões
+long 12: {0} bilião / {0} biliões
+
+ordinal: {0}.º
+ordinal feminine: {0}.ª

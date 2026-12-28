@@ -1,0 +1,60 @@
+// Made by `binx run tools/language.bx make` from languages/.
+// Change that, never this file.
+
+import made.{counting, de}
+import wording.{Language}
+import wording.words.{Around, Marks, Words}
+
+// German, Switzerland.
+
+let OWN_SIGNS = {
+  "EUR": "EUR",
+}
+
+let LANGUAGE = Language(
+  marks: Marks(".", "'", 1, 3),
+  short_marks: Marks(".", "'", 2, 3),
+  minus: "-",
+  percent: Around("", "%"),
+  short_steps: de.SHORT_STEPS,
+  long_steps: de.LONG_STEPS,
+  counts: counting.De,
+  places: counting.Always,
+  ordinals: Words("."),
+  ordinals_feminine: Words("."),
+  unit_space: " ",
+  byte: "B",
+  bytes: Words(" Byte"),
+  prefixed_bytes: Words("byte"),
+  prefixes: de.PREFIXES,
+  binary_prefixes: de.BINARY_PREFIXES,
+  now: "gerade eben",
+  ago: Around("vor ", ""),
+  ahead: Around("in ", ""),
+  before: Around("", " zuvor"),
+  after: Around("", " danach"),
+  days: de.DAYS,
+  units: de.UNITS,
+  short_units: de.SHORT_UNITS,
+  ago_units: de.AGO_UNITS,
+  ago_short_units: de.AGO_SHORT_UNITS,
+  one_units: de.ONE_UNITS,
+  ago_one_units: de.AGO_ONE_UNITS,
+  comma: ", ",
+  and_last: " und ",
+  or_last: " oder ",
+  oxford_and: " und ",
+  oxford_or: " oder ",
+  and_before_i: " und ",
+  or_before_o: " oder ",
+  others: Words(" weitere", " weiterer"),
+  others_feminine: Words(" weitere"),
+  money_first: true,
+  money_space: " ",
+  money_minus_inside: true,
+  money_marks: Marks(".", "'", 1, 3),
+  own_signs: OWN_SIGNS,
+  signs: de.SIGNS,
+  own_narrow_signs: {},
+  narrow_signs: de.NARROW_SIGNS,
+)

@@ -1,0 +1,7 @@
+# English, the United Kingdom: money. Only what differs from ../money.txt.
+
+sign JPY: JP¥
+sign USD: US$
+
+narrow sign JPY: ¥
+narrow sign USD: $

@@ -1,0 +1,4 @@
+# Italian, Switzerland: numbers and sizes. Only what differs from ../numbers.txt.
+
+point: .
+group: '
