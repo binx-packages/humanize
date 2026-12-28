@@ -579,6 +579,7 @@ How it was measured: `binx bench bench`, `go test -bench .` in `bench/go`, `carg
 - An `Int` holds sizes up to 9.2 EB (8 EiB), so `parse_bytes` stops there, and `parse_big_bytes` goes on to 10³⁷. `bytes(humanize.big(text)?)` writes larger ones, up to quettabytes.
 - A `Duration` holds up to 292 years. A `Time` goes from 1677 to 2262; in the 40 days at each end, the days may be off.
 - The `parse` functions and `big` take up to 1000 bytes, and `decimals` and `digits` up to 1000: `max_text` changes the first.
+- The phrases in English, French and Portuguese were read by a person who speaks them. The Spanish, German and Italian ones, mostly CLDR's, haven't been yet: corrections are welcome.
 - Digits are always 0 to 9, and text goes from left to right.
 - A language that writes words before a number (`about 3 hours`) needs a change in the package first: its command says so.
 - Numbers aren't spelled: there's no `twelve`, as Laravel's `Number::spell` has.
