@@ -1,0 +1,6 @@
+{
+  "name": "humanize_examples",
+  "dependencies": {
+    "humanize": ".."
+  }
+}

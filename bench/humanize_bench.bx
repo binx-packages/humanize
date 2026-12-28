@@ -1,0 +1,151 @@
+/*
+  humanize_bench.bx: benchmarks (binx bench). The same values as the Go and Rust
+  programs of bench/: README.md has the numbers. Each benchmark is one pass over 8
+  values.
+*/
+
+import humanize
+import time
+
+let SIZES = [0, 512, 1_536, 82_854, 1_234_567, 999_999_999, 5_368_709_120, 1_208_925_819_614_629]
+let SIZE_TEXTS = ["42", "10 MB", "1.5 GiB", "512kB", "7 TB", "1.25 MiB", "300 b", "2 EB"]
+let FLOATS = [0.5, 1234.5, 3.14159, 1234567.891, 0.000012, 99.99, 5e9, 7.0]
+let SECONDS = [1, 59, 125, 7_380, 93_784, 1_209_600, 7_776_000, 63_072_000]
+let LENGTH_TEXTS = ["1h 30m", "2 days", "5min", "45s", "3h 20m 10s", "250ms", "1w 2d", "10 minutes"]
+let CITIES = ["Laval", "Gatineau", "Sherbrooke", "Rimouski"]
+
+fn bench_bytes() -> Int {
+  var total = 0
+  for n in SIZES {
+    total += humanize.bytes(n).len()
+  }
+  total
+}
+
+fn bench_binary_bytes() -> Int {
+  var total = 0
+  for n in SIZES {
+    total += humanize.binary_bytes(n).len()
+  }
+  total
+}
+
+fn bench_parse_bytes() -> Int {
+  var total = 0
+  for text in SIZE_TEXTS {
+    total = total ^ (humanize.parse_bytes(text) ?? 0)
+  }
+  total
+}
+
+fn bench_number() -> Int {
+  var total = 0
+  for n in SIZES {
+    total += humanize.number(n).len()
+  }
+  total
+}
+
+fn bench_number_float() -> Int {
+  var total = 0
+  for n in FLOATS {
+    total += humanize.number(n).len()
+  }
+  total
+}
+
+fn bench_ordinal() -> Int {
+  var total = 0
+  for n in SECONDS {
+    total += humanize.ordinal(n).len()
+  }
+  total
+}
+
+fn bench_si() -> Int {
+  var total = 0
+  for n in FLOATS {
+    total += humanize.si(n, "Hz").len()
+  }
+  total
+}
+
+fn bench_relative() -> Int {
+  let now = time.from_unix(1_798_459_200)
+  var total = 0
+  for s in SECONDS {
+    total += humanize.ENGLISH.relative_to(now.add_seconds(-s), now).len()
+  }
+  total
+}
+
+fn bench_duration() -> Int {
+  var total = 0
+  for s in SECONDS {
+    total += humanize.ENGLISH.short().duration(time.seconds(s)).len()
+  }
+  total
+}
+
+fn bench_parse_duration() -> Int {
+  var total = 0
+  for text in LENGTH_TEXTS {
+    total = total ^ (humanize.parse_duration(text) ?? time.Duration(0)).ns
+  }
+  total
+}
+
+fn bench_list() -> Int {
+  var total = 0
+  for _ in 0..8 {
+    total += humanize.list(CITIES).len()
+  }
+  total
+}
+
+// ================================================================ what the others don't have
+
+fn bench_compact() -> Int {
+  var total = 0
+  for n in SIZES {
+    total += humanize.compact(n).len()
+  }
+  total
+}
+
+fn bench_words_in_french() -> Int {
+  let quebec = humanize.language("fr-CA")
+  var total = 0
+  for n in SIZES {
+    total += quebec.words(n).len()
+  }
+  total
+}
+
+fn bench_relative_in_french() -> Int {
+  let quebec = humanize.language("fr-CA")
+  let now = time.from_unix(1_798_459_200)
+  var total = 0
+  for s in SECONDS {
+    total += quebec.relative_to(now.add_seconds(-s), now).len()
+  }
+  total
+}
+
+fn bench_money_in_french() -> Int {
+  let quebec = humanize.language("fr-CA")
+  var total = 0
+  for n in SECONDS {
+    total += quebec.cents(n, "CAD").len()
+  }
+  total
+}
+
+// A language and three settings, 8 times.
+fn bench_settings() -> Int {
+  var total = 0
+  for n in 0..8 {
+    total += humanize.language("fr-CA").short().parts(2).max_decimals(n).most_parts
+  }
+  total
+}

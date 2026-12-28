@@ -1,0 +1,495 @@
+# humanize
+
+Values written the way people say them, for [BinX](https://binx-lang.org), and read back: sizes, times, numbers, money and lists, in 6 languages. If you know Carbon's `diffForHumans` and Laravel's `Number`, you know this package.
+
+```binx
+import humanize
+
+fn main() {
+  print(humanize.bytes(1_234_567))                                // 1.2 MB
+  print(humanize.ago(order.placed))                               // 3 hours ago
+  print(humanize.number(1_234_567))                               // 1,234,567
+  print(humanize.words(1_234_567))                                // 1.2 million
+  print(humanize.list(["Laval", "Gatineau", "Québec"]))           // Laval, Gatineau and Québec
+
+  let quebec = humanize.language("fr-CA")
+  print(quebec.ago(order.placed))                                 // il y a 3 heures
+  print(quebec.money(12.50, "CAD"))                               // 12,50 $
+
+  print(humanize.parse_bytes("1.5 GiB")?)                         // 1610612736
+}
+```
+
+- **Every number is exact.** An `Int`, a `Decimal` or a number of 1000 digits is written without going through a float.
+- **6 languages and 16 regions**, with their separators, plurals, currencies and dates of Unicode's CLDR. The code is checked when you compile, and the editor completes it.
+- **What it writes, it reads back**, and what could be read in two ways is refused: `12,50` isn't 1250 in English.
+- **Safe with text from outside**: it can't crash, hang or fill the memory. It asks for no permission.
+
+## Installing
+
+```sh
+binx add github.com/binx-packages/humanize
+```
+
+## Contents
+
+- [Languages](#languages)
+- [Sizes](#sizes)
+- [Times](#times): [from now](#from-now), [lengths](#lengths), [between two moments](#between-two-moments), [their settings](#settings-of-times), [read back](#lengths-read-back)
+- [Numbers](#numbers): [in full](#in-full), [shorter](#shorter), [ordinals](#ordinals), [percentages](#percentages), [SI prefixes](#si-prefixes), [read back](#numbers-read-back)
+- [Money](#money)
+- [Lists](#lists)
+- [Every setting](#every-setting)
+- [Spaces that don't break](#spaces-that-dont-break)
+- [A number type of yours](#a-number-type-of-yours)
+- [Compared with Go, Rust and Laravel](#compared-with-go-rust-and-laravel)
+- [Choices](#choices)
+- [Speed](#speed)
+- [Limits](#limits)
+- [A new language](#a-new-language)
+- [Tests](#tests)
+
+## Languages
+
+The functions of the module speak English. For another language, `language` gives a value with the same functions:
+
+```binx
+let brazil = humanize.language("pt-BR")
+brazil.money(12.50, "BRL")                      // R$ 12,50
+brazil.words(2_500_000)                         // 2,5 milhões
+brazil.list(["Laval", "Gatineau"])              // Laval e Gatineau
+```
+
+The code is text in quotes, and still checked: `humanize.language("pt-BB")` doesn't compile. For a code that arrives while the program runs, from a browser or an account, there's `locale`, which can fail:
+
+```binx
+humanize.locale("pt_BR")?.number(1234.5)        // 1.234,5
+humanize.locale("fr-SN")?.number(1234.5)        // 1 234,5
+humanize.locale("xx")?                          // fails: humanize doesn't speak "xx". It has de, de-AT, ...
+```
+
+It reads `pt-BR`, `pt_BR` and `pt-br`. A region that isn't there speaks as the nearest one: `es-PE` as `es-419` (Latin America), `pt-AO` as `pt-PT`, `fr-SN` as `fr`.
+
+| Language | Regions with something of their own |
+|---|---|
+| English `en` (`en-US`) | `en-CA`, `en-GB`, `en-AU`, `en-IN` |
+| French `fr` (`fr-FR`, `fr-BE`) | `fr-CA`, `fr-CH` |
+| Portuguese `pt` (`pt-BR`) | `pt-PT` |
+| Spanish `es` (`es-ES`) | `es-419`, `es-MX`, `es-AR`, `es-CO`, `es-CL`, `es-US` |
+| German `de` (`de-DE`) | `de-AT`, `de-CH` |
+| Italian `it` (`it-IT`) | `it-CH` |
+
+`humanize.locales()` lists them, for a menu.
+
+## Sizes
+
+```binx
+humanize.bytes(1_234_567)                       // 1.2 MB
+humanize.binary_bytes(1_234_567)                // 1.2 MiB
+humanize.bytes(999)                             // 999 B
+humanize.bytes(82_854_982)                      // 83 MB
+```
+
+At most two digits, or those before the point. Ask for others:
+
+```binx
+let en = humanize.language("en")
+en.decimals(2).bytes(1_234_567)                 // 1.23 MB
+en.digits(4).bytes(1_234_567)                   // 1.235 MB
+en.digits(2).keep_zeros().bytes(1_000_000)      // 1.0 MB
+en.long().bytes(1_234_567)                      // 1.2 megabytes
+humanize.language("fr-CA").bytes(1_234_567)     // 1,2 Mo
+```
+
+There are three ways to count. `sizes` chooses one:
+
+```binx
+en.sizes("kB").bytes(1536)                      // 1.5 kB
+en.sizes("KiB").bytes(1536)                     // 1.5 KiB
+en.sizes("KB").bytes(1536)                      // 1.5 KB
+```
+
+`"kB"` counts by 1000, as disks and networks do, and is the usual one. `"KiB"` counts by 1024 and says so. `"KB"` counts by 1024 with the names of the first, as Windows and Laravel's `Number::fileSize` do.
+
+`parse_bytes` reads them all, in any case, with the units of the language too:
+
+```binx
+humanize.parse_bytes("10 MB")?                  // 10000000
+humanize.parse_bytes("1.5GiB")?                 // 1610612736
+humanize.parse_bytes("42")?                     // 42
+humanize.language("fr-CA").parse_bytes("1,5 Mo")?   // 1500000
+en.sizes("KB").parse_bytes("7 KB")?             // 7168
+humanize.parse_bytes("10 XB")?                  // fails: humanize doesn't know the unit "XB": "10 XB"
+humanize.parse_bytes("10 EB")?                  // fails: this size is too big, the most is 9.2 EB: "10 EB"
+humanize.parse_bytes("-1 MB")?                  // fails: a size can't be below zero: "-1 MB"
+```
+
+`bytes_parts` gives the number and the unit apart, for a page that writes the unit smaller: `en.bytes_parts(1_234_567).number` is `1.2` and `.unit` is `MB`.
+
+## Times
+
+They use the types of the standard library's `time`: `time.Time` for a moment, `time.Duration` for a length. In these examples it's December 28, 2026, at noon.
+
+### From now
+
+```binx
+humanize.ago(order.placed)                      // 3 hours ago
+humanize.ago(order.arrives)                     // in 2 days
+humanize.ago(time.now())                        // just now
+humanize.from_now(time.hours(2))                // in 2 hours
+humanize.from_now(time.hours(-2))               // 2 hours ago
+```
+
+One unit is written, and what's left over is dropped, as with someone's age: 1 hour 59 minutes is `1 hour ago`. A moment set 3 days from now is a little less than 3 days away once you print it, so it says `in 2 days`: add `nearest()` for the nearest unit.
+
+`relative_to` counts from another moment than now, and `compared_to` says which came first:
+
+```binx
+en.relative_to(order.placed, now)               // 3 hours ago
+en.compared_to(order.placed, now)               // 3 hours before
+en.compared_to(order.arrives, now)              // 2 days after
+```
+
+### Lengths
+
+```binx
+humanize.duration(time.minutes(125))            // 2 hours 5 minutes
+humanize.duration(time.days(45))                // 45 days
+humanize.duration(time.milliseconds(250))       // 250 milliseconds
+en.short().duration(time.seconds(93_784))       // 1d 2h 3m 4s
+en.joined().duration(time.seconds(93_784))      // 1 day, 2 hours, 3 minutes and 4 seconds
+en.parts(2).duration(time.seconds(93_784))      // 1 day 2 hours
+```
+
+Days are the longest unit, because a length alone doesn't know which months it goes through. `largest("year")` allows the longer ones, with years of 365.25 days and months of a twelfth of that.
+
+### Between two moments
+
+With two moments the calendar is there, so the months are real ones, and a day when the clocks change is a day:
+
+```binx
+humanize.between(time.date(2026, 1, 31), time.date(2026, 3, 1))    // 1 month 1 day
+humanize.between(time.date(2024, 2, 29), time.date(2026, 12, 28))  // 2 years 9 months 4 weeks 1 day
+```
+
+### Settings of times
+
+```binx
+en.parts(2).relative_to(order.placed, now)              // 3 hours 12 minutes ago
+en.short().relative_to(order.placed, now)               // 3h ago
+en.with_article().from_now(time.hours(-1))              // an hour ago
+en.named_days().from_now(time.days(-1))                 // yesterday
+en.largest("day").from_now(time.days(-45))              // 45 days ago
+en.smallest("day").from_now(time.hours(-5))             // today
+en.skip("week").from_now(time.days(-10))                // 10 days ago
+en.nearest().from_now(time.minutes(-119))               // 2 hours ago
+en.just_now(60).from_now(time.seconds(-45))             // just now
+en.labels(":time earlier", ":time later").from_now(time.days(-1))   // 1 day earlier
+humanize.language("fr-CA").named_days().from_now(time.days(2))      // après-demain
+humanize.language("pt-BR").named_days().from_now(time.days(-2))     // anteontem
+```
+
+The units are `"year"`, `"month"`, `"week"`, `"day"`, `"hour"`, `"minute"`, `"second"`, `"millisecond"`, `"microsecond"` and `"nanosecond"`.
+
+### Lengths read back
+
+```binx
+humanize.parse_duration("1h 30m")?.in_seconds()            // 5400
+humanize.parse_duration("2 days, 4 hours")?.in_hours()     // 52
+humanize.parse_duration("1.5 hours")?.in_minutes()         // 90
+humanize.language("fr-CA").parse_duration("2 heures et 5 minutes")?.in_minutes()   // 125
+humanize.parse_duration("15")?                          // fails: 15 of what? A length of time needs its units, like "5 min": "15"
+humanize.parse_duration("3 fortnights")?                // fails: humanize doesn't know the unit "fortnights": "3 fortnights"
+humanize.parse_duration("300 years")?                   // fails: this length is too long, the most is 292 years: "300 years"
+```
+
+Every language reads its own words, long and short, and the English ones. `m` is a minute, and `M` or `mo` a month.
+
+## Numbers
+
+These take an `Int`, a `Float`, a `Decimal`, or a `humanize.big(text)?` of any length.
+
+### In full
+
+```binx
+humanize.number(1_234_567)                              // 1,234,567
+humanize.number(1234.5)                                 // 1,234.5
+humanize.number(humanize.big("123456789012345678901234567890")?)   // 123,456,789,012,345,678,901,234,567,890
+humanize.language("de").number(1234567.5)               // 1.234.567,5
+humanize.language("en-IN").number(1234567)              // 12,34,567
+humanize.count(1234, "order", "orders")                 // 1,234 orders
+humanize.language("fr-CA").count(0, "commande", "commandes")   // 0 commande
+```
+
+A number keeps every digit, and a `Decimal` its zeros too: `19.90` is `19.90`. `count` takes both words, and the language says which one to use. When you'd rather not write plurals yourself, the [inflect](https://github.com/binx-packages/inflect) package finds them.
+
+```binx
+en.decimals(2).number(1234.5)                           // 1,234.50
+en.max_decimals(2).number(3.14159)                      // 3.14
+en.digits(3).number(0.00123456)                         // 0.00123
+en.decimals(0).rounding("half-even").number(2.5)        // 2
+en.signed().number(12)                                  // +12
+en.thousands("_").number(1234567)                       // 1_234_567
+```
+
+### Shorter
+
+```binx
+humanize.compact(1_234_567)                             // 1.2M
+humanize.compact(999_999)                               // 1M
+humanize.words(1_234_567)                               // 1.2 million
+humanize.language("fr-CA").words(2_500_000_000)         // 2,5 milliards
+humanize.language("pt-BR").words(1_234_567)             // 1,2 milhão
+humanize.language("pt-PT").words(1_234_567)             // 1,2 milhões
+humanize.language("en-IN").words(1_234_567)             // 12 lakh
+en.decimals(1).compact(1_000_000)                       // 1.0M
+```
+
+### Ordinals
+
+```binx
+humanize.ordinal(2)                                     // 2nd
+humanize.language("fr-CA").ordinal(1)                   // 1er
+humanize.language("fr-CA").feminine().ordinal(1)        // 1re
+humanize.language("pt-BR").ordinal(2)                   // 2º
+```
+
+### Percentages
+
+`percent` takes the percentage, as Laravel does, and `ratio` takes the part of 1:
+
+```binx
+humanize.percent(12.5)                                  // 12.5%
+humanize.ratio(0.125)                                   // 12.5%
+humanize.language("fr-CA").percent(14.975)              // 14,98 %
+humanize.language("fr-CA").max_decimals(3).percent(14.975)   // 14,975 %
+```
+
+### SI prefixes
+
+```binx
+humanize.si(12_500, "Hz")                               // 12.5 kHz
+humanize.si(0.0000125, "F")                             // 12.5 µF
+humanize.parse_si("12.5 kHz", "Hz")?                    // 12500
+```
+
+At most three digits, from `q` (10⁻³⁰) to `Q` (10³⁰). `si_parts` gives the number and the unit apart.
+
+### Numbers read back
+
+```binx
+humanize.parse_number("1,234.50")?                      // 1234.50
+humanize.language("fr-CA").parse_number("1 234,50")?    // 1234.50
+humanize.language("pt-BR").parse_number("1.234,50")?    // 1234.50
+humanize.parse_number("12,50")?                         // fails: this isn't a number: "12,50"
+```
+
+The answer is a `Decimal`, so that prices stay exact. Separators must be where the language puts them.
+
+## Money
+
+```binx
+humanize.language("en-CA").money(12.50, "CAD")          // $12.50
+humanize.language("fr-CA").money(12.50, "CAD")          // 12,50 $
+humanize.language("fr-CA").money(1234.50, "USD")        // 1 234,50 $ US
+humanize.language("pt-BR").money(12.50, "BRL")          // R$ 12,50
+humanize.language("de").money(1234.50, "EUR")           // 1.234,50 €
+humanize.money(1500, "JPY")                             // ¥1,500
+```
+
+The amount is a `Decimal`. The currency is an ISO 4217 code, checked when you compile; `humanize.Currency.from(text)?` takes one that arrives. Each has the decimals people write: 2 for the dollar, 0 for the yen, 3 for the Kuwaiti dinar.
+
+Amounts kept in cents, as Stripe and many databases do, go to `cents`:
+
+```binx
+let canada = humanize.language("en-CA")
+canada.cents(1250, "CAD")                               // $12.50
+canada.cents(1250, "JPY")                               // JP¥1,250
+canada.compact_money(1_234_567, "CAD")                  // $1.2M
+canada.drop_zero_cents().money(12, "CAD")               // $12
+canada.symbol("code").money(12.50, "CAD")               // CAD 12.50
+canada.money(12.50, "USD")                              // US$12.50
+canada.symbol("narrow").money(12.50, "USD")             // $12.50
+```
+
+## Lists
+
+```binx
+let cities = ["Laval", "Gatineau", "Québec", "Sherbrooke", "Rimouski"]
+humanize.list(cities)                                   // Laval, Gatineau, Québec, Sherbrooke and Rimouski
+humanize.any_of(["Laval", "Gatineau"])                  // Laval or Gatineau
+en.limit(2).list(cities)                                // Laval, Gatineau and 3 others
+en.limit(2).others("more city", "more cities").list(cities)   // Laval, Gatineau and 3 more cities
+en.oxford().list(["Laval", "Gatineau", "Québec"])       // Laval, Gatineau, and Québec
+humanize.language("fr-CA").limit(2).list(cities)        // Laval, Gatineau et 3 autres
+humanize.language("es").list(["padres", "hijos"])       // padres e hijos
+```
+
+## Every setting
+
+Each one gives a new value, so you can keep it and go on from it. Making one costs less than writing a number.
+
+| Setting | What it does | Without it |
+|---|---|---|
+| `decimals(n)` | exactly `n` decimals, up to 1000 | as each function says |
+| `max_decimals(n)` | at most `n`, without zeros at the end | |
+| `digits(n)` | at most `n` digits, and never fewer than before the point | 2 for sizes and `compact`, 3 for `si` |
+| `keep_zeros()` | with `digits`, zeros at the end stay | they go |
+| `rounding(how)` | `"half-up"`, `"half-even"`, `"down"`, `"up"` | `"half-up"` |
+| `signed()` | a `+` before what's above zero | |
+| `thousands(text)`, `point(text)` | your own separators, for money too | the language's |
+| `plain_spaces()` | [ordinary spaces](#spaces-that-dont-break) everywhere | the language's |
+| `max_text(bytes)` | the longest text the `parse` functions and `big` take | 1000 |
+| `short()`, `long()` | `3h ago`; `1.2 megabytes` | long for times, short for sizes |
+| `sizes(units)` | `"kB"`, `"KiB"`, `"KB"` | `"kB"` |
+| `parts(n)` | at most `n` units of time, 0 for all | 1 from now, all for a length |
+| `largest(unit)`, `smallest(unit)` | the longest and the shortest unit | year to second from now, day to second for a length |
+| `skip(unit)` | never this one; call it again for more | |
+| `joined()` | commas and "and" between the parts | spaces |
+| `nearest()` | rounds the last unit | drops what's left |
+| `with_article()` | `an hour ago` | `1 hour ago` |
+| `named_days()` | `yesterday`, `tomorrow` | `1 day ago` |
+| `just_now(seconds)` | `just now` under so many seconds | under 1 |
+| `labels(past, future)` | your words around `:time` | the language's |
+| `feminine()` | `1re`, `3 outras` | masculine |
+| `limit(n)` | at most `n` items of a list | all |
+| `others(one, many)` | what the others are | `other`, `others` |
+| `oxford()` | the comma before "and", in English | |
+| `symbol(how)` | `"symbol"`, `"narrow"`, `"code"` | `"symbol"` |
+| `drop_zero_cents()` | `$12` | `$12.00` |
+
+## Spaces that don't break
+
+French writes `12,50 $` and Brazil `R$ 12,50` with a space at which a line isn't cut (U+00A0, and in some places the narrow U+202F). It looks like an ordinary space, and isn't the same text: a test that compares with a `" "` typed on a keyboard fails. When you compare, or write a file that other programs read, ask for ordinary ones:
+
+```binx
+humanize.language("fr-CA").money(12.50, "CAD") == "12,50 $"                  // false
+humanize.language("fr-CA").plain_spaces().money(12.50, "CAD") == "12,50 $"   // true
+```
+
+The `parse` functions read both.
+
+## A number type of yours
+
+Every function that takes a number takes any type that implements `humanize.Quantity`: give its `figure()`, from the number inside it.
+
+```binx
+type Meters implements humanize.Quantity {
+  value: Decimal
+
+  fn figure(self) -> humanize.Figure {
+    self.value.figure()
+  }
+}
+```
+
+## Compared with Go, Rust and Laravel
+
+| | humanize | go-humanize 1.1 | Rust: bytesize 2, humantime 2, number_prefix 0.4 | Carbon 3, Laravel's `Number` |
+|---|---|---|---|---|
+| Sizes, by 1000 and by 1024 | yes | yes | yes | by 1024, written KB |
+| Sizes read back | exact, too big fails | through a float | through a float | no |
+| `3 hours ago` | yes | yes | no | yes |
+| By the calendar | yes | no, a month is 30 days | no | yes |
+| Several parts, short forms | yes | no | several parts | yes |
+| Lengths read back | yes, in each language | no | yes, in English | yes, in each language |
+| Separators, compact, SI | yes | separators and SI | prefixes | separators and compact |
+| Numbers read back | yes, a `Decimal` | no | no | yes, a float |
+| Numbers longer than a Decimal | yes | yes (`big.Int`) | no | no |
+| Money | yes | no | no | yes |
+| Lists | yes | in English | no | `Arr::join` |
+| Languages | 6, with 16 regions | English | English | over 250 in Carbon |
+| Number to words (`twelve`) | no | no | no | yes (`Number::spell`) |
+| Fuzzy dates in, like "3 hours ago" | no | no | no | yes |
+| Timestamps (RFC 3339) | in the standard library's `time` | no | yes | yes |
+
+It needs no other package. [inflect](https://github.com/binx-packages/inflect) also has languages and ordinals, and humanize doesn't use it on purpose: inflect finds the plural of any word, and carries thousands of words for that; here the words are known, and what matters is separators, currencies and dates, which come from CLDR.
+
+## Choices
+
+Where the others differ from each other, or where we differ from them:
+
+- **999,999 bytes are `1 MB`**, not go-humanize's `1000 kB`.
+- **1,000,000 bytes are `1 MB`**, not `1.0 MB`; `keep_zeros()` brings the zero back.
+- **A half goes up**: 2.5 is 3, as people learn at school and as ICU's web functions do. go-humanize drops the digits of `SI`.
+- **Zero has no minus.** ICU writes -$0.00 for -0.001, and here it's $0.00.
+- **A month after January 31 is February 28**, not March 3 as PHP's `DateTime::diff` counts, so the days of a length that starts on the 29th, 30th or 31st may be different from Carbon's.
+- **No Oxford comma** until you ask: `oxford()`.
+- **"in 2 days"** and not Carbon's "2 days from now": it's CLDR's wording, and so are the short forms, like `há 3 h`.
+- **A size read back is rounded** to the nearest byte, and a length to the nanosecond below.
+
+## Speed
+
+One pass over 8 values, on an Apple M1. The lowest is the fastest.
+
+| 8 values | humanize | humanize `--unchecked` | Go (go-humanize) | Rust |
+|---|---|---|---|---|
+| Sizes, by 1000 | 1.32 µs | 1.32 µs | 2.39 µs | **0.52 µs** (bytesize), 0.58 µs (number_prefix) |
+| Sizes, by 1024 | 2.06 µs | 2.02 µs | 2.31 µs | **0.70 µs** (bytesize) |
+| Sizes read back | 1.00 µs | 1.01 µs | 0.48 µs | **0.12 µs** (bytesize) |
+| Whole numbers with separators | 0.93 µs | 0.96 µs | **0.21 µs** | – |
+| Floats with separators | 1.87 µs | 1.85 µs | **1.15 µs** | – |
+| Ordinals | 0.42 µs | 0.41 µs | **0.31 µs** | – |
+| SI prefixes | 2.32 µs | 2.42 µs | **1.83 µs** | – |
+| 3 hours ago | 2.38 µs | 2.32 µs | **1.39 µs** | – |
+| 1d 2h 3m 4s | 2.20 µs | 2.16 µs | – | **0.67 µs** (humantime) |
+| Lengths read back | 1.69 µs | 1.67 µs | – | **0.17 µs** (humantime) |
+| Lists of 4 | **0.82 µs** | 0.82 µs | 1.38 µs | – |
+| 1.2M | 1.75 µs | 1.72 µs | – | – |
+| 1,2 million, in French | 1.83 µs | 1.82 µs | – | – |
+| il y a 3 heures | 2.52 µs | 2.42 µs | – | – |
+| 12,50 $, in French | 2.05 µs | 2.07 µs | – | – |
+
+So a value takes 0.05 to 0.3 µs: 3 to 20 million a second. Go is ahead in six lines of its nine, up to 4.4 times for whole numbers, and behind for sizes and lists. Rust is ahead in all of its own, from 2.5 times for a size to 10 times for reading a length. Part of the difference is that the language, the rounding and the plural are chosen for each value here, and that the calendar is looked at for `3 hours ago`; the rest is the small values that BinX makes on the way.
+
+How it was measured: `binx bench bench`, `go test -bench .` in `bench/go`, `cargo run --release` in `bench/rust`, three rounds taking turns, the best of each. **The computer was busy with other work** (load average 11 to 37): measure again on a quiet one before you rely on small differences.
+
+## Limits
+
+- An `Int` holds sizes up to 9.2 EB (8 EiB), so `parse_bytes` stops there. `bytes(humanize.big(text)?)` writes larger ones, up to quettabytes.
+- A `Duration` holds up to 292 years. A `Time` goes from 1677 to 2262; in the 40 days at each end, the days may be off.
+- The `parse` functions and `big` take up to 1000 bytes, and `decimals` and `digits` up to 1000: `max_text` changes the first.
+- Digits are always 0 to 9, and text goes from left to right.
+- A language that writes words before a number (`about 3 hours`) needs a change in the package first: its command says so.
+- "1 000 000 de commandes": `count` doesn't add the French, Spanish, Portuguese and Italian "de" after exact millions.
+
+## A new language
+
+Each language is a folder of text files, and a region a folder in it with only what differs:
+
+```
+languages/fr/language.txt      its name, its codes, how it counts
+languages/fr/numbers.txt       separators, 1,2 million, ordinals, sizes
+languages/fr/times.txt         heures, il y a, hier
+languages/fr/lists.txt         et, ou, autres
+languages/fr/money.txt         where the sign goes, and the signs
+languages/fr/fr_ca/            Canada, only what's its own
+```
+
+One command starts a language from Unicode's data, and explains the lines that CLDR doesn't have, for you to write:
+
+```sh
+tools/download.sh                          # once: CLDR, about 250 MB
+binx run tools/language.bx new nl
+binx run tools/language.bx check nl        # what's missing or wrong
+binx run tools/language.bx diff nl         # where it differs from CLDR
+binx run tools/language.bx make            # writes made/, which programs use
+```
+
+`make` writes `made/`: never edit it. A program that uses one language shouldn't carry the others: a coming version of the compiler leaves out those that nothing asks for.
+
+## Tests
+
+`./test.sh` runs them, with every line of the package required to run. Three of them compare with other programs, on values taken at random by the scripts of `tools/compare/`:
+
+| Compared with | In the tests | Longer lists, by hand |
+|---|---|---|
+| ICU 78 (Node 26), 22 languages and regions | 1,694 | 88,374 |
+| go-humanize 1.1 | 520 | 104,000 |
+| Carbon 3.17, 8 languages and regions | 560 | 84,000 |
+
+Every difference that's left is one of those above, or a newer CLDR here (49.1, and ICU 78 has 48); each is written down in the test that allows it. The others check that every language reads back what it writes, and throw broken text at everything that reads.
+
+## License
+
+[Apache License, Version 2.0](LICENSE). The data of the languages comes from Unicode's CLDR, under the Unicode License V3: see [NOTICE](NOTICE).

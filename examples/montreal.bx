@@ -1,0 +1,46 @@
+/*
+  montreal.bx: the orders of a small shop of Montreal, as its clients read them in
+  English, French and Portuguese. From this folder: binx run montreal.bx
+*/
+
+import humanize
+import time
+
+type Order {
+  number: Int
+  total: Decimal
+  placed: time.Time
+  arrives: time.Time
+  cities: List[String]
+}
+
+fn main() -> ! {
+  // A fixed day, so that this program always prints the same.
+  let now = time.date_time(2026, 6, 24, 12, 0, 0)
+  let order = Order(1042, 1234.50, now.add_minutes(-135), now.add_days(2), ["Laval", "Gatineau", "Québec", "Sherbrooke"])
+
+  let english = humanize.language("en-CA")
+  print("{english.ordinal(3)} order this month: {english.money(order.total, "CAD")}")
+  print("Placed {english.parts(2).relative_to(order.placed, now)}, arrives {english.relative_to(order.arrives, now)}")
+  print("Stops: {english.limit(2).list(order.cities)}")
+  print("")
+
+  let french = humanize.language("fr-CA")
+  print("{french.feminine().ordinal(3)} commande du mois : {french.money(order.total, "CAD")}")
+  print("Passée {french.parts(2).joined().relative_to(order.placed, now)}, arrive {french.named_days().relative_to(order.arrives, now)}")
+  print("Arrêts : {french.limit(2).list(order.cities)}")
+  print("")
+
+  // The language of a client, as a browser or an account gives it.
+  let theirs = humanize.locale("pt_BR")?
+  print("{theirs.ordinal(3)} pedido do mês: {theirs.money(order.total, "CAD")}")
+  print("Feito {theirs.parts(2).joined().relative_to(order.placed, now)}, chega {theirs.named_days().relative_to(order.arrives, now)}")
+  print("Paradas: {theirs.limit(2).list(order.cities)}")
+  print("")
+
+  // What people type, read back.
+  let limit = humanize.parse_bytes("1.5 GiB")?
+  let backup = 82_854_982
+  print("The backup takes {humanize.bytes(backup)}, {humanize.ratio(backup.to_float() / limit.to_float())} of the disk.")
+  print("It runs every {humanize.duration(humanize.parse_duration("1h 30m")?)}.")
+}
