@@ -14,9 +14,11 @@ import (
 	"math/rand"
 	"os"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/dustin/go-humanize"
+	"github.com/dustin/go-humanize/english"
 )
 
 func main() {
@@ -41,6 +43,14 @@ func main() {
 
 	fmt.Fprintln(out, "# Written by tools/compare/go with go-humanize v1.1.0.")
 	names := []string{"B", "kB", "MB", "GB", "TB", "KiB", "MiB", "GiB", "TiB", "k", "Mi", " mb", " gib", ""}
+	patterns := []string{"", "#,###.##", "#,###.", "#,###", "#.##", "#.###,##", "# ###,##", "#\u202f###,###", "+#,###.##", "+0.000,000", "+0000", "000,000.0000", "#'###.#########", "0."}
+	fortnight := 14 * 24 * time.Hour
+	magnitudes := []humanize.RelTimeMagnitude{
+		{D: 5 * time.Minute, Format: "moments %s", DivBy: time.Second},
+		{D: 20 * time.Minute, Format: "a while %s", DivBy: 1},
+		{D: 2 * fortnight, Format: "a fortnight %s", DivBy: 1},
+		{D: math.MaxInt64, Format: "%d fortnights %s", DivBy: fortnight},
+	}
 	base := time.Date(2026, 6, 24, 12, 0, 0, 0, time.UTC)
 	for i := 0; i < count; i++ {
 		n := size(18.9)
@@ -69,5 +79,21 @@ func main() {
 
 		ago := size(5.7)
 		line("ago", fmt.Sprint(ago), humanize.RelTime(base.Add(-time.Duration(ago)*time.Second), base, "ago", "from now"))
+		long := size(8.5)
+		line("custom", fmt.Sprint(long), humanize.CustomRelTime(base.Add(-time.Duration(long)*time.Second), base, "ago", "from now", magnitudes))
+
+		v := float64(size(9)) / math.Pow(10, float64(r.Intn(5)))
+		if r.Intn(4) == 0 {
+			v = -v
+		}
+		pattern := patterns[r.Intn(len(patterns))]
+		if pattern != "+0000" {
+			line("format", strconv.FormatFloat(v, 'f', -1, 64)+"|"+pattern, humanize.FormatFloat(pattern, v))
+			line("integer", fmt.Sprint(int(v))+"|"+pattern, humanize.FormatInteger(pattern, int(v)))
+		}
+		words := []string{"Laval", "Gatineau", "Quebec", "Rimouski"}[:r.Intn(5)]
+		line("series", strings.Join(words, "|"), english.WordSeries(words, "as well as"))
+		line("oxford", strings.Join(words, "|"), english.OxfordWordSeries(words, "or"))
+		line("plural", fmt.Sprint(n%3), english.PluralWord(int(n%3), "city", "cities"))
 	}
 }

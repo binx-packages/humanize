@@ -12,84 +12,69 @@ commaf	3678.856	3,678.856
 si	0.0009672	967.2 µHz
 parse	132.11GB	132110000000
 ago	7	7 seconds ago
-bytes	68	68 B
-ibytes	68	68 B
-bytes4	68	68.00 B
-ibytes4	68	68.00 B
-comma	68	68
-ordinal	68	68th
-bigcomma	4259800705361	4,259,800,705,361
-bigbytes	4259800705361	4.3 TB
-bigibytes	4259800705361	3.9 TiB
-commaf	1601767268.776	1,601,767,268.776
-si	3.72e-12	3.72 pHz
-parse	1.92TiB	2111062325329
-ago	470	7 minutes ago
-bytes	223534	224 kB
-ibytes	223534	218 KiB
-bytes4	223534	223.5 kB
-ibytes4	223534	218.3 KiB
-comma	223534	223,534
-ordinal	3534	3534th
-bigcomma	606760356835556	606,760,356,835,556
-bigbytes	606760356835556	607 TB
-bigibytes	606760356835556	552 TiB
-commaf	1.897	1.897
-si	1.341e-12	1.34 pHz
-parse	1.46Mi	1530920
-ago	82451	22 hours ago
-bytes	346624	347 kB
-ibytes	346624	339 KiB
-bytes4	346624	346.6 kB
-ibytes4	346624	338.5 KiB
-comma	346624	346,624
-ordinal	1624	1624th
-bigcomma	7647308946900280	7,647,308,946,900,280
-bigbytes	7647308946900280	7.6 PB
-bigibytes	7647308946900280	6.8 PiB
-commaf	1.255	1.255
-si	4.106e+14	410.6 THz
-parse	151.46GiB	162628936663
-ago	1	1 second ago
-bytes	982	982 B
-ibytes	982	982 B
-bytes4	982	982.0 B
-ibytes4	982	982.0 B
-comma	982	982
-ordinal	982	982nd
-bigcomma	3836582803635074551863820	3,836,582,803,635,074,551,863,820
-bigbytes	3836582803635074551863820	3.8 YB
-bigibytes	3836582803635074551863820	3.2 YiB
-commaf	0.015	0.015
-si	6199	6.19 kHz
-parse	0.02KiB	20
-ago	52	52 seconds ago
-bytes	1882	1.9 kB
-ibytes	1882	1.8 KiB
-bytes4	1882	1.882 kB
-ibytes4	1882	1.838 KiB
-comma	1882	1,882
-ordinal	1882	1882nd
-bigcomma	228021296358104111	228,021,296,358,104,111
-bigbytes	228021296358104111	228 PB
-bigibytes	228021296358104111	203 PiB
-commaf	15.052	15.052
-si	0.0008435	843.5 µHz
-parse	15.25TiB	16767552323584
-ago	40	40 seconds ago
-bytes	802847194075812	803 TB
-ibytes	802847194075812	730 TiB
-bytes4	802847194075812	802.8 TB
-ibytes4	802847194075812	730.2 TiB
-comma	802847194075812	802,847,194,075,812
-ordinal	812	812th
-bigcomma	6919939102685888241	6,919,939,102,685,888,241
-bigbytes	6919939102685888241	6.9 EB
-bigibytes	6919939102685888241	6.0 EiB
-commaf	28.62	28.62
-si	5.949e+15	5.94 PHz
-parse	0.03TiB	32985348833
+custom	6	moments ago
+format	0.051|#.##	0.05
+integer	0|#.##	0.00
+series	Laval|Gatineau|Quebec|Rimouski	Laval, Gatineau, Quebec as well as Rimouski
+oxford	Laval|Gatineau|Quebec|Rimouski	Laval, Gatineau, Quebec, or Rimouski
+plural	2	cities
+bytes	1026359	1.0 MB
+ibytes	1026359	1002 KiB
+bytes4	1026359	1.026 MB
+ibytes4	1026359	1002 KiB
+comma	1026359	1,026,359
+ordinal	1359	1359th
+bigcomma	2526278657676	2,526,278,657,676
+bigbytes	2526278657676	2.5 TB
+bigibytes	2526278657676	2.3 TiB
+commaf	24.918	24.918
+si	1.457e+07	14.57 MHz
+parse	0.2GB	200000000
+ago	114	1 minute ago
+custom	70912	a fortnight ago
+format	578659.29|#,###.##	578,659.29
+integer	578659|#,###.##	578,659.00
+series	Laval|Gatineau|Quebec	Laval, Gatineau as well as Quebec
+oxford	Laval|Gatineau|Quebec	Laval, Gatineau, or Quebec
+plural	2	cities
+bytes	22637671095376816	23 PB
+ibytes	22637671095376816	20 PiB
+bytes4	22637671095376816	22.64 PB
+ibytes4	22637671095376816	20.11 PiB
+comma	22637671095376816	22,637,671,095,376,816
+ordinal	1816	1816th
+bigcomma	74890935746852226792	74,890,935,746,852,226,792
+bigbytes	74890935746852226792	75 EB
+bigibytes	74890935746852226792	65 EiB
+commaf	0.002	0.002
+si	2.153e-14	21.53 fHz
+parse	44GB	44000000000
 ago	2	2 seconds ago
+custom	113729	a fortnight ago
+format	3|0.	3
+integer	3|0.	3
+series		
+oxford		
+plural	1	city
+bytes	19254858424	19 GB
+ibytes	19254858424	18 GiB
+bytes4	19254858424	19.25 GB
+ibytes4	19254858424	17.93 GiB
+comma	19254858424	19,254,858,424
+ordinal	3424	3424th
+bigcomma	86549955552	86,549,955,552
+bigbytes	86549955552	87 GB
+bigibytes	86549955552	81 GiB
+commaf	90946.445	90,946.445
+si	1.386e-10	138.6 pHz
+parse	0.49	0
+ago	115	1 minute ago
+custom	30522249	25 fortnights ago
+format	0.0472|+#,###.##	+0.05
+integer	0|+#,###.##	0.00
+series		
+oxford		
+plural	1	city
 bytes	15895	16 kB
 ibytes	15895	16 KiB
 bytes4	15895	15.90 kB
@@ -103,84 +88,69 @@ commaf	47.08	47.08
 si	2.06e+17	206 PHz
 parse	282.54kB	282540
 ago	14531	4 hours ago
-bytes	2866	2.9 kB
-ibytes	2866	2.8 KiB
-bytes4	2866	2.866 kB
-ibytes4	2866	2.799 KiB
-comma	2866	2,866
-ordinal	2866	2866th
-bigcomma	185487595651743562129	185,487,595,651,743,562,129
-bigbytes	185487595651743562129	185 EB
-bigibytes	185487595651743562129	161 EiB
-commaf	17370100.06	17,370,100.06
-si	1.436e+19	14.36 EHz
-parse	3414.07kB	3414070
-ago	647	10 minutes ago
-bytes	331169694595147904	331 PB
-ibytes	331169694595147904	294 PiB
-bytes4	331169694595147904	331.2 PB
-ibytes4	331169694595147904	294.1 PiB
-comma	331169694595147904	331,169,694,595,147,904
-ordinal	2904	2904th
-bigcomma	11491295409571849498432	11,491,295,409,571,849,498,432
-bigbytes	11491295409571849498432	11 ZB
-bigibytes	11491295409571849498432	9.7 ZiB
-commaf	23045305.651	23,045,305.651
-si	2.731e+08	273.1 MHz
-parse	24.13MiB	25302138
-ago	1396	23 minutes ago
-bytes	192781027904749	193 TB
-ibytes	192781027904749	175 TiB
-bytes4	192781027904749	192.8 TB
-ibytes4	192781027904749	175.3 TiB
-comma	192781027904749	192,781,027,904,749
-ordinal	4749	4749th
-bigcomma	1243179774	1,243,179,774
-bigbytes	1243179774	1.2 GB
-bigibytes	1243179774	1.2 GiB
-commaf	615844319817.091	615,844,319,817.091
-si	7.14e+15	7.14 PHz
-parse	0.85 mb	850000
-ago	4719	1 hour ago
-bytes	41	41 B
-ibytes	41	41 B
-bytes4	41	41.00 B
-ibytes4	41	41.00 B
-comma	41	41
-ordinal	41	41st
-bigcomma	589592297784292510680	589,592,297,784,292,510,680
-bigbytes	589592297784292510680	590 EB
-bigibytes	589592297784292510680	511 EiB
-commaf	351.069	351.069
-si	2.971e-11	29.71 pHz
-parse	16.28Mi	17070817
-ago	22	22 seconds ago
-bytes	743113987497	743 GB
-ibytes	743113987497	692 GiB
-bytes4	743113987497	743.1 GB
-ibytes4	743113987497	692.1 GiB
-comma	743113987497	743,113,987,497
-ordinal	2497	2497th
-bigcomma	1658262	1,658,262
-bigbytes	1658262	1.7 MB
-bigibytes	1658262	1.6 MiB
-commaf	1428.376	1,428.376
-si	0.002492	2.49 mHz
-parse	56.3KiB	57651
-ago	3585	59 minutes ago
-bytes	60466625910518	60 TB
-ibytes	60466625910518	55 TiB
-bytes4	60466625910518	60.47 TB
-ibytes4	60466625910518	54.99 TiB
-comma	60466625910518	60,466,625,910,518
-ordinal	518	518th
-bigcomma	890452057841241	890,452,057,841,241
-bigbytes	890452057841241	890 TB
-bigibytes	890452057841241	810 TiB
-commaf	109907928.473	109,907,928.473
-si	9.985e-05	99.85 µHz
-parse	9.7TB	9700000000000
-ago	216	3 minutes ago
+custom	35	moments ago
+format	716.4|#.###,##	716,40
+integer	716|#.###,##	716,00
+series	Laval	Laval
+oxford	Laval	Laval
+plural	1	city
+bytes	52	52 B
+ibytes	52	52 B
+bytes4	52	52.00 B
+ibytes4	52	52.00 B
+comma	52	52
+ordinal	52	52nd
+bigcomma	7151072952078972999432	7,151,072,952,078,972,999,432
+bigbytes	7151072952078972999432	7.2 ZB
+bigibytes	7151072952078972999432	6.1 ZiB
+commaf	210951008637.862	210,951,008,637.862
+si	8.282e-07	828.2 nHz
+parse	139.64GiB	149937308303
+ago	1635	27 minutes ago
+custom	331635	a fortnight ago
+format	92.445|# ###,###	92,445
+integer	92|# ###,###	92,000
+series	Laval|Gatineau|Quebec	Laval, Gatineau as well as Quebec
+oxford	Laval|Gatineau|Quebec	Laval, Gatineau, or Quebec
+plural	1	city
+bytes	87268796744421120	87 PB
+ibytes	87268796744421120	78 PiB
+bytes4	87268796744421120	87.27 PB
+ibytes4	87268796744421120	77.51 PiB
+comma	87268796744421120	87,268,796,744,421,120
+ordinal	1120	1120th
+bigcomma	7826723645584888	7,826,723,645,584,888
+bigbytes	7826723645584888	7.8 PB
+bigibytes	7826723645584888	7.0 PiB
+commaf	4656898.128	4,656,898.128
+si	2.635e-17	26.35 aHz
+parse	104.1MiB	109156761
+ago	128	2 minutes ago
+custom	103	moments ago
+format	65695|# ###,##	65 695,00
+integer	65695|# ###,##	65 695,00
+series	Laval|Gatineau|Quebec	Laval, Gatineau as well as Quebec
+oxford	Laval|Gatineau|Quebec	Laval, Gatineau, or Quebec
+plural	0	cities
+bytes	207559	208 kB
+ibytes	207559	203 KiB
+bytes4	207559	207.6 kB
+ibytes4	207559	202.7 KiB
+comma	207559	207,559
+ordinal	2559	2559th
+bigcomma	29825357565336	29,825,357,565,336
+bigbytes	29825357565336	30 TB
+bigibytes	29825357565336	27 TiB
+commaf	2379169.723	2,379,169.723
+si	101.4	101.4 Hz
+parse	55.16KiB	56483
+ago	54205	15 hours ago
+custom	1	moments ago
+format	-4213251|#.##	-4213251.00
+integer	-4213251|#.##	-4213251.00
+series	Laval|Gatineau|Quebec	Laval, Gatineau as well as Quebec
+oxford	Laval|Gatineau|Quebec	Laval, Gatineau, or Quebec
+plural	1	city
 bytes	3	3 B
 ibytes	3	3 B
 bytes4	3	3 B
@@ -194,84 +164,67 @@ commaf	54615978539.495	54,615,978,539.495
 si	3921	3.92 kHz
 parse	22.71GiB	24384676823
 ago	101080	1 day ago
-bytes	461915829	462 MB
-ibytes	461915829	441 MiB
-bytes4	461915829	461.9 MB
-ibytes4	461915829	440.5 MiB
-comma	461915829	461,915,829
-ordinal	829	829th
-bigcomma	127060544316	127,060,544,316
-bigbytes	127060544316	127 GB
-bigibytes	127060544316	118 GiB
-commaf	4869583405.006	4,869,583,405.006
-si	9.721e-11	97.21 pHz
-parse	70.9	70
-ago	9	9 seconds ago
-bytes	158704388378	159 GB
-ibytes	158704388378	148 GiB
-bytes4	158704388378	158.7 GB
-ibytes4	158704388378	147.8 GiB
-comma	158704388378	158,704,388,378
-ordinal	3378	3378th
-bigcomma	2359586097290424942545510	2,359,586,097,290,424,942,545,510
-bigbytes	2359586097290424942545510	2.4 YB
-bigibytes	2359586097290424942545510	2.0 YiB
-commaf	0.002	0.002
-si	37.02	37.02 Hz
-parse	7145.76KiB	7317258
-ago	47	47 seconds ago
-bytes	171691244741867	172 TB
-ibytes	171691244741867	156 TiB
-bytes4	171691244741867	171.7 TB
-ibytes4	171691244741867	156.2 TiB
-comma	171691244741867	171,691,244,741,867
-ordinal	1867	1867th
-bigcomma	49839902	49,839,902
-bigbytes	49839902	50 MB
-bigibytes	49839902	48 MiB
-commaf	3012747914.87	3,012,747,914.87
-si	1.876e-11	18.76 pHz
-parse	58.48Mi	61320724
-ago	3	3 seconds ago
-bytes	2	2 B
-ibytes	2	2 B
-bytes4	2	2 B
-ibytes4	2	2 B
-comma	2	2
-ordinal	2	2nd
-bigcomma	2047644112629986	2,047,644,112,629,986
-bigbytes	2047644112629986	2.0 PB
-bigibytes	2047644112629986	1.8 PiB
-commaf	87937584426.91	87,937,584,426.91
-si	764.7	764.7 Hz
-parse	33.99TB	33990000000000
-ago	1411	23 minutes ago
-bytes	1956049256	2.0 GB
-ibytes	1956049256	1.8 GiB
-bytes4	1956049256	1.956 GB
-ibytes4	1956049256	1.822 GiB
-comma	1956049256	1,956,049,256
-ordinal	4256	4256th
-bigcomma	25356541422888565881315859840	25,356,541,422,888,565,881,315,859,840
-bigbytes	25356541422888565881315859840	25 RB
-bigibytes	25356541422888565881315859840	20 RiB
-commaf	0.04	0.04
-si	2.096e+11	209.6 GHz
-parse	2.28MB	2280000
-ago	12	12 seconds ago
-bytes	96096431626486	96 TB
-ibytes	96096431626486	87 TiB
-bytes4	96096431626486	96.10 TB
-ibytes4	96096431626486	87.40 TiB
-comma	96096431626486	96,096,431,626,486
-ordinal	1486	1486th
-bigcomma	13629289050929	13,629,289,050,929
-bigbytes	13629289050929	14 TB
-bigibytes	13629289050929	12 TiB
-commaf	63929.938	63,929.938
-si	9.754e-17	97.54 aHz
-parse	0.08B	0
-ago	62	1 minute ago
+custom	7884	a fortnight ago
+format	25205.2|#'###.#########	25'205.200000000
+integer	25205|#'###.#########	25'205.000000000
+series		
+oxford		
+plural	0	cities
+bytes	47546	48 kB
+ibytes	47546	46 KiB
+bytes4	47546	47.55 kB
+ibytes4	47546	46.43 KiB
+comma	47546	47,546
+ordinal	2546	2546th
+bigcomma	264370997850	264,370,997,850
+bigbytes	264370997850	264 GB
+bigibytes	264370997850	246 GiB
+commaf	1644062276.756	1,644,062,276.756
+si	5.669e+07	56.69 MHz
+parse	0.01	0
+ago	364205	4 days ago
+custom	2407054	a fortnight ago
+series	Laval|Gatineau|Quebec	Laval, Gatineau as well as Quebec
+oxford	Laval|Gatineau|Quebec	Laval, Gatineau, or Quebec
+plural	2	cities
+bytes	24076	24 kB
+ibytes	24076	24 KiB
+bytes4	24076	24.08 kB
+ibytes4	24076	23.51 KiB
+comma	24076	24,076
+ordinal	4076	4076th
+bigcomma	1899079328151481344	1,899,079,328,151,481,344
+bigbytes	1899079328151481344	1.9 EB
+bigibytes	1899079328151481344	1.6 EiB
+commaf	0.022	0.022
+si	1.018e-19	101.8 zHz
+parse	2.25MB	2250000
+ago	198969	2 days ago
+custom	72901	a fortnight ago
+format	198238|#'###.#########	198'238.000000000
+integer	198238|#'###.#########	198'238.000000000
+series	Laval|Gatineau|Quebec|Rimouski	Laval, Gatineau, Quebec as well as Rimouski
+oxford	Laval|Gatineau|Quebec|Rimouski	Laval, Gatineau, Quebec, or Rimouski
+plural	1	city
+bytes	1167458423921473	1.2 PB
+ibytes	1167458423921473	1.0 PiB
+bytes4	1167458423921473	1.167 PB
+ibytes4	1167458423921473	1.037 PiB
+comma	1167458423921473	1,167,458,423,921,473
+ordinal	1473	1473rd
+bigcomma	7796659237320	7,796,659,237,320
+bigbytes	7796659237320	7.8 TB
+bigibytes	7796659237320	7.1 TiB
+commaf	792.072	792.072
+si	1.646e-15	1.64 fHz
+parse	0.13GB	130000000
+ago	5346	1 hour ago
+custom	6	moments ago
+format	482.41|	482.41
+integer	482|	482.00
+series	Laval|Gatineau|Quebec	Laval, Gatineau as well as Quebec
+oxford	Laval|Gatineau|Quebec	Laval, Gatineau, or Quebec
+plural	1	city
 bytes	1040	1.0 kB
 ibytes	1040	1.0 KiB
 bytes4	1040	1.040 kB
@@ -285,84 +238,69 @@ commaf	121932.016	121,932.016
 si	682.4	682.4 Hz
 parse	11.93 gib	12809739960
 ago	5276	1 hour ago
-bytes	8185504573	8.2 GB
-ibytes	8185504573	7.6 GiB
-bytes4	8185504573	8.186 GB
-ibytes4	8185504573	7.623 GiB
-comma	8185504573	8,185,504,573
-ordinal	4573	4573rd
-bigcomma	6397638083332628598584	6,397,638,083,332,628,598,584
-bigbytes	6397638083332628598584	6.4 ZB
-bigibytes	6397638083332628598584	5.4 ZiB
-commaf	3545383.429	3,545,383.429
-si	3.259e-20	32.59 zHz
-parse	0.01MiB	10485
-ago	127	2 minutes ago
-bytes	4168530413976746	4.2 PB
-ibytes	4168530413976746	3.7 PiB
-bytes4	4168530413976746	4.169 PB
-ibytes4	4168530413976746	3.702 PiB
-comma	4168530413976746	4,168,530,413,976,746
-ordinal	1746	1746th
-bigcomma	119860387439	119,860,387,439
-bigbytes	119860387439	120 GB
-bigibytes	119860387439	112 GiB
-commaf	6.237	6.237
-si	4.559e-12	4.55 pHz
-parse	21.38kB	21380
-ago	770	12 minutes ago
-bytes	1541	1.5 kB
-ibytes	1541	1.5 KiB
-bytes4	1541	1.541 kB
-ibytes4	1541	1.505 KiB
-comma	1541	1,541
-ordinal	1541	1541st
-bigcomma	359435997346147302	359,435,997,346,147,302
-bigbytes	359435997346147302	359 PB
-bigibytes	359435997346147302	319 PiB
-commaf	31938763.4	31,938,763.4
-si	2.075e-18	2.07 aHz
-parse	9884.55MiB	10364701900
-ago	4	4 seconds ago
-bytes	570495467225964	570 TB
-ibytes	570495467225964	519 TiB
-bytes4	570495467225964	570.5 TB
-ibytes4	570495467225964	518.9 TiB
-comma	570495467225964	570,495,467,225,964
-ordinal	964	964th
-bigcomma	225	225
-bigbytes	225	225 B
-bigibytes	225	225 B
-commaf	52533609.121	52,533,609.121
-si	1.073e-10	107.3 pHz
-parse	1235.37k	1235370
-ago	16	16 seconds ago
-bytes	2	2 B
-ibytes	2	2 B
-bytes4	2	2 B
-ibytes4	2	2 B
-comma	2	2
-ordinal	2	2nd
-bigcomma	2063173175539779200	2,063,173,175,539,779,200
-bigbytes	2063173175539779200	2.1 EB
-bigibytes	2063173175539779200	1.8 EiB
-commaf	4869682.179	4,869,682.179
-si	2.988e-08	29.88 nHz
-parse	4.9TB	4900000000000
-ago	2	2 seconds ago
-bytes	4983909043494	5.0 TB
-ibytes	4983909043494	4.5 TiB
-bytes4	4983909043494	4.984 TB
-ibytes4	4983909043494	4.533 TiB
-comma	4983909043494	4,983,909,043,494
-ordinal	3494	3494th
-bigcomma	64156585934120441948	64,156,585,934,120,441,948
-bigbytes	64156585934120441948	64 EB
-bigibytes	64156585934120441948	56 EiB
-commaf	177112042517.79	177,112,042,517.79
-si	5.933e-08	59.33 nHz
-parse	9.91GiB	10640781475
-ago	1	1 second ago
+custom	28724	a fortnight ago
+format	77344.8|#'###.#########	77'344.800000000
+integer	77344|#'###.#########	77'344.000000000
+series	Laval|Gatineau|Quebec	Laval, Gatineau as well as Quebec
+oxford	Laval|Gatineau|Quebec	Laval, Gatineau, or Quebec
+plural	2	cities
+bytes	71	71 B
+ibytes	71	71 B
+bytes4	71	71.00 B
+ibytes4	71	71.00 B
+comma	71	71
+ordinal	71	71st
+bigcomma	1638205732320730904	1,638,205,732,320,730,904
+bigbytes	1638205732320730904	1.6 EB
+bigibytes	1638205732320730904	1.4 EiB
+commaf	164.144	164.144
+si	5.924e-07	592.4 nHz
+parse	0.32 mb	320000
+ago	1457	24 minutes ago
+custom	2615	a fortnight ago
+format	-3.618|#,###.	-4
+integer	-3|#,###.	-3
+series	Laval	Laval
+oxford	Laval	Laval
+plural	2	cities
+bytes	12	12 B
+ibytes	12	12 B
+bytes4	12	12.00 B
+ibytes4	12	12.00 B
+comma	12	12
+ordinal	12	12th
+bigcomma	557744885832038901727744	557,744,885,832,038,901,727,744
+bigbytes	557744885832038901727744	558 ZB
+bigibytes	557744885832038901727744	472 ZiB
+commaf	0.047	0.047
+si	1.699e+11	169.9 GHz
+parse	0.03 mb	30000
+ago	11851	3 hours ago
+custom	135	moments ago
+format	4342.0646|#.###,##	4.342,06
+integer	4342|#.###,##	4.342,00
+series	Laval|Gatineau	Laval as well as Gatineau
+oxford	Laval|Gatineau	Laval or Gatineau
+plural	0	cities
+bytes	57	57 B
+ibytes	57	57 B
+bytes4	57	57.00 B
+ibytes4	57	57.00 B
+comma	57	57
+ordinal	57	57th
+bigcomma	9803617048510544	9,803,617,048,510,544
+bigbytes	9803617048510544	9.8 PB
+bigibytes	9803617048510544	8.7 PiB
+commaf	5332.924	5,332.924
+si	0.3087	308.7 mHz
+parse	0.03KiB	30
+ago	191	3 minutes ago
+custom	44909555	37 fortnights ago
+format	353955654|# ###,###	353 955 654,000
+integer	353955654|# ###,###	353 955 654,000
+series		
+oxford		
+plural	0	cities
 bytes	1553225699663	1.6 TB
 ibytes	1553225699663	1.4 TiB
 bytes4	1553225699663	1.553 TB
@@ -376,84 +314,69 @@ commaf	20498048329.417	20,498,048,329.417
 si	2.839e-11	28.39 pHz
 parse	389.08Mi	407979950
 ago	14034	3 hours ago
-bytes	673460687740	673 GB
-ibytes	673460687740	627 GiB
-bytes4	673460687740	673.5 GB
-ibytes4	673460687740	627.2 GiB
-comma	673460687740	673,460,687,740
-ordinal	2740	2740th
-bigcomma	17201848140	17,201,848,140
-bigbytes	17201848140	17 GB
-bigibytes	17201848140	16 GiB
-commaf	73018999.314	73,018,999.314
-si	1.562e+15	1.56 PHz
-parse	7354.96Mi	7712234536
-ago	55402	15 hours ago
-bytes	48334	48 kB
-ibytes	48334	47 KiB
-bytes4	48334	48.33 kB
-ibytes4	48334	47.20 KiB
-comma	48334	48,334
-ordinal	3334	3334th
-bigcomma	303791639729359320	303,791,639,729,359,320
-bigbytes	303791639729359320	304 PB
-bigibytes	303791639729359320	270 PiB
-commaf	3361685007.78	3,361,685,007.78
-si	149000	149 kHz
-parse	323.92GB	323920000000
-ago	3	3 seconds ago
-bytes	1	1 B
-ibytes	1	1 B
-bytes4	1	1 B
-ibytes4	1	1 B
-comma	1	1
-ordinal	1	1st
-bigcomma	290581434207	290,581,434,207
-bigbytes	290581434207	291 GB
-bigibytes	290581434207	271 GiB
-commaf	942122042886.751	942,122,042,886.751
-si	928000	928 kHz
-parse	8180.75k	8180750
-ago	78	1 minute ago
-bytes	3164689550301	3.2 TB
-ibytes	3164689550301	2.9 TiB
-bytes4	3164689550301	3.165 TB
-ibytes4	3164689550301	2.878 TiB
-comma	3164689550301	3,164,689,550,301
-ordinal	301	301st
-bigcomma	3593404122007556633600	3,593,404,122,007,556,633,600
-bigbytes	3593404122007556633600	3.6 ZB
-bigibytes	3593404122007556633600	3.0 ZiB
-commaf	0.583	0.583
-si	4.828e+18	4.82 EHz
-parse	998.73k	998730
-ago	39216	10 hours ago
-bytes	77171762	77 MB
-ibytes	77171762	74 MiB
-bytes4	77171762	77.17 MB
-ibytes4	77171762	73.60 MiB
-comma	77171762	77,171,762
-ordinal	1762	1762nd
-bigcomma	4244854250900026722	4,244,854,250,900,026,722
-bigbytes	4244854250900026722	4.2 EB
-bigibytes	4244854250900026722	3.7 EiB
-commaf	27355774567.818	27,355,774,567.818
-si	2.124e+18	2.12 EHz
-parse	0.01Mi	10485
-ago	259	4 minutes ago
-bytes	1	1 B
-ibytes	1	1 B
-bytes4	1	1 B
-ibytes4	1	1 B
-comma	1	1
-ordinal	1	1st
-bigcomma	285387953233928356000	285,387,953,233,928,356,000
-bigbytes	285387953233928356000	285 EB
-bigibytes	285387953233928356000	248 EiB
-commaf	6848038899.297	6,848,038,899.297
-si	5.21e-19	521 zHz
-parse	89.98MB	89980000
-ago	741	12 minutes ago
+custom	208742	a fortnight ago
+format	-4147.5|#,###.	-4,148
+integer	-4147|#,###.	-4,147
+series	Laval|Gatineau|Quebec|Rimouski	Laval, Gatineau, Quebec as well as Rimouski
+oxford	Laval|Gatineau|Quebec|Rimouski	Laval, Gatineau, Quebec, or Rimouski
+plural	2	cities
+bytes	10417294855814850	10 PB
+ibytes	10417294855814850	9.3 PiB
+bytes4	10417294855814850	10.42 PB
+ibytes4	10417294855814850	9.252 PiB
+comma	10417294855814850	10,417,294,855,814,850
+ordinal	4850	4850th
+bigcomma	2814394041694646100	2,814,394,041,694,646,100
+bigbytes	2814394041694646100	2.8 EB
+bigibytes	2814394041694646100	2.4 EiB
+commaf	50232633145.366	50,232,633,145.366
+si	1.003e-17	10.03 aHz
+parse	1024.76MB	1024760000
+ago	19271	5 hours ago
+custom	235520	a fortnight ago
+format	0.007|#'###.#########	0.007000000
+integer	0|#'###.#########	0.000000000
+series		
+oxford		
+plural	0	cities
+bytes	1860634518419	1.9 TB
+ibytes	1860634518419	1.7 TiB
+bytes4	1860634518419	1.861 TB
+ibytes4	1860634518419	1.692 TiB
+comma	1860634518419	1,860,634,518,419
+ordinal	3419	3419th
+bigcomma	266477814872155227136542949504	266,477,814,872,155,227,136,542,949,504
+bigbytes	266477814872155227136542949504	266 RB
+bigibytes	266477814872155227136542949504	215 RiB
+commaf	95.684	95.684
+si	2.856e+06	2.85 MHz
+parse	5446.57Mi	5711142584
+ago	11	11 seconds ago
+custom	166074097	137 fortnights ago
+format	31562859|000,000.0000	31,562,859.0000
+integer	31562859|000,000.0000	31,562,859.0000
+series		
+oxford		
+plural	2	cities
+bytes	48677140	49 MB
+ibytes	48677140	46 MiB
+bytes4	48677140	48.68 MB
+ibytes4	48677140	46.42 MiB
+comma	48677140	48,677,140
+ordinal	2140	2140th
+bigcomma	345881947667801714599548970896	345,881,947,667,801,714,599,548,970,896
+bigbytes	345881947667801714599548970896	346 RB
+bigibytes	345881947667801714599548970896	279 RiB
+commaf	0.001	0.001
+si	4.644e+11	464.4 GHz
+parse	3.47Mi	3638558
+ago	292	4 minutes ago
+custom	49045369	40 fortnights ago
+format	5027.357|#,###.	5,027
+integer	5027|#,###.	5,027
+series	Laval|Gatineau|Quebec	Laval, Gatineau as well as Quebec
+oxford	Laval|Gatineau|Quebec	Laval, Gatineau, or Quebec
+plural	1	city
 bytes	7499050187358698	7.5 PB
 ibytes	7499050187358698	6.7 PiB
 bytes4	7499050187358698	7.499 PB
@@ -467,55 +390,748 @@ commaf	8.272	8.272
 si	2.5e+13	25 THz
 parse	0.77GB	770000000
 ago	134454	1 day ago
-bytes	9955347	10 MB
-ibytes	9955347	9.5 MiB
-bytes4	9955347	9.955 MB
-ibytes4	9955347	9.494 MiB
-comma	9955347	9,955,347
-ordinal	347	347th
-bigcomma	63708432732	63,708,432,732
-bigbytes	63708432732	64 GB
-bigibytes	63708432732	59 GiB
-commaf	353456806.891	353,456,806.891
-si	4.416e+11	441.6 GHz
-parse	0.37GiB	397284474
-ago	16	16 seconds ago
-bytes	3447908695012342	3.4 PB
-ibytes	3447908695012342	3.1 PiB
-bytes4	3447908695012342	3.448 PB
-ibytes4	3447908695012342	3.062 PiB
-comma	3447908695012342	3,447,908,695,012,342
-ordinal	2342	2342nd
-bigcomma	511843167861880	511,843,167,861,880
-bigbytes	511843167861880	512 TB
-bigibytes	511843167861880	466 TiB
-commaf	473444.258	473,444.258
-si	0.0003493	349.3 µHz
-parse	0.05TB	50000000000
+custom	1403	a fortnight ago
+format	0.0007|# ###,###	0,001
+integer	0|# ###,###	0,000
+series		
+oxford		
+plural	2	cities
+bytes	3595235	3.6 MB
+ibytes	3595235	3.4 MiB
+bytes4	3595235	3.595 MB
+ibytes4	3595235	3.429 MiB
+comma	3595235	3,595,235
+ordinal	235	235th
+bigcomma	2360693845620875	2,360,693,845,620,875
+bigbytes	2360693845620875	2.4 PB
+bigibytes	2360693845620875	2.1 PiB
+commaf	184.933	184.933
+si	9285	9.28 kHz
+parse	29.51TB	29510000000000
+ago	4	4 seconds ago
+custom	56068186	46 fortnights ago
+format	-0.0003|#.###,##	-0,00
+integer	0|#.###,##	0,00
+series	Laval|Gatineau|Quebec|Rimouski	Laval, Gatineau, Quebec as well as Rimouski
+oxford	Laval|Gatineau|Quebec|Rimouski	Laval, Gatineau, Quebec, or Rimouski
+plural	2	cities
+bytes	551899	552 kB
+ibytes	551899	539 KiB
+bytes4	551899	551.9 kB
+ibytes4	551899	539.0 KiB
+comma	551899	551,899
+ordinal	1899	1899th
+bigcomma	689926117469448511340687712	689,926,117,469,448,511,340,687,712
+bigbytes	689926117469448511340687712	690 YB
+bigibytes	689926117469448511340687712	571 YiB
+commaf	1.315	1.315
+si	3.354e+18	3.35 EHz
+parse	0.65kB	650
+ago	5	5 seconds ago
+custom	113752894	94 fortnights ago
+series	Laval|Gatineau|Quebec|Rimouski	Laval, Gatineau, Quebec as well as Rimouski
+oxford	Laval|Gatineau|Quebec|Rimouski	Laval, Gatineau, Quebec, or Rimouski
+plural	1	city
+bytes	5133996541532442	5.1 PB
+ibytes	5133996541532442	4.6 PiB
+bytes4	5133996541532442	5.134 PB
+ibytes4	5133996541532442	4.560 PiB
+comma	5133996541532442	5,133,996,541,532,442
+ordinal	2442	2442nd
+bigcomma	756123428011656508155	756,123,428,011,656,508,155
+bigbytes	756123428011656508155	756 EB
+bigibytes	756123428011656508155	656 EiB
+commaf	45830930.766	45,830,930.766
+si	8.705e-10	870.5 pHz
+parse	2.79 mb	2790000
+ago	241581	2 days ago
+custom	17313	a fortnight ago
+format	396|#,###	396,000
+integer	396|#,###	396,000
+series	Laval|Gatineau|Quebec	Laval, Gatineau as well as Quebec
+oxford	Laval|Gatineau|Quebec	Laval, Gatineau, or Quebec
+plural	0	cities
+bytes	979549076413879936	980 PB
+ibytes	979549076413879936	870 PiB
+bytes4	979549076413879936	979.5 PB
+ibytes4	979549076413879936	870.0 PiB
+comma	979549076413879936	979,549,076,413,879,936
+ordinal	4936	4936th
+bigcomma	1069570609310517550308	1,069,570,609,310,517,550,308
+bigbytes	1069570609310517550308	1.1 ZB
+bigibytes	1069570609310517550308	928 EiB
+commaf	11110122.117	11,110,122.117
+si	4.046e+14	404.6 THz
+parse	5.66MB	5660000
+ago	555	9 minutes ago
+custom	47888	a fortnight ago
+format	-359425.755|#'###.#########	-359'425.755000000
+integer	-359425|#'###.#########	-359'425.000000000
+series	Laval	Laval
+oxford	Laval	Laval
+plural	1	city
+bytes	91426	91 kB
+ibytes	91426	89 KiB
+bytes4	91426	91.43 kB
+ibytes4	91426	89.28 KiB
+comma	91426	91,426
+ordinal	1426	1426th
+bigcomma	7231613417525130142112	7,231,613,417,525,130,142,112
+bigbytes	7231613417525130142112	7.2 ZB
+bigibytes	7231613417525130142112	6.1 ZiB
+commaf	1384.493	1,384.493
+si	0.0004267	426.7 µHz
+parse	0.03TB	30000000000
+ago	1	1 second ago
+custom	212	moments ago
+format	0.009|#.###,##	0,01
+integer	0|#.###,##	0,00
+series		
+oxford		
+plural	1	city
+bytes	1701	1.7 kB
+ibytes	1701	1.7 KiB
+bytes4	1701	1.701 kB
+ibytes4	1701	1.661 KiB
+comma	1701	1,701
+ordinal	1701	1701st
+bigcomma	8675370273731	8,675,370,273,731
+bigbytes	8675370273731	8.7 TB
+bigibytes	8675370273731	7.9 TiB
+commaf	0.443	0.443
+si	3.496e+12	3.49 THz
+parse	170.14k	170140
+ago	26	26 seconds ago
+custom	705	a while ago
+format	5769.865|# ###,###	5 769,865
+integer	5769|# ###,###	5 769,000
+series	Laval	Laval
+oxford	Laval	Laval
+plural	0	cities
+bytes	899118627978258560	899 PB
+ibytes	899118627978258560	799 PiB
+bytes4	899118627978258560	899.1 PB
+ibytes4	899118627978258560	798.6 PiB
+comma	899118627978258560	899,118,627,978,258,560
+ordinal	3560	3560th
+bigcomma	462833919981115737982281468216	462,833,919,981,115,737,982,281,468,216
+bigbytes	462833919981115737982281468216	463 RB
+bigibytes	462833919981115737982281468216	374 RiB
+commaf	0.004	0.004
+si	3.21e+08	321 MHz
+parse	0.02	0
+ago	514	8 minutes ago
+custom	898	a while ago
+format	0.0002|# ###,##	0,00
+integer	0|# ###,##	0,00
+series	Laval	Laval
+oxford	Laval	Laval
+plural	2	cities
+bytes	505560404126286976	506 PB
+ibytes	505560404126286976	449 PiB
+bytes4	505560404126286976	505.6 PB
+ibytes4	505560404126286976	449.0 PiB
+comma	505560404126286976	505,560,404,126,286,976
+ordinal	1976	1976th
+bigcomma	162980602320800	162,980,602,320,800
+bigbytes	162980602320800	163 TB
+bigibytes	162980602320800	148 TiB
+commaf	222451256.94	222,451,256.94
+si	0.01014	10.14 mHz
+parse	1.08B	1
+ago	417030	4 days ago
+custom	1201	a fortnight ago
+format	0.0176|#,###.##	0.02
+integer	0|#,###.##	0.00
+series	Laval|Gatineau|Quebec|Rimouski	Laval, Gatineau, Quebec as well as Rimouski
+oxford	Laval|Gatineau|Quebec|Rimouski	Laval, Gatineau, Quebec, or Rimouski
+plural	1	city
+bytes	15027	15 kB
+ibytes	15027	15 KiB
+bytes4	15027	15.03 kB
+ibytes4	15027	14.67 KiB
+comma	15027	15,027
+ordinal	27	27th
+bigcomma	202716912237792982	202,716,912,237,792,982
+bigbytes	202716912237792982	203 PB
+bigibytes	202716912237792982	180 PiB
+commaf	61491841563.923	61,491,841,563.923
+si	9.714e-15	9.71 fHz
+parse	13.25kB	13250
+ago	25	25 seconds ago
+custom	7434	a fortnight ago
+format	198.6562|#,###	198,656
+integer	198|#,###	198,000
+series	Laval|Gatineau|Quebec|Rimouski	Laval, Gatineau, Quebec as well as Rimouski
+oxford	Laval|Gatineau|Quebec|Rimouski	Laval, Gatineau, Quebec, or Rimouski
+plural	0	cities
+bytes	74	74 B
+ibytes	74	74 B
+bytes4	74	74.00 B
+ibytes4	74	74.00 B
+comma	74	74
+ordinal	74	74th
+bigcomma	57291	57,291
+bigbytes	57291	57 kB
+bigibytes	57291	56 KiB
+commaf	144619369538.02	144,619,369,538.02
+si	181600	181.6 kHz
+parse	0.29	0
+ago	1150	19 minutes ago
+custom	749	a while ago
+format	11091.97|#,###.##	11,091.97
+integer	11091|#,###.##	11,091.00
+series	Laval|Gatineau	Laval as well as Gatineau
+oxford	Laval|Gatineau	Laval or Gatineau
+plural	2	cities
+bytes	564217555	564 MB
+ibytes	564217555	538 MiB
+bytes4	564217555	564.2 MB
+ibytes4	564217555	538.1 MiB
+comma	564217555	564,217,555
+ordinal	2555	2555th
+bigcomma	3730958362905175401694866080	3,730,958,362,905,175,401,694,866,080
+bigbytes	3730958362905175401694866080	3.7 RB
+bigibytes	3730958362905175401694866080	3.0 RiB
+commaf	6727.347	6,727.347
+si	8.643e-11	86.43 pHz
+parse	208.59B	208
+ago	17091	4 hours ago
+custom	383010	a fortnight ago
+format	1388.974|#.##	1388.97
+integer	1388|#.##	1388.00
+series		
+oxford		
+plural	1	city
+bytes	244	244 B
+ibytes	244	244 B
+bytes4	244	244.0 B
+ibytes4	244	244.0 B
+comma	244	244
+ordinal	244	244th
+bigcomma	2080776513480	2,080,776,513,480
+bigbytes	2080776513480	2.1 TB
+bigibytes	2080776513480	1.9 TiB
+commaf	0.951	0.951
+si	6.085e+19	60.85 EHz
+parse	65.42	65
+ago	223	3 minutes ago
+custom	23399	a fortnight ago
+format	0.0015|# ###,##	0,00
+integer	0|# ###,##	0,00
+series	Laval	Laval
+oxford	Laval	Laval
+plural	1	city
+bytes	478	478 B
+ibytes	478	478 B
+bytes4	478	478.0 B
+ibytes4	478	478.0 B
+comma	478	478
+ordinal	478	478th
+bigcomma	414673904661846504430	414,673,904,661,846,504,430
+bigbytes	414673904661846504430	415 EB
+bigibytes	414673904661846504430	360 EiB
+commaf	811.855	811.855
+si	1.139e-20	11.39 zHz
+parse	24.84 mb	24840000
+ago	379	6 minutes ago
+custom	116820	a fortnight ago
+format	-61026.4|#,###	-61026,400
+integer	-61026|#,###	-61026,000
+series	Laval	Laval
+oxford	Laval	Laval
+plural	1	city
+bytes	2194272	2.2 MB
+ibytes	2194272	2.1 MiB
+bytes4	2194272	2.194 MB
+ibytes4	2194272	2.093 MiB
+comma	2194272	2,194,272
+ordinal	4272	4272nd
+bigcomma	314659434729581168	314,659,434,729,581,168
+bigbytes	314659434729581168	315 PB
+bigibytes	314659434729581168	279 PiB
+commaf	2599447.433	2,599,447.433
+si	9.678e-08	96.78 nHz
+parse	574.49GiB	616853940469
+ago	28	28 seconds ago
+custom	698762	a fortnight ago
+format	0.6052|# ###,##	0,61
+integer	0|# ###,##	0,00
+series	Laval|Gatineau	Laval as well as Gatineau
+oxford	Laval|Gatineau	Laval or Gatineau
+plural	0	cities
+bytes	20896	21 kB
+ibytes	20896	20 KiB
+bytes4	20896	20.90 kB
+ibytes4	20896	20.41 KiB
+comma	20896	20,896
+ordinal	896	896th
+bigcomma	26603585724	26,603,585,724
+bigbytes	26603585724	27 GB
+bigibytes	26603585724	25 GiB
+commaf	31951885791.295	31,951,885,791.295
+si	2.973e+06	2.97 MHz
+parse	4.68TB	4680000000000
+ago	6388	1 hour ago
+custom	1251	a fortnight ago
+format	0.1|#,###.##	0.10
+integer	0|#,###.##	0.00
+series	Laval	Laval
+oxford	Laval	Laval
+plural	1	city
+bytes	276368	276 kB
+ibytes	276368	270 KiB
+bytes4	276368	276.4 kB
+ibytes4	276368	269.9 KiB
+comma	276368	276,368
+ordinal	1368	1368th
+bigcomma	204150226971940900	204,150,226,971,940,900
+bigbytes	204150226971940900	204 PB
+bigibytes	204150226971940900	181 PiB
+commaf	2.498	2.498
+si	3.65e-05	36.5 µHz
+parse	0.3GiB	322122547
+ago	7	7 seconds ago
+custom	1	moments ago
+format	-152346305|#,###.	-152,346,305
+integer	-152346305|#,###.	-152,346,305
+series		
+oxford		
+plural	2	cities
+bytes	207869238	208 MB
+ibytes	207869238	198 MiB
+bytes4	207869238	207.9 MB
+ibytes4	207869238	198.2 MiB
+comma	207869238	207,869,238
+ordinal	4238	4238th
+bigcomma	5870582037906	5,870,582,037,906
+bigbytes	5870582037906	5.9 TB
+bigibytes	5870582037906	5.3 TiB
+commaf	67793.242	67,793.242
+si	1.223e-16	122.3 aHz
+parse	1229.48B	1229
+ago	1670	27 minutes ago
+custom	10	moments ago
+format	0.3|+#,###.##	+0.30
+integer	0|+#,###.##	0.00
+series	Laval|Gatineau	Laval as well as Gatineau
+oxford	Laval|Gatineau	Laval or Gatineau
+plural	0	cities
+bytes	882579	883 kB
+ibytes	882579	862 KiB
+bytes4	882579	882.6 kB
+ibytes4	882579	861.9 KiB
+comma	882579	882,579
+ordinal	2579	2579th
+bigcomma	32214106146	32,214,106,146
+bigbytes	32214106146	32 GB
+bigibytes	32214106146	30 GiB
+commaf	428.722	428.722
+si	3.252e+07	32.52 MHz
+parse	533.83TB	533830000000000
+ago	3	3 seconds ago
+custom	701	a while ago
+format	-5.1046|#,###.	-5
+integer	-5|#,###.	-5
+series	Laval|Gatineau|Quebec|Rimouski	Laval, Gatineau, Quebec as well as Rimouski
+oxford	Laval|Gatineau|Quebec|Rimouski	Laval, Gatineau, Quebec, or Rimouski
+plural	0	cities
+bytes	988	988 B
+ibytes	988	988 B
+bytes4	988	988.0 B
+ibytes4	988	988.0 B
+comma	988	988
+ordinal	988	988th
+bigcomma	207733	207,733
+bigbytes	207733	208 kB
+bigibytes	207733	203 KiB
+commaf	826.607	826.607
+si	3.616e-13	361.6 fHz
+parse	342.86TB	342860000000000
+ago	65	1 minute ago
+custom	219468	a fortnight ago
+format	-0.32|#,###.	-0
+integer	0|#,###.	0
+series		
+oxford		
+plural	1	city
+bytes	3585137	3.6 MB
+ibytes	3585137	3.4 MiB
+bytes4	3585137	3.585 MB
+ibytes4	3585137	3.419 MiB
+comma	3585137	3,585,137
+ordinal	137	137th
+bigcomma	1341555880537337947	1,341,555,880,537,337,947
+bigbytes	1341555880537337947	1.3 EB
+bigibytes	1341555880537337947	1.2 EiB
+commaf	17601661942.567	17,601,661,942.567
+si	1.235e-05	12.35 µHz
+parse	0.11MB	110000
+ago	12	12 seconds ago
+custom	6	moments ago
+format	-30|	-30.00
+integer	-30|	-30.00
+series	Laval|Gatineau	Laval as well as Gatineau
+oxford	Laval|Gatineau	Laval or Gatineau
+plural	2	cities
+bytes	2691860805915945984	2.7 EB
+ibytes	2691860805915945984	2.3 EiB
+bytes4	2691860805915945984	2.692 EB
+ibytes4	2691860805915945984	2.335 EiB
+comma	2691860805915945984	2,691,860,805,915,945,984
+ordinal	984	984th
+bigcomma	22872795412446806880	22,872,795,412,446,806,880
+bigbytes	22872795412446806880	23 EB
+bigibytes	22872795412446806880	20 EiB
+commaf	5.873	5.873
+si	31440	31.44 kHz
+parse	0.01Mi	10485
+ago	708	11 minutes ago
+custom	105	moments ago
+format	-0.0338|#'###.#########	-0.033800000
+integer	0|#'###.#########	0.000000000
+series	Laval|Gatineau|Quebec	Laval, Gatineau as well as Quebec
+oxford	Laval|Gatineau|Quebec	Laval, Gatineau, or Quebec
+plural	0	cities
+bytes	769807274	770 MB
+ibytes	769807274	734 MiB
+bytes4	769807274	769.8 MB
+ibytes4	769807274	734.1 MiB
+comma	769807274	769,807,274
+ordinal	2274	2274th
+bigcomma	1515818306045370672	1,515,818,306,045,370,672
+bigbytes	1515818306045370672	1.5 EB
+bigibytes	1515818306045370672	1.3 EiB
+commaf	345804908.279	345,804,908.279
+si	5.447e-20	54.47 zHz
+parse	0.03B	0
 ago	2	2 seconds ago
-bytes	21210	21 kB
-ibytes	21210	21 KiB
-bytes4	21210	21.21 kB
-ibytes4	21210	20.71 KiB
-comma	21210	21,210
-ordinal	1210	1210th
-bigcomma	55698151088	55,698,151,088
-bigbytes	55698151088	56 GB
-bigibytes	55698151088	52 GiB
-commaf	173.512	173.512
-si	1.419e-08	14.19 nHz
-parse	6493.47 gib	6972310321889
-ago	15	15 seconds ago
-bytes	1597109462294572544	1.6 EB
-ibytes	1597109462294572544	1.4 EiB
-bytes4	1597109462294572544	1.597 EB
-ibytes4	1597109462294572544	1.385 EiB
-comma	1597109462294572544	1,597,109,462,294,572,544
-ordinal	2544	2544th
-bigcomma	56340052904856264	56,340,052,904,856,264
-bigbytes	56340052904856264	56 PB
-bigibytes	56340052904856264	50 PiB
-commaf	0.102	0.102
-si	8.136e+17	813.6 PHz
-parse	70.01GiB	75172665098
-ago	41331	11 hours ago
+custom	18955	a fortnight ago
+format	-15125313|# ###,##	-15 125 313,00
+integer	-15125313|# ###,##	-15 125 313,00
+series	Laval|Gatineau|Quebec	Laval, Gatineau as well as Quebec
+oxford	Laval|Gatineau|Quebec	Laval, Gatineau, or Quebec
+plural	2	cities
+bytes	948765809809825792	949 PB
+ibytes	948765809809825792	843 PiB
+bytes4	948765809809825792	948.8 PB
+ibytes4	948765809809825792	842.7 PiB
+comma	948765809809825792	948,765,809,809,825,792
+ordinal	792	792nd
+bigcomma	5586039744894186486821793522	5,586,039,744,894,186,486,821,793,522
+bigbytes	5586039744894186486821793522	5.6 RB
+bigibytes	5586039744894186486821793522	4.5 RiB
+commaf	0.309	0.309
+si	7.296e-10	729.6 pHz
+parse	79.05GiB	84879291187
+ago	3264	54 minutes ago
+custom	40	moments ago
+format	440409.283|#.###,##	440.409,28
+integer	440409|#.###,##	440.409,00
+series	Laval|Gatineau|Quebec	Laval, Gatineau as well as Quebec
+oxford	Laval|Gatineau|Quebec	Laval, Gatineau, or Quebec
+plural	1	city
+bytes	613970914673310	614 TB
+ibytes	613970914673310	558 TiB
+bytes4	613970914673310	614.0 TB
+ibytes4	613970914673310	558.4 TiB
+comma	613970914673310	613,970,914,673,310
+ordinal	3310	3310th
+bigcomma	751235540970	751,235,540,970
+bigbytes	751235540970	751 GB
+bigibytes	751235540970	700 GiB
+commaf	72767825.267	72,767,825.267
+si	8.45e-16	845 aHz
+parse	713.03TiB	783984775953121
+ago	1286	21 minutes ago
+custom	72	moments ago
+format	0.002|#,###	0,002
+integer	0|#,###	0,000
+series		
+oxford		
+plural	0	cities
+bytes	24271255271676268	24 PB
+ibytes	24271255271676268	22 PiB
+bytes4	24271255271676268	24.27 PB
+ibytes4	24271255271676268	21.56 PiB
+comma	24271255271676268	24,271,255,271,676,268
+ordinal	1268	1268th
+bigcomma	7873112461709317	7,873,112,461,709,317
+bigbytes	7873112461709317	7.9 PB
+bigibytes	7873112461709317	7.0 PiB
+commaf	1319233.668	1,319,233.668
+si	0.03512	35.12 mHz
+parse	1339.06MiB	1404106178
+ago	9123	2 hours ago
+custom	666	a while ago
+format	1682742|0.	1682742
+integer	1682742|0.	1682742
+series		
+oxford		
+plural	1	city
+bytes	706891	707 kB
+ibytes	706891	690 KiB
+bytes4	706891	706.9 kB
+ibytes4	706891	690.3 KiB
+comma	706891	706,891
+ordinal	1891	1891st
+bigcomma	15	15
+bigbytes	15	15 B
+bigibytes	15	15 B
+commaf	0.47	0.47
+si	1.922e-05	19.22 µHz
+parse	438.9MB	438900000
+ago	133	2 minutes ago
+custom	4514	a fortnight ago
+format	0.088|000,000.0000	0.0880
+integer	0|000,000.0000	0.0000
+series		
+oxford		
+plural	1	city
+bytes	403740293705587	404 TB
+ibytes	403740293705587	367 TiB
+bytes4	403740293705587	403.7 TB
+ibytes4	403740293705587	367.2 TiB
+comma	403740293705587	403,740,293,705,587
+ordinal	587	587th
+bigcomma	1915815	1,915,815
+bigbytes	1915815	1.9 MB
+bigibytes	1915815	1.8 MiB
+commaf	414234.346	414,234.346
+si	2.38e-07	238 nHz
+parse	0.02KiB	20
+ago	10	10 seconds ago
+custom	39551	a fortnight ago
+format	75.585|000,000.0000	75.5850
+integer	75|000,000.0000	75.0000
+series	Laval|Gatineau	Laval as well as Gatineau
+oxford	Laval|Gatineau	Laval or Gatineau
+plural	1	city
+bytes	67801960	68 MB
+ibytes	67801960	65 MiB
+bytes4	67801960	67.80 MB
+ibytes4	67801960	64.66 MiB
+comma	67801960	67,801,960
+ordinal	1960	1960th
+bigcomma	524971808081881848	524,971,808,081,881,848
+bigbytes	524971808081881848	525 PB
+bigibytes	524971808081881848	466 PiB
+commaf	0.002	0.002
+si	3e+08	300 MHz
+parse	1208.6TB	1208600000000000
+ago	6	6 seconds ago
+custom	160631	a fortnight ago
+format	4458.283|+0.000,000	+4.458,283
+integer	4458|+0.000,000	+4.458,000
+series	Laval	Laval
+oxford	Laval	Laval
+plural	1	city
+bytes	1315248828102188	1.3 PB
+ibytes	1315248828102188	1.2 PiB
+bytes4	1315248828102188	1.315 PB
+ibytes4	1315248828102188	1.168 PiB
+comma	1315248828102188	1,315,248,828,102,188
+ordinal	2188	2188th
+bigcomma	177800	177,800
+bigbytes	177800	178 kB
+bigibytes	177800	174 KiB
+commaf	1.546	1.546
+si	0.8501	850.1 mHz
+parse	0.09k	90
+ago	47341	13 hours ago
+custom	4714960	3 fortnights ago
+format	-159|000,000.0000	-159.0000
+integer	-159|000,000.0000	-159.0000
+series	Laval|Gatineau|Quebec	Laval, Gatineau as well as Quebec
+oxford	Laval|Gatineau|Quebec	Laval, Gatineau, or Quebec
+plural	2	cities
+bytes	23	23 B
+ibytes	23	23 B
+bytes4	23	23.00 B
+ibytes4	23	23.00 B
+comma	23	23
+ordinal	23	23rd
+bigcomma	16025306609277055550033	16,025,306,609,277,055,550,033
+bigbytes	16025306609277055550033	16 ZB
+bigibytes	16025306609277055550033	14 ZiB
+commaf	9626.345	9,626.345
+si	2.657e+14	265.7 THz
+parse	502.69GiB	539759277506
+ago	131318	1 day ago
+custom	82070	a fortnight ago
+format	0.0444|	0.04
+integer	0|	0.00
+series		
+oxford		
+plural	2	cities
+bytes	1113432189	1.1 GB
+ibytes	1113432189	1.0 GiB
+bytes4	1113432189	1.113 GB
+ibytes4	1113432189	1.037 GiB
+comma	1113432189	1,113,432,189
+ordinal	2189	2189th
+bigcomma	3350	3,350
+bigbytes	3350	3.4 kB
+bigibytes	3350	3.3 KiB
+commaf	4.088	4.088
+si	2.128e+06	2.12 MHz
+parse	3.15TiB	3463461627494
+ago	5	5 seconds ago
+custom	52	moments ago
+format	-0.08|0.	-0
+integer	0|0.	0
+series	Laval|Gatineau|Quebec	Laval, Gatineau as well as Quebec
+oxford	Laval|Gatineau|Quebec	Laval, Gatineau, or Quebec
+plural	0	cities
+bytes	1	1 B
+ibytes	1	1 B
+bytes4	1	1 B
+ibytes4	1	1 B
+comma	1	1
+ordinal	1	1st
+bigcomma	253229784828020463242408	253,229,784,828,020,463,242,408
+bigbytes	253229784828020463242408	253 ZB
+bigibytes	253229784828020463242408	214 ZiB
+commaf	850036403.684	850,036,403.684
+si	0.297	297 mHz
+parse	17.55TiB	19296429067468
+ago	15349	4 hours ago
+custom	9651	a fortnight ago
+format	-84.4|+#,###.##	-84.40
+integer	-84|+#,###.##	-84.00
+series	Laval|Gatineau|Quebec	Laval, Gatineau as well as Quebec
+oxford	Laval|Gatineau|Quebec	Laval, Gatineau, or Quebec
+plural	1	city
+bytes	128423613488739	128 TB
+ibytes	128423613488739	117 TiB
+bytes4	128423613488739	128.4 TB
+ibytes4	128423613488739	116.8 TiB
+comma	128423613488739	128,423,613,488,739
+ordinal	3739	3739th
+bigcomma	251947572219900918	251,947,572,219,900,918
+bigbytes	251947572219900918	252 PB
+bigibytes	251947572219900918	224 PiB
+commaf	0.608	0.608
+si	492500	492.5 kHz
+parse	0.61MB	610000
+ago	56663	15 hours ago
+custom	85901	a fortnight ago
+format	628.076|#,###.	628
+integer	628|#,###.	628
+series	Laval	Laval
+oxford	Laval	Laval
+plural	0	cities
+bytes	8528036140877613	8.5 PB
+ibytes	8528036140877613	7.6 PiB
+bytes4	8528036140877613	8.528 PB
+ibytes4	8528036140877613	7.574 PiB
+comma	8528036140877613	8,528,036,140,877,613
+ordinal	2613	2613th
+bigcomma	2538039704816053	2,538,039,704,816,053
+bigbytes	2538039704816053	2.5 PB
+bigibytes	2538039704816053	2.3 PiB
+commaf	50825.062	50,825.062
+si	9.955e-14	99.55 fHz
+parse	1789.47kB	1789470
+ago	1	1 second ago
+custom	2930952	2 fortnights ago
+format	418.9|	418.90
+integer	418|	418.00
+series	Laval|Gatineau|Quebec|Rimouski	Laval, Gatineau, Quebec as well as Rimouski
+oxford	Laval|Gatineau|Quebec|Rimouski	Laval, Gatineau, Quebec, or Rimouski
+plural	0	cities
+bytes	3573	3.6 kB
+ibytes	3573	3.5 KiB
+bytes4	3573	3.573 kB
+ibytes4	3573	3.489 KiB
+comma	3573	3,573
+ordinal	3573	3573rd
+bigcomma	37309465380	37,309,465,380
+bigbytes	37309465380	37 GB
+bigibytes	37309465380	35 GiB
+commaf	17.198	17.198
+si	8.064e-17	80.64 aHz
+parse	3601.58KiB	3688017
+ago	3019	50 minutes ago
+custom	18	moments ago
+format	0.01|#.##	0.01
+integer	0|#.##	0.00
+series	Laval|Gatineau|Quebec	Laval, Gatineau as well as Quebec
+oxford	Laval|Gatineau|Quebec	Laval, Gatineau, or Quebec
+plural	0	cities
+bytes	1846700358780610	1.8 PB
+ibytes	1846700358780610	1.6 PiB
+bytes4	1846700358780610	1.847 PB
+ibytes4	1846700358780610	1.640 PiB
+comma	1846700358780610	1,846,700,358,780,610
+ordinal	610	610th
+bigcomma	414292268349759864909	414,292,268,349,759,864,909
+bigbytes	414292268349759864909	414 EB
+bigibytes	414292268349759864909	359 EiB
+commaf	5.754	5.754
+si	2.079e-06	2.07 µHz
+parse	2223.94MiB	2331970109
+ago	33	33 seconds ago
+custom	6338	a fortnight ago
+format	-14|+0.000,000	-14,000
+integer	-14|+0.000,000	-14,000
+series	Laval|Gatineau	Laval as well as Gatineau
+oxford	Laval|Gatineau	Laval or Gatineau
+plural	1	city
+bytes	22	22 B
+ibytes	22	22 B
+bytes4	22	22.00 B
+ibytes4	22	22.00 B
+comma	22	22
+ordinal	22	22nd
+bigcomma	51511609465640	51,511,609,465,640
+bigbytes	51511609465640	52 TB
+bigibytes	51511609465640	47 TiB
+commaf	2476952234.622	2,476,952,234.622
+si	152600	152.6 kHz
+parse	0.09GiB	96636764
+ago	13770	3 hours ago
+custom	92232	a fortnight ago
+format	2071041.94|	2,071,041.94
+integer	2071041|	2,071,041.00
+series	Laval|Gatineau|Quebec	Laval, Gatineau as well as Quebec
+oxford	Laval|Gatineau|Quebec	Laval, Gatineau, or Quebec
+plural	1	city
+bytes	725964574168376576	726 PB
+ibytes	725964574168376576	645 PiB
+bytes4	725964574168376576	726.0 PB
+ibytes4	725964574168376576	644.8 PiB
+comma	725964574168376576	725,964,574,168,376,576
+ordinal	1576	1576th
+bigcomma	7177302751547500	7,177,302,751,547,500
+bigbytes	7177302751547500	7.2 PB
+bigibytes	7177302751547500	6.4 PiB
+commaf	356.211	356.211
+si	1.044e-15	1.04 fHz
+parse	0.01TiB	10995116277
+ago	479	7 minutes ago
+custom	38512	a fortnight ago
+format	566873.8|# ###,###	566 873,800
+integer	566873|# ###,###	566 873,000
+series	Laval|Gatineau|Quebec	Laval, Gatineau as well as Quebec
+oxford	Laval|Gatineau|Quebec	Laval, Gatineau, or Quebec
+plural	2	cities
+bytes	119094	119 kB
+ibytes	119094	116 KiB
+bytes4	119094	119.1 kB
+ibytes4	119094	116.3 KiB
+comma	119094	119,094
+ordinal	4094	4094th
+bigcomma	8886445281535109161148481984	8,886,445,281,535,109,161,148,481,984
+bigbytes	8886445281535109161148481984	8.9 RB
+bigibytes	8886445281535109161148481984	7.2 RiB
+commaf	115149216.101	115,149,216.101
+si	7782	7.78 kHz
+parse	0.02B	0
+ago	8174	2 hours ago
+custom	191	moments ago
+format	0.02|+#,###.##	+0.02
+integer	0|+#,###.##	0.00
+series	Laval	Laval
+oxford	Laval	Laval
+plural	0	cities

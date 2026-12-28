@@ -5,7 +5,7 @@ import made.{counting, it}
 import wording.{Language}
 import wording.words.{Around, Marks, Words}
 
-// Italian, Switzerland.
+// Swiss Italian.
 
 let LANGUAGE = Language(
   marks: Marks(".", "'", 2, 3),

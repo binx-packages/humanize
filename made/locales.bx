@@ -11,7 +11,7 @@ fn language_of(l: Locale) -> Language {
     De, DeDE -> de.LANGUAGE
     DeAT -> de_at.LANGUAGE
     DeCH -> de_ch.LANGUAGE
-    En, EnUS -> en.LANGUAGE
+    EnUS, En -> en.LANGUAGE
     EnAU -> en_au.LANGUAGE
     EnCA -> en_ca.LANGUAGE
     EnGB -> en_gb.LANGUAGE
@@ -28,7 +28,7 @@ fn language_of(l: Locale) -> Language {
     FrCH -> fr_ch.LANGUAGE
     It, ItIT -> it.LANGUAGE
     ItCH -> it_ch.LANGUAGE
-    Pt, PtBR -> pt.LANGUAGE
+    PtBR, Pt -> pt.LANGUAGE
     PtPT -> pt_pt.LANGUAGE
   }
 }

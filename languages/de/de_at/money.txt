@@ -1,4 +1,4 @@
-# German, Austria: money. Only what differs from ../money.txt.
+# Austrian German: money. Only what differs from ../money.txt.
 
 money: {sign}~{0}
 money group: .

@@ -1,4 +1,4 @@
-# English, India: money. Only what differs from ../money.txt.
+# Indian English: money. Only what differs from ../money.txt.
 
 sign JPY: JP¥
 

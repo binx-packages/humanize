@@ -1,0 +1,125 @@
+// Made by `binx run tools/language.bx make` from languages/.
+// Change that, never this file.
+
+import humanize.{Humanizer}
+import made.{de, de_at, de_ch, en, en_au, en_ca, en_gb, en_in, es, es_419, es_ar, es_cl, es_co, es_mx, es_us, fr, fr_ca, fr_ch, it, it_ch, pt, pt_pt}
+
+// German: the same as language("de").
+fn german() -> Humanizer {
+  Humanizer(language: de.LANGUAGE)
+}
+
+// Austrian German: the same as language("de-AT").
+fn austrian_german() -> Humanizer {
+  Humanizer(language: de_at.LANGUAGE)
+}
+
+// Swiss High German: the same as language("de-CH").
+fn swiss_high_german() -> Humanizer {
+  Humanizer(language: de_ch.LANGUAGE)
+}
+
+// American English: the same as language("en-US").
+fn american_english() -> Humanizer {
+  Humanizer(language: en.LANGUAGE)
+}
+
+// English: the same as language("en").
+fn english() -> Humanizer {
+  Humanizer(language: en.LANGUAGE)
+}
+
+// Australian English: the same as language("en-AU").
+fn australian_english() -> Humanizer {
+  Humanizer(language: en_au.LANGUAGE)
+}
+
+// Canadian English: the same as language("en-CA").
+fn canadian_english() -> Humanizer {
+  Humanizer(language: en_ca.LANGUAGE)
+}
+
+// British English: the same as language("en-GB").
+fn british_english() -> Humanizer {
+  Humanizer(language: en_gb.LANGUAGE)
+}
+
+// Indian English: the same as language("en-IN").
+fn indian_english() -> Humanizer {
+  Humanizer(language: en_in.LANGUAGE)
+}
+
+// Spanish: the same as language("es").
+fn spanish() -> Humanizer {
+  Humanizer(language: es.LANGUAGE)
+}
+
+// Latin American Spanish: the same as language("es-419").
+fn latin_american_spanish() -> Humanizer {
+  Humanizer(language: es_419.LANGUAGE)
+}
+
+// Argentinian Spanish: the same as language("es-AR").
+fn argentinian_spanish() -> Humanizer {
+  Humanizer(language: es_ar.LANGUAGE)
+}
+
+// Chilean Spanish: the same as language("es-CL").
+fn chilean_spanish() -> Humanizer {
+  Humanizer(language: es_cl.LANGUAGE)
+}
+
+// Colombian Spanish: the same as language("es-CO").
+fn colombian_spanish() -> Humanizer {
+  Humanizer(language: es_co.LANGUAGE)
+}
+
+// Mexican Spanish: the same as language("es-MX").
+fn mexican_spanish() -> Humanizer {
+  Humanizer(language: es_mx.LANGUAGE)
+}
+
+// US Spanish: the same as language("es-US").
+fn us_spanish() -> Humanizer {
+  Humanizer(language: es_us.LANGUAGE)
+}
+
+// French: the same as language("fr").
+fn french() -> Humanizer {
+  Humanizer(language: fr.LANGUAGE)
+}
+
+// Canadian French: the same as language("fr-CA").
+fn canadian_french() -> Humanizer {
+  Humanizer(language: fr_ca.LANGUAGE)
+}
+
+// Swiss French: the same as language("fr-CH").
+fn swiss_french() -> Humanizer {
+  Humanizer(language: fr_ch.LANGUAGE)
+}
+
+// Italian: the same as language("it").
+fn italian() -> Humanizer {
+  Humanizer(language: it.LANGUAGE)
+}
+
+// Swiss Italian: the same as language("it-CH").
+fn swiss_italian() -> Humanizer {
+  Humanizer(language: it_ch.LANGUAGE)
+}
+
+// Brazilian Portuguese: the same as language("pt-BR").
+fn brazilian_portuguese() -> Humanizer {
+  Humanizer(language: pt.LANGUAGE)
+}
+
+// Portuguese: the same as language("pt").
+fn portuguese() -> Humanizer {
+  Humanizer(language: pt.LANGUAGE)
+}
+
+// European Portuguese: the same as language("pt-PT").
+fn european_portuguese() -> Humanizer {
+  Humanizer(language: pt_pt.LANGUAGE)
+}

@@ -5,7 +5,7 @@ import made.{counting, pt}
 import wording.{Language}
 import wording.words.{Around, Marks, Step, Words}
 
-// Portuguese, Portugal.
+// European Portuguese.
 
 let SHORT_STEPS = [
   Step(3, 3, Words(" mil")),

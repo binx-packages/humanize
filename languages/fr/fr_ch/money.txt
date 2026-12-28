@@ -1,3 +1,3 @@
-# French, Switzerland: money. Only what differs from ../money.txt.
+# Swiss French: money. Only what differs from ../money.txt.
 
 money point: .

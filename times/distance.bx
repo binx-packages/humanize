@@ -1,0 +1,28 @@
+/*
+  times/distance.bx: a text of your own for the times under a distance.
+*/
+
+import time
+
+/*
+  In the texts, :time is what humanize says ("3 minutes"), and :count is how many times
+  `unit` fits in the distance.
+
+    humanize.Distance(time.minutes(5), "moments ago", "in a moment")
+    humanize.Distance(time.days(60), ":count fortnights ago", "in :count fortnights", time.days(14))
+*/
+type Distance {
+  under: time.Duration
+  past: String
+  future: String
+  unit: time.Duration? = none
+
+  // :count in one of its texts.
+  fn text(self, ns: Int, is_past: Bool) -> String {
+    let words = is_past ? self.past : self.future
+    match self.unit {
+      some(unit) -> words.replace(":count", "{unit.ns > 0 ? ns / unit.ns : 0}")
+      none -> words
+    }
+  }
+}

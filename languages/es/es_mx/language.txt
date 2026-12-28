@@ -1,3 +1,3 @@
-# Spanish, Mexico: what it's called, and how it counts. Only what differs from ../language.txt.
+# Mexican Spanish: what it's called, and how it counts. Only what differs from ../language.txt.
 
-name: Spanish, Mexico
+name: Mexican Spanish

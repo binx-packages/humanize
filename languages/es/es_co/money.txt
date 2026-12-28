@@ -1,4 +1,4 @@
-# Spanish, Colombia: money. Only what differs from ../money.txt.
+# Colombian Spanish: money. Only what differs from ../money.txt.
 
 money: {sign}~{0}
 

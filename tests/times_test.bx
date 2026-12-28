@@ -278,3 +278,35 @@ fn test_what_is_written_reads_back() -> ! {
     }
   }
 }
+
+// ================================================================ texts of your own
+
+fn test_distances() {
+  let h = humanize.english().distances([
+    humanize.Distance(time.minutes(5), "moments ago", "in a moment"),
+    humanize.Distance(time.hours(1), "only :time ago", "in only :time"),
+    humanize.Distance(time.days(60), ":count fortnights ago", "in :count fortnights", time.days(14)),
+  ])
+  assert_eq(h.from_now(time.minutes(-2)), "moments ago")
+  assert_eq(h.from_now(time.minutes(2)), "in a moment")
+  assert_eq(h.from_now(time.minutes(-10)), "only 10 minutes ago")
+  assert_eq(h.from_now(time.days(30)), "in 2 fortnights")
+  assert_eq(h.from_now(time.days(-90)), "2 months ago")
+  let now = time.date_time(2026, 12, 28, 9, 30, 0)
+  assert_eq(h.relative_to(now.add_minutes(-3), now), "moments ago")
+  assert_eq(h.relative_to(now.add_minutes(12), now), "in only 12 minutes")
+
+  // A unit of nothing doesn't stop the program.
+  let odd = humanize.english().distances([humanize.Distance(time.days(1), ":count", ":count", time.seconds(0))])
+  assert_eq(odd.from_now(time.hours(1)), "0")
+}
+
+// Further apart than an Int of nanoseconds can say.
+fn test_the_two_ends_of_time() {
+  let first = time.moment(-9_200_000_000_000_000_000, time.from_unix(0))
+  let last = time.moment(9_200_000_000_000_000_000, time.from_unix(0))
+  assert_eq(humanize.ENGLISH.relative_to(first, last), "583 years ago")
+  assert_eq(humanize.ENGLISH.relative_to(last, first), "in 583 years")
+  let very_last = time.moment(9_223_000_000_000_000_000, time.from_unix(0))
+  assert_eq(humanize.ENGLISH.relative_to(very_last, time.from_unix(0)), "in 292 years")
+}

@@ -1,3 +1,3 @@
-# Spanish, Argentina: what it's called, and how it counts. Only what differs from ../language.txt.
+# Argentinian Spanish: what it's called, and how it counts. Only what differs from ../language.txt.
 
-name: Spanish, Argentina
+name: Argentinian Spanish

@@ -183,13 +183,18 @@ fn si(l: Language, given: String, unit: String) -> Decimal! {
 
 // ================================================================ sizes
 
-fn bytes(h: Humanizer, given: String) -> Int! {
-  let l = h.language
+// A size as its number and its unit, whose bytes unit_of() gives.
+private type Size {
+  found: Found
+  unit: Int
+}
+
+private fn size_of(h: Humanizer, given: String) -> Size! {
   let text = spaces.typed(given)
   if text.starts_with("-") {
     return Invalid("a size can't be below zero: {quoted(given)}")
   }
-  let found = find(text, 0, l)
+  let found = find(text, 0, h.language)
   if found.end == 0 {
     return Invalid("this isn't a size, like {quoted(h.bytes(1_500_000))}: {quoted(given)}")
   }
@@ -198,22 +203,61 @@ fn bytes(h: Humanizer, given: String) -> Int! {
   if unit == 0 {
     return Invalid("humanize doesn't know the unit {quoted(name)}: {quoted(given)}")
   }
+  Size(found, unit)
+}
+
+fn bytes(h: Humanizer, given: String) -> Int! {
+  let size = size_of(h, given)
+  let n = size.found
+  let unit = size.unit
 
   // Part of a byte goes to the nearest, so that what bytes() writes in full reads back
   // the same.
-  if found.many == "" and unit > 0 and found.n <= MOST / unit {
-    let size = found.n * unit
-    let by = POWERS[found.places]
-    return size / by + (size % by * 2 >= by and by > 1 ? 1 : 0)
+  if n.many == "" and unit > 0 and n.n <= MOST / unit {
+    let all = n.n * unit
+    let by = POWERS[n.places]
+    return all / by + (all % by * 2 >= by and by > 1 ? 1 : 0)
   }
 
   // From ZB on, a unit is too big for an Int, and only a small part of one fits.
-  let size = unit > 0 ? unit.to_decimal() : big_unit(-unit)
-  let n = found.decimal() ?? 1e37
-  if n > MOST.to_decimal() / size {
-    return Invalid("this size is too big, the most is 9.2 EB: {quoted(given)}")
+  match (in_bytes(size) ?? 1e37).to_int() {
+    some(bytes) -> bytes
+    none -> Invalid("this size is too big, the most is 9.2 EB: {quoted(given)}")
   }
-  (n.trunc(18) * size).round(0).to_int() ?? MOST
+}
+
+fn big_bytes(h: Humanizer, given: String) -> Decimal! {
+  match in_bytes(size_of(h, given)) {
+    some(n) -> n
+    none -> Invalid("this size has more digits than a Decimal can hold: {quoted(given)}")
+  }
+}
+
+// To the nearest byte. none when a Decimal can't hold it.
+private fn in_bytes(size: Size) -> Decimal? {
+  let unit = size.unit > 0 ? size.unit.to_decimal() : big_unit(-size.unit)
+  var left = size.found.decimal() ?? 1.1e37
+  if left > 1e37 / unit {
+    return none
+  }
+
+  // A Decimal has 38 digits: each time, as many decimals as fit after the whole bytes.
+  var whole: Decimal = 0
+  var part: Decimal = 0
+  while left > 0 {
+    var places = 18
+    var most = 1e19 / unit
+    while left > most {
+      places -= 1
+      most = most * 10
+    }
+    let piece = left.trunc(places)
+    let bytes = piece * unit
+    whole = whole + bytes.trunc(0)
+    part = part + bytes - bytes.trunc(0)
+    left = piece > 0 ? left - piece : 0
+  }
+  whole + part.round(0)
 }
 
 // The bytes of a unit; 0 when it isn't one. From ZB on, -7 to -10 for the powers of

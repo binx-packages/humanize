@@ -1,4 +1,4 @@
-# Spanish, the United States: numbers and sizes. Only what differs from ../numbers.txt.
+# US Spanish: numbers and sizes. Only what differs from ../numbers.txt.
 
 point: .
 group: ,

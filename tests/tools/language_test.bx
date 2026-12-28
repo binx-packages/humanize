@@ -5,13 +5,15 @@
 
 import fs
 import tools.making.arguments.{Places}
-import tools.making.{counting, writing}
+import tools.making.{counting, reading, writing}
 
 // ================================================================ what's committed
 
 // When this fails: binx run tools/language.bx make
 fn test_what_is_made_is_up_to_date() -> ! {
   assert_eq(writing.stale(writing.files("languages"), "made"), [])
+  let door = fs.read("humanize.bx")
+  assert_eq(writing.door_text(door, reading.every("languages")), door)
 }
 
 fn test_every_language_is_right() -> ! {
@@ -35,7 +37,8 @@ fn places(name: String) -> Places! {
   }
   fs.write("{root}/languages/currencies.txt", fs.read("languages/currencies.txt"))
   fs.make_dir("{root}/made")
-  Places("{root}/languages", "{root}/made", "echo", "cldr.py")
+  fs.write("{root}/door.bx", "import time\nexport made.speaking.\{old}\n\n// The rest.\n")
+  Places("{root}/languages", "{root}/made", "{root}/door.bx", "echo", "cldr.py")
 }
 
 // What the command says, a failure too.
@@ -56,14 +59,17 @@ fn test_the_help() -> ! {
     check_says(says(args, p), "binx run tools/language.bx new nl")
   }
   check_says(says(["mkae"], p), "error: there's no 'mkae'.")
-  check_says(says(["new"], p), "error: new what? The code of a language: new nl")
+  check_says(says(["new"], p), "error: new what? The code of a language and its English name: new nl Dutch")
+  check_says(says(["new", "nl"], p), "and its English name: new nl Dutch")
+  check_says(says(["diff"], p), "error: diff what? The code of a language: diff nl")
   check_says(says(["check", "nl"], p), "error: there's no nl in ")
   assert_eq(says(["check", "en"], p), "Nothing is missing in en.")
 }
 
 fn test_make() -> ! {
   let p = places("make")
-  assert_eq(says(["make"], p), "Wrote en.bx, en_ca.bx, locale.bx, locales.bx, counting.bx, currency.bx, digits.bx.")
+  assert_eq(says(["make"], p), "Wrote en.bx, en_ca.bx, locale.bx, locales.bx, speaking.bx, counting.bx, currency.bx, digits.bx, door.bx.")
+  assert_eq(fs.read(p.door), "import time\nexport made.speaking.\{american_english, canadian_english, english}\n\n// The rest.\n")
   check_says(fs.read("{p.made}/en_ca.bx"), "  own_signs: OWN_SIGNS,\n  signs: en.SIGNS,\n")
   assert_eq(says(["make"], p), "Nothing to change in {p.made}/.")
 }
@@ -71,7 +77,7 @@ fn test_make() -> ! {
 // The two commands that read CLDR.
 fn test_what_the_other_program_says() -> ! {
   let p = places("cldr")
-  check_says(says(["new", "nl"], p), "cldr.py new nl\n\nNow read the files")
+  check_says(says(["new", "nl-BE", "Belgian", "Dutch"], p), "cldr.py new nl-BE Belgian Dutch\n\nNow read the files")
   assert_eq(says(["diff", "nl"], p), "cldr.py diff nl\n")
   assert_eq(says(["diff", "nl"], Places(python: "true")), "The same as CLDR.")
   assert_eq(says(["diff", "nl"], Places(python: "false")), "error: ")
@@ -103,6 +109,25 @@ fn test_a_mistake_is_explained() -> ! {
   check_says(broken("times", "\na hour: ", "\nan hour: "), "languages/en has no `a hour:`, and needs it")
   check_says(broken("language", "one: i = 1", "one: i is 1"), "this isn't a rule of CLDR: i is 1")
   check_says(broken("language", "one: i = 1", "one: w = 1"), "doesn't know the `w` of this rule")
+}
+
+fn test_the_names_of_the_functions() -> ! {
+  // Two of the same.
+  check_says(broken("language", "name: English", "name: Canadian English"), "en and en-CA would both make the function canadian_english(): give one of them another name")
+  check_says(broken("language", "American English", "English"), "en-US and en would both make the function english()")
+
+  check_says(broken("language", "name: English", "name: Norsk 2"), "\"Norsk 2\" can't be the name of a function")
+
+  // Accents and hyphens.
+  let p = places("names")
+  let path = "{p.languages}/en/language.txt"
+  fs.write(path, fs.read(path).replace("en-US = American English", "en-US en-ZA = Bokmål-like  English en-NZ"))
+  assert_eq(writing.door_text(fs.read(p.door), reading.every(p.languages)), "import time\nexport made.speaking.\{bokmal_like_english, canadian_english, english}\n\n// The rest.\n")
+  check_says(writing.files(p.languages)["locale.bx"] ?? "", "  // Bokmål-like English: en is its short form\n  EnZA = \"en-ZA\"\n\n  // English\n  En = \"en\"\n\n  // the same as en\n  EnUS = \"en-US\"\n\n  // the same as en\n  EnNZ")
+
+  // Nowhere to offer them.
+  fs.write(p.door, "import time\n")
+  check_says(says(["check"], p), "error: humanize.bx has no line that starts with `export made.speaking.\{`")
 }
 
 fn test_the_rules_of_plurals() -> ! {

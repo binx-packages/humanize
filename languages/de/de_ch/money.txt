@@ -1,4 +1,4 @@
-# German, Switzerland: money. Only what differs from ../money.txt.
+# Swiss High German: money. Only what differs from ../money.txt.
 
 money: {sign}~{0}
 negative money: {sign}-{0}

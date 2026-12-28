@@ -1,3 +1,3 @@
-# German, Austria: what it's called, and how it counts. Only what differs from ../language.txt.
+# Austrian German: what it's called, and how it counts. Only what differs from ../language.txt.
 
-name: German, Austria
+name: Austrian German

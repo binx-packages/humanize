@@ -1,4 +1,4 @@
-# Spanish, Chile: money. Only what differs from ../money.txt.
+# Chilean Spanish: money. Only what differs from ../money.txt.
 
 money: {sign}{0}
 negative money: {sign}-{0}

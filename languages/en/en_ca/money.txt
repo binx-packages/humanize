@@ -1,4 +1,4 @@
-# English, Canada: money. Only what differs from ../money.txt.
+# Canadian English: money. Only what differs from ../money.txt.
 
 sign CAD: $
 sign JPY: JP¥

@@ -5,7 +5,7 @@ import made.{counting, en}
 import wording.{Language}
 import wording.words.{Around, Marks, Step, Words}
 
-// English, the United Kingdom.
+// British English.
 
 let SHORT_STEPS = [
   Step(3, 3, Words("k")),

@@ -41,6 +41,31 @@ type Source {
     }
   }
 
+  // What its line of aliases says: "pt-BR = Brazilian Portuguese pt-MZ". The name of
+  // a code goes on up to the next code.
+  fn aliases(self) -> List[Alias] {
+    var out: List[Alias] = []
+    var name = ""
+    var in_name = false
+    for word in (self.own["aliases"] ?? "").replace("=", " = ").split(" ") {
+      if word == "" {
+        continue
+      }
+      if word == "=" {
+        in_name = out.len() > 0
+      } else if in_name and not is_code(word) {
+        name = name == "" ? word : "{name} {word}"
+        let last = out.len() - 1
+        out[last] = Alias(out[last].code, name)
+      } else {
+        name = ""
+        in_name = false
+        out.push(Alias(word))
+      }
+    }
+    out
+  }
+
   // fr_ca: the name of its file in made/.
   fn module(self) -> String {
     self.code.lower().replace("-", "_")
@@ -59,6 +84,17 @@ type Source {
     out.sort()
     out
   }
+}
+
+// Another code of a language, and its name when it has one: pt-BR, Brazilian Portuguese.
+type Alias {
+  code: String
+  name: String = ""
+}
+
+// pt-BR, es-419
+private fn is_code(word: String) -> Bool {
+  word.contains("-") and word.slice(0, 1) == word.slice(0, 1).lower()
 }
 
 // Every language, each one followed by its regions.

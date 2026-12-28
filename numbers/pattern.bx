@@ -1,0 +1,79 @@
+/*
+  numbers/pattern.bx: how a number looks, drawn: "#,###.##". What go-humanize's
+  FormatFloat takes, and spreadsheets too.
+*/
+
+import numbers.reading
+
+type Pattern {
+  has_sign: Bool = false
+  group: String = ""
+  point: String = "."
+  places: Int = 0
+}
+
+/*
+  "#,###.##" is a comma every three digits and two decimals after a point. # and 0 are
+  digits; the marks between them can be any other characters. A + in front writes the
+  sign of a number above zero.
+
+  With one mark, it's the one before the decimals: "#.##", and "#,###" has three of them.
+  "#,###." has separators and no decimals.
+*/
+fn read(text: String) -> Pattern! {
+  if text == "" {
+    return Pattern(group: ",", places: 2)
+  }
+  let has_sign = text.starts_with("+")
+
+  // Each mark, and how many digits come before it.
+  var marks: List[String] = []
+  var before: List[Int] = []
+  var digits = 0
+  var at = has_sign ? 1 : 0
+  while at < text.len() {
+    let c = text.byte(at)
+    if c == 35 or c == 48 {
+      digits += 1
+      at += 1
+      continue
+    }
+    if is_letter_or_digit(c) {
+      return wrong(text, "a mark is a sign or a space")
+    }
+    var end = at + 1
+    while end < text.len() and text.byte(end) & 192 == 128 {
+      end += 1
+    }
+    marks.push(text.slice(at, end))
+    before.push(digits)
+    digits = 0
+    at = end
+  }
+  if marks.len() == 0 {
+    return digits > 0 ? Pattern(has_sign) : wrong(text, "it has no digits")
+  }
+  if before[0] == 0 {
+    return wrong(text, "a digit comes before the first mark")
+  }
+
+  // All but the last are the same one, with three digits in between.
+  let last = marks.len() - 1
+  for i in 1..marks.len() {
+    if before[i] != 3 {
+      return wrong(text, "three digits come after a separator")
+    }
+    if i < last and marks[i] != marks[0] {
+      return wrong(text, "the separators are all the same")
+    }
+  }
+  Pattern(has_sign, last > 0 ? marks[0] : "", marks[last], digits)
+}
+
+private fn is_letter_or_digit(c: Int) -> Bool {
+  c >= 48 and c <= 57 or c | 32 >= 97 and c | 32 <= 122
+}
+
+private fn wrong(text: String, why: String) -> Pattern! {
+  Invalid("this isn't a pattern like \"#,###.##\", {why}: {reading.quoted(text)}")
+}

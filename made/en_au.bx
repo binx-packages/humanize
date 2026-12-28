@@ -5,7 +5,7 @@ import made.{counting, en}
 import wording.{Language}
 import wording.words.{Around, Marks, Words}
 
-// English, Australia.
+// Australian English.
 
 let OWN_SIGNS = {
   "AUD": "$",

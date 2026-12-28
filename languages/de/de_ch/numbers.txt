@@ -1,4 +1,4 @@
-# German, Switzerland: numbers and sizes. Only what differs from ../numbers.txt.
+# Swiss High German: numbers and sizes. Only what differs from ../numbers.txt.
 
 point: .
 group: '

@@ -33,13 +33,16 @@
 export made.currency.{Currency}
 export made.locale.{Locale}
 export numbers.figure.{Big, Figure, NOT_WHOLE, Quantity, Rounding}
+export made.speaking.{american_english, argentinian_spanish, australian_english, austrian_german, brazilian_portuguese, british_english, canadian_english, canadian_french, chilean_spanish, colombian_spanish, english, european_portuguese, french, german, indian_english, italian, latin_american_spanish, mexican_spanish, portuguese, spanish, swiss_french, swiss_high_german, swiss_italian, us_spanish}
 export numbers.scales.{Parts}
+export numbers.units.{EXABYTE, EXBIBYTE, GIBIBYTE, GIGABYTE, KIBIBYTE, KILOBYTE, MEBIBYTE, MEGABYTE, PEBIBYTE, PETABYTE, TEBIBYTE, TERABYTE}
+export times.distance.{Distance}
 export times.unit.{Unit}
 
 import lists.saying as lists
 import made.{en, locales}
 import money.writing as moneys
-import numbers.{quick, reading, writing}
+import numbers.{pattern, quick, reading, writing}
 import time
 import times.quick as quick_times
 import times.reading as lengths
@@ -143,6 +146,11 @@ fn number[T: Quantity](n: T) -> String {
   ENGLISH.number(n)
 }
 
+// A number as a pattern draws it: format(1234.5, "#,###.##") is 1,234.50.
+fn format[T: Quantity](n: T, pattern: String) -> String! {
+  ENGLISH.pattern(pattern)?.number(n)
+}
+
 // The number of a text: parse_number("1,234.50") is 1234.50.
 fn parse_number(text: String) -> Decimal! {
   ENGLISH.parse_number(text)
@@ -193,6 +201,11 @@ fn cents(amount: Int, currency: Currency) -> String {
   ENGLISH.cents(amount, currency)
 }
 
+// The word alone: plural(3, "order", "orders") is "orders".
+fn plural(n: Int, one: String, many: String) -> String {
+  ENGLISH.plural(n, one, many)
+}
+
 // The number and its word: count(3, "order", "orders") is "3 orders".
 fn count(n: Int, one: String, many: String) -> String {
   ENGLISH.count(n, one, many)
@@ -240,6 +253,33 @@ enum Style {
   Long
 }
 
+// The prefix of a unit, for fixed().
+enum Prefix {
+  Quecto = "q"
+  Ronto = "r"
+  Yocto = "y"
+  Zepto = "z"
+  Atto = "a"
+  Femto = "f"
+  Pico = "p"
+  Nano = "n"
+  Micro = "µ"
+  Milli = "m"
+
+  // The unit alone.
+  One = ""
+  Kilo = "k"
+  Mega = "M"
+  Giga = "G"
+  Tera = "T"
+  Peta = "P"
+  Exa = "E"
+  Zetta = "Z"
+  Yotta = "Y"
+  Ronna = "R"
+  Quetta = "Q"
+}
+
 // How a currency is written.
 enum MoneySign {
   // $ at home, and US$ or $ US elsewhere.
@@ -275,7 +315,11 @@ type Humanizer {
   // same for times: the short ways of numbers/quick.bx and times/quick.bx are for the
   // others.
   usual_numbers: Bool = true
+  usual_sizes: Bool = true
   usual_times: Bool = true
+
+  // How many thousands a unit is divided by; 99 for as many as there are.
+  fixed_step: Int = 99
 
   // Times. -1 is as usual.
   style: Style = Usual
@@ -290,6 +334,7 @@ type Humanizer {
   now_within: Int = 0
   past_words: Around? = none
   future_words: Around? = none
+  own_distances: List[Distance] = []
 
   // Lists and money
   is_feminine: Bool = false
@@ -334,6 +379,18 @@ type Humanizer {
     var o = self
     o.keeps_zeros = true
     o.usual_numbers = false
+    o
+  }
+
+  // As a pattern draws it: pattern("#,###.##") writes 1,234.50, with these marks in every
+  // language. # is a digit, and a + in front writes the sign. Fails with a wrong pattern.
+  fn pattern(self, text: String) -> Humanizer! {
+    self.check_length(text)?
+    let asked = pattern.read(text)?
+    var o = self.decimals(asked.places).thousands(asked.group).point(asked.point)
+    o.has_sign = asked.has_sign
+    o.language.marks.least = 1
+    o.language.marks.later = 3
     o
   }
 
@@ -409,6 +466,42 @@ type Humanizer {
   fn sizes(self, units: SizeUnits) -> Humanizer {
     var o = self
     o.size_units = units
+    o
+  }
+
+  // Always this prefix: fixed("M") writes 0.51 MB and 1,235 MB. For sizes and si().
+  fn fixed(self, prefix: Prefix) -> Humanizer {
+    var o = self
+    o.fixed_step = (scales.PREFIXES.find(prefix.text()) ?? 10) - 10
+    o.usual_sizes = false
+    o
+  }
+
+  // Something else than B in a size: byte("B/s") writes 1.2 MB/s, byte("bit") 1.2 Mbit,
+  // and byte("") 1.2 M.
+  fn byte(self, sign: String) -> Humanizer {
+    var o = self
+    o.language.byte = sign
+    o.usual_sizes = false
+    o
+  }
+
+  // What goes between a number and its unit: unit_space("") writes 1.2MB.
+  fn unit_space(self, between: String) -> Humanizer {
+    var o = self
+    o.language.unit_space = between
+    o.usual_sizes = false
+    o
+  }
+
+  // Your own words for the thousands of compact(): scale(["", "k", " mil"]) writes 12k
+  // and 1.2 mil. After the last one, the number grows.
+  fn scale(self, words: List[String]) -> Humanizer {
+    var o = self
+    o.language.short_steps = []
+    for i in 1..words.len() {
+      o.language.short_steps.push(Step(i * 3, i * 3, Words(words[i])))
+    }
     o
   }
 
@@ -504,7 +597,25 @@ type Humanizer {
     o
   }
 
+  // Your own texts for some distances, from the nearest: the first one that the time is
+  // under. See Distance.
+  fn distances(self, texts: List[Distance]) -> Humanizer {
+    var o = self
+    o.own_distances = texts
+    o.usual_times = false
+    o
+  }
+
   // ---------------------------------------------------------------- lists and money
+
+  // Another word before the last item: conjunction("as well as").
+  fn conjunction(self, word: String) -> Humanizer {
+    var o = self
+    o.language.and_last = " {word} "
+    o.language.and_before_i = " {word} "
+    o.language.oxford_and = ", {word} "
+    o
+  }
 
   // Laval, Gatineau, and Quebec. Only English has this comma.
   fn oxford(self) -> Humanizer {
@@ -613,8 +724,12 @@ type Humanizer {
   // which one: French writes 1,5 commande. For plurals without writing them, there's
   // the inflect package.
   fn count(self, n: Int, one: String, many: String) -> String {
-    let word = counting.of_figure(Words(many, one), self.language.counts, n.figure())
-    "{self.number(n)} {word}"
+    "{self.number(n)} {self.plural(n, one, many)}"
+  }
+
+  // The word alone.
+  fn plural(self, n: Int, one: String, many: String) -> String {
+    counting.of_figure(Words(many, one), self.language.counts, n.figure())
   }
 
   // ================================================================ sizes
@@ -643,6 +758,12 @@ type Humanizer {
     }
     self.check_length(text)?
     reading.bytes(self, text)
+  }
+
+  // The same for sizes of any length, as a whole Decimal: 12 ZB doesn't fit in an Int.
+  fn parse_big_bytes(self, text: String) -> Decimal! {
+    self.check_length(text)?
+    reading.big_bytes(self, text)
   }
 
   // ================================================================ times
@@ -721,7 +842,7 @@ type Humanizer {
 
   private fn sized[T: Quantity](self, n: T, units: SizeUnits) -> String {
     let whole = n.whole()
-    if whole >= 0 and self.usual_numbers and self.style != Long {
+    if whole >= 0 and self.usual_numbers and self.usual_sizes and self.style != Long {
       let text = match units {
         Thousands -> quick.bytes(self.language, whole)
         Binary -> quick.kibis(self.language, self.language.kibi_units, whole)

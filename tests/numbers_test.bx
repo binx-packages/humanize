@@ -186,7 +186,7 @@ fn test_words() {
 }
 
 fn test_ordinals() {
-  assert_eq(each([1, 2, 3, 4, 11, 12, 13, 21, 22, 101, 111, 1002, -1, 0], fn(n) { humanize.ordinal(n) }), ["1st", "2nd", "3rd", "4th", "11th", "12th", "13th", "21st", "22nd", "101st", "111th", "1002nd", "-1st", "0th"])
+  assert_eq(each([1, 2, 3, 4, 11, 12, 13, 21, 22, 101, 111, 1002, -1, 0, 45_678, 1_234_562, 1_234_567_891], fn(n) { humanize.ordinal(n) }), ["1st", "2nd", "3rd", "4th", "11th", "12th", "13th", "21st", "22nd", "101st", "111th", "1002nd", "-1st", "0th", "45678th", "1234562nd", "1234567891st"])
   let cases = {"fr-CA": ["1er", "1re", "2e", "2e"], "pt-BR": ["1º", "1ª", "2º", "2ª"], "pt-PT": ["1.º", "1.ª", "2.º", "2.ª"], "es": ["1.º", "1.ª", "2.º", "2.ª"], "de": ["1.", "1.", "2.", "2."], "it": ["1º", "1ª", "2º", "2ª"]}
   for code in cases.keys() {
     let texts = cases[code] ?? []
@@ -313,4 +313,72 @@ fn test_long_numbers_with_a_late_first_separator() {
   assert_eq(h.number(1_234_567_890_123), "1.234.567.890.123")
   assert_eq(h.number(-1_234_567_890_123), "-1.234.567.890.123")
   assert_eq(h.number(1_234_567_890_123_456_789), "1.234.567.890.123.456.789")
+}
+
+// ================================================================ patterns
+
+fn test_patterns() -> ! {
+  let n = 12345.6789
+  assert_eq(humanize.format(n, "#,###.##"), "12,345.68")
+  assert_eq(humanize.format(n, ""), "12,345.68")
+  assert_eq(humanize.format(n, "#,###."), "12,346")
+  assert_eq(humanize.format(n, "#,###"), "12345,679")
+  assert_eq(humanize.format(n, "#.###,######"), "12.345,678900")
+  assert_eq(humanize.format(n, "# ###,##"), "12 345,68")
+  assert_eq(humanize.format(n, "+0,000.0"), "+12,345.7")
+  assert_eq(humanize.format(-n, "+0,000.0"), "-12,345.7")
+  assert_eq(humanize.format(1234567.5, "#,###,###.00"), "1,234,567.50")
+  assert_eq(humanize.format(1234567, "#'###."), "1'234'567")
+  assert_eq(humanize.format(1234.5, "#·###€##"), "1·234€50")
+  assert_eq(humanize.format(1234.5, "####"), "1235")
+  assert_eq(humanize.format(-0.001, "#.##"), "0.00")
+  assert_eq(humanize.format(humanize.big("123456789012345678901234567890.125"), "#,###.##"), "123,456,789,012,345,678,901,234,567,890.13")
+
+  // The marks are those of the pattern, in every language and for money too.
+  let h = humanize.language("es").pattern("#,###.##")
+  assert_eq(h.number(1234), "1,234.00")
+  assert_eq(humanize.indian_english().pattern("#,###.")?.number(12_345_678), "12,345,678")
+  assert_eq(humanize.english().pattern("#.###,##")?.money(1234.5, "USD"), "$1.234,50")
+}
+
+fn wrong_pattern(text: String) -> String {
+  match humanize.format(1, text) {
+    ok(said) -> said
+    err(e) -> e.message
+  }
+}
+
+fn test_wrong_patterns() {
+  assert_eq(wrong_pattern("#,##.##"), "this isn't a pattern like \"#,###.##\", three digits come after a separator: \"#,##.##\"")
+  assert_eq(wrong_pattern("#,###'###.##"), "this isn't a pattern like \"#,###.##\", the separators are all the same: \"#,###'###.##\"")
+  assert_eq(wrong_pattern(".##"), "this isn't a pattern like \"#,###.##\", a digit comes before the first mark: \".##\"")
+  assert_eq(wrong_pattern("+"), "this isn't a pattern like \"#,###.##\", it has no digits: \"+\"")
+  assert_eq(wrong_pattern("%.2f"), "this isn't a pattern like \"#,###.##\", a mark is a sign or a space: \"%.2f\"")
+  assert_eq(wrong_pattern("#.".repeat(900)), "this text has 1800 bytes, and the most is 1000: max_text() changes it")
+}
+
+// ================================================================ your own scale and words
+
+fn test_a_scale_of_your_own() {
+  let h = humanize.english().scale(["", "k", " mil"])
+  assert_eq(h.compact(900), "900")
+  assert_eq(h.compact(12_300), "12k")
+  assert_eq(h.compact(1_200_000), "1.2 mil")
+  assert_eq(h.compact(12_345_000_000), "12,345 mil")
+  assert_eq(humanize.english().scale([]).compact(12_345), "12,345")
+}
+
+fn test_the_word_alone() {
+  assert_eq(humanize.plural(1, "city", "cities"), "city")
+  assert_eq(humanize.plural(0, "city", "cities"), "cities")
+  assert_eq(humanize.french().plural(0, "ville", "villes"), "ville")
+}
+
+fn test_a_fixed_prefix() {
+  let h = humanize.english().fixed("k")
+  assert_eq(h.si(1_234_567, "m"), "1,235 km")
+  assert_eq(h.si(12, "m"), "0.012 km")
+  assert_eq(humanize.english().fixed("m").si(1.5, "s"), "1,500 ms")
+  assert_eq(humanize.english().fixed("").si(12_500, "Hz"), "12,500 Hz")
+  assert_eq(humanize.english().unit_space("").si(12_500, "Hz"), "12.5kHz")
 }

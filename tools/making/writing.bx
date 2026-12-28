@@ -5,18 +5,25 @@
 import fs
 import tools.making.{money}
 import tools.making.counting.{Rule}
-import tools.making.reading.{Source}
+import tools.making.reading.{Alias, Source}
 
 let HEADER = "// Made by `binx run tools/language.bx make` from languages/.\n// Change that, never this file.\n\n"
 
 let UNITS = ["year", "month", "week", "day", "hour", "minute", "second", "millisecond", "microsecond", "nanosecond"]
 
-// Writes the files that changed, and gives their names.
-fn make(languages: String, made: String) -> List[String]! {
+// Writes the files that changed, and gives their names. `door` is humanize.bx, whose
+// line of functions follows the languages.
+fn make(languages: String, made: String, door: String) -> List[String]! {
   let all = files(languages)
-  let changed = stale(all, made)
+  var changed = stale(all, made)
   for name in changed {
     fs.write("{made}/{name}", all[name] ?? "")
+  }
+  let text = fs.read(door)
+  let wanted = door_text(text, reading.every(languages))
+  if wanted != text {
+    fs.write(door, wanted)
+    changed.push(door.split("/").last() ?? door)
   }
   changed
 }
@@ -42,6 +49,7 @@ fn files(languages: String) -> Map[String, String]! {
   }
   out["locale.bx"] = locale_file(sources)
   out["locales.bx"] = locales_file(sources)
+  out["speaking.bx"] = speaking_file(sources)
   out["counting.bx"] = counting.file(rules)
   out["currency.bx"] = money.file("{languages}/currencies.txt")
   out["digits.bx"] = digits_file()
@@ -353,27 +361,135 @@ private fn case_name(code: String) -> String {
   parts.len() == 1 ? start : start + parts[1]
 }
 
-private fn names_of(l: Source) -> List[String] {
-  var out = [l.code]
-  // Not the aliases of its language, for a region.
-  for name in (l.own["aliases"] ?? "").split(" ") {
-    if name != "" {
-      out.push(name)
+// Its code, and those of its aliases. The ones with a name come first: people in Brazil
+// look for pt-BR, and pt is its short form.
+private fn codes_of(l: Source) -> List[Alias]! {
+  var named: List[Alias] = []
+  var others: List[Alias] = []
+  for a in l.aliases() {
+    if a.name == "" {
+      others.push(a)
+    } else {
+      named.push(a)
     }
   }
-  out
+  named.push(Alias(l.code, l.need("name")))
+  for a in others {
+    named.push(a)
+  }
+  named
 }
 
 private fn locale_file(sources: List[Source]) -> String! {
   var cases: List[String] = []
   for l in sources {
-    for code in names_of(l) {
-      let note = code == l.code ? l.need("name") : "the same as {l.code}"
-      cases.push("  // {note}\n  {case_name(code)} = {quoted(code)}\n")
+    for a in codes_of(l) {
+      var note = a.name == "" ? "the same as {l.code}" : a.name
+      if a.name != "" and a.code != l.code {
+        note += ": {l.code} is its short form"
+      }
+      cases.push("  // {note}\n  {case_name(a.code)} = {quoted(a.code)}\n")
     }
   }
   "{HEADER}// Every language and region, with its code as its text.\nenum Locale \{\n{cases.join("\n")}}\n"
 }
+
+// ================================================================ a function for each name
+
+// canadian_french(), which is language("fr-CA").
+private type Function {
+  name: String
+  says: String
+  code: String
+  module: String
+}
+
+private fn functions(sources: List[Source]) -> List[Function]! {
+  var out: List[Function] = []
+  for l in sources {
+    for a in codes_of(l) {
+      if a.name == "" {
+        continue
+      }
+      let name = function_of(a.name)
+      if name == "" {
+        return Invalid("languages/{l.code}: \"{a.name}\" can't be the name of a function: write it in English, with letters and spaces")
+      }
+      for other in out {
+        if other.name == name {
+          return Invalid("{other.code} and {a.code} would both make the function {name}(): give one of them another name, in the `name:` or the `aliases:` of its language.txt")
+        }
+      }
+      out.push(Function(name, a.name, a.code, l.module()))
+    }
+  }
+  out
+}
+
+let ACCENTS = {
+  "á": "a",
+  "à": "a",
+  "ã": "a",
+  "å": "a",
+  "ç": "c",
+  "é": "e",
+  "è": "e",
+  "í": "i",
+  "ñ": "n",
+  "ó": "o",
+  "ô": "o",
+  "ö": "o",
+  "ú": "u",
+  "ü": "u",
+}
+
+// norwegian_bokmal for Norwegian Bokmål; "" when something else than letters is left.
+private fn function_of(name: String) -> String {
+  var out = name.lower().replace("-", " ").replace(" ", "_")
+  for letter in ACCENTS.keys() {
+    out = out.replace(letter, ACCENTS[letter] ?? "")
+  }
+  for i in 0..out.len() {
+    let c = out.byte(i)
+    if c != 95 and (c < 97 or c > 122) {
+      return ""
+    }
+  }
+  out
+}
+
+private fn speaking_file(sources: List[Source]) -> String! {
+  var modules: List[String] = []
+  var texts: List[String] = []
+  for l in sources {
+    modules.push(l.module())
+  }
+  for f in functions(sources) {
+    texts.push("// {f.says}: the same as language(\"{f.code}\").\nfn {f.name}() -> Humanizer \{\n  Humanizer(language: {f.module}.LANGUAGE)\n}\n")
+  }
+  "{HEADER}import humanize.\{Humanizer}\nimport made.\{{modules.join(", ")}}\n\n{texts.join("\n")}"
+}
+
+let DOOR_LINE = "export made.speaking.\{"
+
+// humanize.bx, with the line that offers those functions as it should be.
+fn door_text(text: String, sources: List[Source]) -> String! {
+  var names: List[String] = []
+  for f in functions(sources) {
+    names.push(f.name)
+  }
+  names.sort()
+  var lines = text.split("\n")
+  for i in 0..lines.len() {
+    if lines[i].starts_with(DOOR_LINE) {
+      lines[i] = "{DOOR_LINE}{names.join(", ")}}"
+      return lines.join("\n")
+    }
+  }
+  Invalid("humanize.bx has no line that starts with `{DOOR_LINE}`, for the functions of the languages")
+}
+
+// ================================================================ from a code to a language
 
 private fn locales_file(sources: List[Source]) -> String! {
   var modules: List[String] = []
@@ -383,8 +499,8 @@ private fn locales_file(sources: List[Source]) -> String! {
   for l in sources {
     modules.push(l.module())
     var cases: List[String] = []
-    for code in names_of(l) {
-      cases.push(case_name(code))
+    for a in codes_of(l) {
+      cases.push(case_name(a.code))
     }
     arms.push("    {cases.join(", ")} -> {l.module()}.LANGUAGE")
     alone.push("locale.{case_name(l.code)}")

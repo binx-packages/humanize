@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """tools/cldr.py: the files of a language, from Unicode's CLDR.
 
-    tools/download.sh                 the data, once
-    python3 tools/cldr.py new nl      languages/nl/*.txt
-    python3 tools/cldr.py new fr-CA   languages/fr/fr_ca/*.txt: only what differs from fr
-    python3 tools/cldr.py diff fr     where languages/fr says something else than CLDR
-    python3 tools/cldr.py currencies  languages/currencies.txt
+    tools/download.sh
+        the data, once
+    python3 tools/cldr.py new nl Dutch
+        languages/nl/*.txt
+    python3 tools/cldr.py new fr-CA "Canadian French"
+        languages/fr/fr_ca/*.txt: only what differs from fr
+    python3 tools/cldr.py diff fr
+        where languages/fr says something else than CLDR
+    python3 tools/cldr.py currencies
+        languages/currencies.txt
 
-`binx run tools/language.bx new nl` calls it. Only Python's own library is needed.
+`binx run tools/language.bx new nl Dutch` calls it. Only Python's own library is needed.
 """
 
 import json
@@ -285,11 +290,13 @@ def folder_of(code):
     return os.path.join(here, code.lower().replace("-", "_")) if region else here
 
 
-def new(code):
+def new(code, name):
     base, _, region = code.partition("-")
     here = folder_of(code)
     if os.path.exists(here):
         sys.exit(f"{os.path.relpath(here)} is already there")
+    if region and not os.path.exists(folder_of(base)):
+        sys.exit(f"{code} is a region of {base}, which isn't there yet: new {base} first")
     os.makedirs(here)
     wrote = 0
     for file, make in FILES.items():
@@ -304,18 +311,21 @@ def new(code):
                     lines[key] = key.split()[-1] if key.startswith("sign ") else "-"
                 if key not in all_lines and key.startswith(("short ", "long ")):
                     lines[key] = "-"
-        if region and not lines:
+        wrote += len(lines)
+        # A region has its name, even when it counts as its language does.
+        if region and not lines and file != "language.txt":
             continue
-        wrote += 1
         with open(os.path.join(here, file), "w", encoding="utf-8") as f:
-            f.write(f"# {code}: {ABOUT[file]}.\n\n")
+            only = " Only what differs from ../" + file + "." if region else ""
+            f.write(f"# {name}: {ABOUT[file]}.{only}\n\n")
             if file == "language.txt":
-                f.write(f"name: {code}\n")
+                f.write(f"name: {name}\n")
             for key, value in lines.items():
                 f.write(f"{key}: {value}\n")
             if not region and file in BY_HAND:
                 f.write(BY_HAND[file])
     if region and not wrote:
+        os.remove(os.path.join(here, "language.txt"))
         os.rmdir(here)
         sys.exit(f"{code} is written like {base}: add it to the aliases of languages/{base}/language.txt")
     print(f"made {os.path.relpath(here)}")
@@ -350,8 +360,10 @@ def currencies():
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 3 and sys.argv[1] in ("new", "diff"):
-        {"new": new, "diff": diff}[sys.argv[1]](sys.argv[2])
+    if len(sys.argv) == 4 and sys.argv[1] == "new":
+        new(sys.argv[2], sys.argv[3])
+    elif len(sys.argv) == 3 and sys.argv[1] == "diff":
+        diff(sys.argv[2])
     elif len(sys.argv) == 2 and sys.argv[1] == "currencies":
         currencies()
     else:

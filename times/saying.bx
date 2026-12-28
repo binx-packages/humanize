@@ -75,7 +75,8 @@ fn relative(h: Humanizer, t: time.Time, now: time.Time) -> String {
   if ns < h.now_within {
     return h.finished(h.language.now)
   }
-  around(h, apart(h, t, now, units, h.most_parts < 0 ? 1 : h.most_parts), units, is_past)
+  let counts = apart(h, t, now, units, h.most_parts < 0 ? 1 : h.most_parts)
+  by_distance(h, ns, is_past, counts, units) ?? around(h, counts, units, is_past)
 }
 
 // The same for a length alone: below zero, it's in the past.
@@ -98,7 +99,19 @@ fn from_now(h: Humanizer, d: time.Duration) -> String {
   if ns < h.now_within {
     return h.finished(h.language.now)
   }
-  around(h, unit.split_length(ns, units, h.most_parts < 0 ? 1 : h.most_parts, h.rounds_last), units, d.ns <= 0)
+  let counts = unit.split_length(ns, units, h.most_parts < 0 ? 1 : h.most_parts, h.rounds_last)
+  by_distance(h, ns, d.ns <= 0, counts, units) ?? around(h, counts, units, d.ns <= 0)
+}
+
+// The text that the program has for this distance.
+private fn by_distance(h: Humanizer, ns: Int, is_past: Bool, counts: List[Int], units: Range) -> String? {
+  for d in h.own_distances {
+    if ns < d.under.ns {
+      let text = d.text(ns, is_past)
+      return h.finished(text.contains(":time") ? text.replace(":time", said(h, counts, units, false)) : text)
+    }
+  }
+  none
 }
 
 // yesterday, for -1. "" when there's no word.

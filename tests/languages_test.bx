@@ -97,3 +97,43 @@ fn test_the_forms_of_a_word() {
   assert_eq(said, ["kotu", "kot", "kotu", "koty", "kotów", "kotu"])
   assert_eq(polish.all(), ["kotu", "kot", "koty", "kotów"])
 }
+
+// ================================================================ a function for each name
+
+fn seen_in(h: humanize.Humanizer) -> String {
+  "{h.money(1234.50, "CAD")} {h.words(3_400_000)} {h.from_now(time.days(-2))}"
+}
+
+fn test_every_language_has_its_function() {
+  assert_eq(seen_in(humanize.german()), seen_in(humanize.language("de")))
+  assert_eq(seen_in(humanize.austrian_german()), seen_in(humanize.language("de-AT")))
+  assert_eq(seen_in(humanize.swiss_high_german()), seen_in(humanize.language("de-CH")))
+  assert_eq(seen_in(humanize.american_english()), seen_in(humanize.language("en-US")))
+  assert_eq(seen_in(humanize.english()), seen_in(humanize.language("en")))
+  assert_eq(seen_in(humanize.australian_english()), seen_in(humanize.language("en-AU")))
+  assert_eq(seen_in(humanize.canadian_english()), seen_in(humanize.language("en-CA")))
+  assert_eq(seen_in(humanize.british_english()), seen_in(humanize.language("en-GB")))
+  assert_eq(seen_in(humanize.indian_english()), seen_in(humanize.language("en-IN")))
+  assert_eq(seen_in(humanize.spanish()), seen_in(humanize.language("es")))
+  assert_eq(seen_in(humanize.latin_american_spanish()), seen_in(humanize.language("es-419")))
+  assert_eq(seen_in(humanize.argentinian_spanish()), seen_in(humanize.language("es-AR")))
+  assert_eq(seen_in(humanize.chilean_spanish()), seen_in(humanize.language("es-CL")))
+  assert_eq(seen_in(humanize.colombian_spanish()), seen_in(humanize.language("es-CO")))
+  assert_eq(seen_in(humanize.mexican_spanish()), seen_in(humanize.language("es-MX")))
+  assert_eq(seen_in(humanize.us_spanish()), seen_in(humanize.language("es-US")))
+  assert_eq(seen_in(humanize.french()), seen_in(humanize.language("fr")))
+  assert_eq(seen_in(humanize.canadian_french()), seen_in(humanize.language("fr-CA")))
+  assert_eq(seen_in(humanize.swiss_french()), seen_in(humanize.language("fr-CH")))
+  assert_eq(seen_in(humanize.italian()), seen_in(humanize.language("it")))
+  assert_eq(seen_in(humanize.swiss_italian()), seen_in(humanize.language("it-CH")))
+  assert_eq(seen_in(humanize.brazilian_portuguese()), seen_in(humanize.language("pt-BR")))
+  assert_eq(seen_in(humanize.portuguese()), seen_in(humanize.language("pt")))
+  assert_eq(seen_in(humanize.european_portuguese()), seen_in(humanize.language("pt-PT")))
+}
+
+fn test_the_functions_speak() {
+  assert_eq(humanize.canadian_french().plain_spaces().money(12.50, "CAD"), "12,50 $")
+  assert_eq(humanize.brazilian_portuguese().plain_spaces().money(12.50, "BRL"), "R$ 12,50")
+  assert_eq(humanize.portuguese().plain_spaces().money(12.50, "BRL"), "R$ 12,50")
+  assert_eq(humanize.european_portuguese().number(1234), "1234")
+}

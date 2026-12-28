@@ -3,6 +3,7 @@
 */
 
 import command
+import fs
 import tools.making.{counting, reading, writing}
 
 let HELP = """
@@ -10,11 +11,12 @@ let HELP = """
   for each topic, and a folder in it for each region that writes something in
   another way.
 
-    binx run tools/language.bx new nl
+    binx run tools/language.bx new nl Dutch
         The files of a language, from Unicode's CLDR (tools/download.sh first,
         once). What CLDR doesn't have is explained in them, for you to write.
+        The name is the English one: it makes the function humanize.dutch().
 
-    binx run tools/language.bx new nl-BE
+    binx run tools/language.bx new nl-BE Belgian Dutch
         A region: only what differs from its language.
 
     binx run tools/language.bx check nl
@@ -33,6 +35,7 @@ let HELP = """
 type Places {
   languages: String = "languages"
   made: String = "made"
+  door: String = "humanize.bx"
   python: String = "python3"
   cldr: String = "tools/cldr.py"
 }
@@ -44,13 +47,14 @@ fn run(args: List[String], places: Places) -> String! {
     "help", "--help" -> HELP
     "make" -> make(places)
     "check" -> check(places, code)
-    "new", "diff" -> cldr(places, args[0], code)
+    "new" -> new(places, code, args.len() > 2 ? args.slice(2, args.len()).join(" ") : "")
+    "diff" -> diff(places, code)
     _ -> Invalid("there's no '{args[0]}'.\n\n{HELP}")
   }
 }
 
 private fn make(places: Places) -> String! {
-  let changed = writing.make(places.languages, places.made)
+  let changed = writing.make(places.languages, places.made, places.door)
   if changed.len() == 0 {
     return "Nothing to change in {places.made}/."
   }
@@ -61,6 +65,7 @@ private fn check(places: Places, code: String) -> String! {
   var names: List[String] = []
   let sources = reading.every(places.languages)
   let rules = counting.rules(sources)
+  let _ = writing.door_text(fs.read(places.door), sources)
   for l in sources {
     if code == "" or l.code == code {
       let _ = writing.language_file(l, rules)
@@ -73,17 +78,25 @@ private fn check(places: Places, code: String) -> String! {
   "Nothing is missing in {names.join(", ")}."
 }
 
-private fn cldr(places: Places, what: String, code: String) -> String! {
-  if code == "" {
-    return Invalid("{what} what? The code of a language: {what} nl")
+private fn new(places: Places, code: String, name: String) -> String! {
+  if code == "" or name == "" {
+    return Invalid("new what? The code of a language and its English name: new nl Dutch")
   }
-  let done = command.new(places.python).args([places.cldr, what, code]).run()
+  let notes = cldr(places, ["new", code, name])
+  "{notes}\nNow read the files, write what's explained at their end, then: binx run tools/language.bx make"
+}
+
+private fn diff(places: Places, code: String) -> String! {
+  if code == "" {
+    return Invalid("diff what? The code of a language: diff nl")
+  }
+  cldr(places, ["diff", code]) ?: "The same as CLDR."
+}
+
+private fn cldr(places: Places, args: List[String]) -> String! {
+  let done = command.new(places.python).args([places.cldr]).args(args).run()
   if done.code != 0 {
     return Failed("{done.errors()}{done.output()}")
   }
-  let notes = done.errors() + done.output()
-  if what == "diff" {
-    return notes ?: "The same as CLDR."
-  }
-  "{notes}\nNow read the files, write what's explained at their end, then: binx run tools/language.bx make"
+  done.errors() + done.output()
 }

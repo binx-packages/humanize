@@ -1,4 +1,4 @@
-# English, India: numbers and sizes. Only what differs from ../numbers.txt.
+# Indian English: numbers and sizes. Only what differs from ../numbers.txt.
 
 later groups: 2
 

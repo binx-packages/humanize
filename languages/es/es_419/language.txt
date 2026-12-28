@@ -1,4 +1,4 @@
-# Spanish, Latin America: what it's called, and how it counts. Only what differs from ../language.txt.
+# Latin American Spanish: what it's called, and how it counts. Only what differs from ../language.txt.
 
-name: Spanish, Latin America
+name: Latin American Spanish
 covers: es-BR es-BZ es-CU es-DO es-GT es-HN es-NI es-PA es-PE es-PR es-SV

@@ -1,4 +1,4 @@
-# German, Switzerland: what it's called, and how it counts. Only what differs from ../language.txt.
+# Swiss High German: what it's called, and how it counts. Only what differs from ../language.txt.
 
-name: German, Switzerland
+name: Swiss High German
 covers: de-LI

@@ -26,6 +26,10 @@ fn read_all(h: Humanizer, text: String) {
     ok(n) -> assert(n >= 0, text)
     err(e) -> assert(e.message.len() < 400, text)
   }
+  match h.parse_big_bytes(text) {
+    ok(n) -> assert(n >= 0, text)
+    err(e) -> assert(e.message.len() < 400, text)
+  }
   match h.parse_number(text) {
     ok(n) -> assert(h.number(n) != "", text)
     err(e) -> assert(e.message.len() < 400, text)
@@ -61,6 +65,27 @@ fn test_long_texts() {
     read_all(en, piece.repeat(1000 / piece.len()))
     read_all(en.max_text(100_000), piece.repeat(20_000 / piece.len()))
   }
+}
+
+// What isn't a pattern fails, and what is one writes a number.
+fn test_patterns_at_random() {
+  let pieces = ["#", "##", "###", "0", ",", ".", "'", " ", "+", "-", "é", "€", "a", "9", "\n", ""]
+  var good = 0
+  for round in 0..4000 {
+    var text = ""
+    for i in 0..dice(round * 20, 0, 9) {
+      text += pieces[dice(round * 20 + i + 1, 0, pieces.len() - 1)]
+    }
+    match humanize.format(any(round), text) {
+      ok(said) -> {
+        assert(said.len() > 0, text)
+        good += 1
+      }
+      err(e) -> assert(e.message.len() < 400, text)
+    }
+  }
+  assert(good > 100)
+  assert_eq(humanize.format(1, "#.{"#".repeat(900)}") ?? "", "1.{"0".repeat(900)}")
 }
 
 // Every kind of number, with every setting at its ends.

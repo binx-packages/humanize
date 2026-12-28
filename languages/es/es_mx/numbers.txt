@@ -1,4 +1,4 @@
-# Spanish, Mexico: numbers and sizes. Only what differs from ../numbers.txt.
+# Mexican Spanish: numbers and sizes. Only what differs from ../numbers.txt.
 
 point: .
 group: ,

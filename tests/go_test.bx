@@ -8,6 +8,7 @@
 import env
 import fs
 import humanize
+import numbers.pattern
 import time
 
 fn answer(kind: String, given: String) -> String! {
@@ -30,6 +31,22 @@ fn answer(kind: String, given: String) -> String! {
       let now = time.date_time(2026, 6, 24, 12, 0, 0)
       humanize.language("en").relative_to(now.add_seconds(-whole(given)), now)
     }
+    "custom" -> {
+      let now = time.date_time(2026, 6, 24, 12, 0, 0)
+      let fortnight = time.days(14)
+      let texts = [
+        humanize.Distance(time.minutes(5), "moments ago", "moments from now"),
+        humanize.Distance(time.minutes(20), "a while ago", "a while from now"),
+        humanize.Distance(time.days(28), "a fortnight ago", "a fortnight from now"),
+        humanize.Distance(time.days(100_000), ":count fortnights ago", ":count fortnights from now", fortnight),
+      ]
+      en.distances(texts).relative_to(now.add_seconds(-whole(given)), now)
+    }
+    "format" -> humanize.format(given.split("|")[0].to_float() ?? 0.0, given.split("|")[1])
+    "integer" -> humanize.format(whole(given.split("|")[0]), given.split("|")[1])
+    "series" -> en.conjunction("as well as").list(words(given))
+    "oxford" -> en.oxford().any_of(words(given))
+    "plural" -> humanize.plural(whole(given), "city", "cities")
     _ -> Invalid("no kind {kind}")
   }
 }
@@ -38,8 +55,33 @@ fn whole(text: String) -> Int {
   text.to_int() ?? 0
 }
 
+private fn power(places: Int) -> Decimal {
+  var out: Decimal = 1
+  for _ in 0..places {
+    out = out * 10
+  }
+  out
+}
+
+private fn words(text: String) -> List[String] {
+  text == "" ? [] : text.split("|")
+}
+
 // What we write in another way, on purpose.
 fn is_known(kind: String, given: String, ours: String, theirs: String) -> Bool {
+  // A pattern: zero has no sign, and a half goes up. Go adds 0.005 to a float, and
+  // 1.005 + 0.005 is a little less than 1.01 there.
+  if kind == "format" {
+    let parts = given.split("|")
+    let n = parts[0].to_decimal() ?? 0
+    let places = pattern.read(parts[1]) ?? pattern.Pattern()
+    let is_half = (n.abs() - n.abs().trunc(places.places)) * power(places.places) == 0.5
+    let is_zero = n.round(places.places) == 0 and (theirs == "-" + ours or theirs == "+" + ours)
+    // With nine decimals, it shows that a float isn't exact: 5115924.700000001.
+    let exact = n * power(9)
+    return is_half or is_zero or places.places == 9 and exact == exact.trunc(0) and ours.slice(0, ours.len() - 9) == theirs.slice(0, theirs.len() - 9) or places.places == 9 and theirs.contains("9999999")
+  }
+
   // Bytes are whole: 68 B, and not 68.00 B.
   if kind.ends_with("4") and ours.ends_with(" B") {
     return theirs.starts_with(ours.replace(",", "").replace(" B", ".0")) or theirs == ours.replace(",", "")
@@ -47,6 +89,11 @@ fn is_known(kind: String, given: String, ours: String, theirs: String) -> Bool {
 
   // 1,008 PiB, with the separator that every other number has.
   if ours.replace(",", "") == theirs {
+    return true
+  }
+
+  // It rounds after it chose the unit: 1024 GiB, and here 1.0 TiB.
+  if theirs.starts_with("1024 ") and ours.starts_with("1.0 ") or theirs.starts_with("1000 ") and ours.starts_with("1.0 ") {
     return true
   }
 
@@ -81,6 +128,6 @@ fn test_the_same_as_go_humanize() -> ! {
       wrong.push("{parts[0]} {parts[1]}: {ours}, and go-humanize says {parts[2]}")
     }
   }
-  assert(compared > 400)
+  assert(compared > 700)
   assert(wrong.len() == 0, "{wrong.len()} of {compared}:\n{wrong.slice(0, wrong.len() < 60 ? wrong.len() : 60).join("\n")}")
 }

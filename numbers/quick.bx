@@ -19,7 +19,13 @@ fn ordinal(n: Int, word: String) -> String {
   if n < 1000 {
     return "{WHOLE[n]}{word}"
   }
-  n < 1_000_000 ? "{WHOLE[n / 1000]}{writing.three(n % 1000)}{word}" : "{n}{word}"
+  if n < 1_000_000 {
+    return "{WHOLE[n / 1000]}{writing.three(n % 1000)}{word}"
+  }
+  if n < 1_000_000_000 {
+    return "{WHOLE[n / 1_000_000]}{writing.three(n / 1000 % 1000)}{writing.three(n % 1000)}{word}"
+  }
+  "{n}{word}"
 }
 
 // ================================================================ in two digits

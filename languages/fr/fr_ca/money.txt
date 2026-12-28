@@ -1,4 +1,4 @@
-# French, Canada: money. Only what differs from ../money.txt.
+# Canadian French: money. Only what differs from ../money.txt.
 
 sign AUD: $~AU
 sign CAD: $

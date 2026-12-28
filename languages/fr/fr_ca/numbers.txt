@@ -1,4 +1,4 @@
-# French, Canada: numbers and sizes. Only what differs from ../numbers.txt.
+# Canadian French: numbers and sizes. Only what differs from ../numbers.txt.
 
 group: ~
 

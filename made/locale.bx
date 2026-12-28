@@ -9,28 +9,28 @@ enum Locale {
   // the same as de
   DeDE = "de-DE"
 
-  // German, Austria
+  // Austrian German
   DeAT = "de-AT"
 
-  // German, Switzerland
+  // Swiss High German
   DeCH = "de-CH"
+
+  // American English: en is its short form
+  EnUS = "en-US"
 
   // English
   En = "en"
 
-  // the same as en
-  EnUS = "en-US"
-
-  // English, Australia
+  // Australian English
   EnAU = "en-AU"
 
-  // English, Canada
+  // Canadian English
   EnCA = "en-CA"
 
-  // English, the United Kingdom
+  // British English
   EnGB = "en-GB"
 
-  // English, India
+  // Indian English
   EnIN = "en-IN"
 
   // Spanish
@@ -39,22 +39,22 @@ enum Locale {
   // the same as es
   EsES = "es-ES"
 
-  // Spanish, Latin America
+  // Latin American Spanish
   Es419 = "es-419"
 
-  // Spanish, Argentina
+  // Argentinian Spanish
   EsAR = "es-AR"
 
-  // Spanish, Chile
+  // Chilean Spanish
   EsCL = "es-CL"
 
-  // Spanish, Colombia
+  // Colombian Spanish
   EsCO = "es-CO"
 
-  // Spanish, Mexico
+  // Mexican Spanish
   EsMX = "es-MX"
 
-  // Spanish, the United States
+  // US Spanish
   EsUS = "es-US"
 
   // French
@@ -66,10 +66,10 @@ enum Locale {
   // the same as fr
   FrBE = "fr-BE"
 
-  // French, Canada
+  // Canadian French
   FrCA = "fr-CA"
 
-  // French, Switzerland
+  // Swiss French
   FrCH = "fr-CH"
 
   // Italian
@@ -78,15 +78,15 @@ enum Locale {
   // the same as it
   ItIT = "it-IT"
 
-  // Italian, Switzerland
+  // Swiss Italian
   ItCH = "it-CH"
+
+  // Brazilian Portuguese: pt is its short form
+  PtBR = "pt-BR"
 
   // Portuguese
   Pt = "pt"
 
-  // the same as pt
-  PtBR = "pt-BR"
-
-  // Portuguese, Portugal
+  // European Portuguese
   PtPT = "pt-PT"
 }

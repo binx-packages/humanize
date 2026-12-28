@@ -162,3 +162,62 @@ fn test_what_is_written_reads_back() -> ! {
     }
   }
 }
+
+// ================================================================ the unit
+
+fn test_a_fixed_unit() {
+  let h = humanize.english().fixed("M")
+  assert_eq(h.bytes(512_000), "0.51 MB")
+  assert_eq(h.bytes(1_234_567_890), "1,235 MB")
+  assert_eq(h.binary_bytes(1_073_741_824), "1,024 MiB")
+  assert_eq(h.max_decimals(3).bytes(1_234_567), "1.235 MB")
+  assert_eq(h.fixed("").bytes(1_234_567), "1,234,567 B")
+  assert_eq(h.long().bytes(2_000_000_000), "2,000 megabytes")
+}
+
+fn test_another_unit() -> ! {
+  assert_eq(humanize.english().byte("B/s").bytes(1_200_000), "1.2 MB/s")
+  assert_eq(humanize.english().byte("bit").bytes(100_000_000), "100 Mbit")
+  assert_eq(humanize.english().byte("bit").binary_bytes(2048), "2 Kibit")
+  assert_eq(humanize.english().byte("").bytes(1_200_000), "1.2 M")
+  assert_eq(humanize.english().unit_space("").bytes(1_200_000), "1.2MB")
+  assert_eq(humanize.french().unit_space("").bytes(1_200_000), "1,2Mo")
+  assert_eq(humanize.english().byte("B/s").parse_bytes("1.2 MB/s"), 1_200_000)
+}
+
+fn test_big_sizes_read_back() -> ! {
+  let h = humanize.english()
+  assert_eq(h.parse_big_bytes("1.5 ZB"), 1_500_000_000_000_000_000_000)
+  assert_eq(h.parse_big_bytes("2 YiB"), 2_417_851_639_229_258_349_412_352)
+  assert_eq(h.parse_big_bytes("10 MB"), 10_000_000)
+  assert_eq(h.parse_big_bytes("1.123456789123456789 QB"), 1_123_456_789_123_456_789_000_000_000_000)
+  assert_eq(h.parse_big_bytes("9999999.9999999 QB"), 9_999_999_999_999_900_000_000_000_000_000_000_000)
+  assert_eq(h.parse_big_bytes("0.0015 kB"), 2)
+  match h.parse_big_bytes("99999999999 QB") {
+    ok(n) -> panic("{n}")
+    err(e) -> assert_eq(e.message, "this size has more digits than a Decimal can hold: \"99999999999 QB\"")
+  }
+  let digits = "9".repeat(60)
+  match h.parse_big_bytes(digits) {
+    ok(n) -> panic("{n}")
+    err(e) -> assert(e.message.starts_with("this size has more digits than a Decimal can hold"))
+  }
+}
+
+fn test_the_sizes_with_a_name() {
+  let decimal = [humanize.KILOBYTE, humanize.MEGABYTE, humanize.GIGABYTE, humanize.TERABYTE, humanize.PETABYTE, humanize.EXABYTE]
+  let binary = [humanize.KIBIBYTE, humanize.MEBIBYTE, humanize.GIBIBYTE, humanize.TEBIBYTE, humanize.PEBIBYTE, humanize.EXBIBYTE]
+  let letters = ["k", "M", "G", "T", "P", "E"]
+  for i in 0..6 {
+    assert_eq(humanize.bytes(decimal[i]), "1 {letters[i]}B")
+    assert_eq(humanize.binary_bytes(binary[i]), "1 {letters[i].upper()}iB")
+  }
+}
+
+// 0.001 of a big unit fits; the quick way leaves units from ZB on.
+fn test_a_small_part_of_a_big_unit() -> ! {
+  assert_eq(humanize.parse_bytes("0.001 ZiB"), 1_180_591_620_717_411_303)
+  assert_eq(humanize.parse_bytes("0.001 zb"), 1_000_000_000_000_000_000)
+  assert_eq(humanize.parse_bytes(" 2  TiB "), 2_199_023_255_552)
+  assert_eq(humanize.parse_bytes(" 2  PB "), 2_000_000_000_000_000)
+}

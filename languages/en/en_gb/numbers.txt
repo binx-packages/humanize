@@ -1,4 +1,4 @@
-# English, the United Kingdom: numbers and sizes. Only what differs from ../numbers.txt.
+# British English: numbers and sizes. Only what differs from ../numbers.txt.
 
 short 3: {0}k
 short 6: {0}m

@@ -1,4 +1,4 @@
-# Portuguese, Portugal: numbers and sizes. Only what differs from ../numbers.txt.
+# European Portuguese: numbers and sizes. Only what differs from ../numbers.txt.
 
 group: ~
 least group: 2

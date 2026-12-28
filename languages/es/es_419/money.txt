@@ -1,4 +1,4 @@
-# Spanish, Latin America: money. Only what differs from ../money.txt.
+# Latin American Spanish: money. Only what differs from ../money.txt.
 
 money: {sign}{0}
 

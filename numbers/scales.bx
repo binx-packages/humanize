@@ -107,7 +107,10 @@ fn ordinal(h: Humanizer, n: Int) -> String {
 }
 
 private fn ordinal_word(h: Humanizer, n: Int) -> String {
-  counting.of_int(h.is_feminine ? h.language.ordinals_feminine : h.language.ordinals, h.language.places, n)
+  if h.is_feminine {
+    return counting.of_int(h.language.ordinals_feminine, h.language.places, n)
+  }
+  counting.of_int(h.language.ordinals, h.language.places, n)
 }
 
 // ================================================================ 1.2K
@@ -167,6 +170,9 @@ fn si_parts(h: Humanizer, n: Figure, unit: String) -> Parts {
 }
 
 private fn in_thousands(h: Humanizer, n: Figure) -> Figure {
+  if h.fixed_step != 99 {
+    return divided_and_shaped(h, n, h.fixed_step * 3, 3, h.fixed_step)
+  }
   let tens = floor_third(n.lead() - 1)
   let f = divided_and_shaped(h, n, tens * 3, 3, tens)
   f.lead() > 3 and tens < 10 ? divided_and_shaped(h, n, tens * 3 + 3, 3, tens + 1) : f
@@ -197,6 +203,13 @@ fn bytes_parts(h: Humanizer, n: Figure) -> Parts {
 // Divided by 1000 or by 1024, `step` times.
 private fn sized(h: Humanizer, n: Figure) -> Figure {
   let is_binary = h.size_units != humanize.Thousands
+  if h.fixed_step > 0 and h.fixed_step < 99 {
+    let step = h.fixed_step
+    return is_binary ? divided_and_shaped(h, divided(h, n, step), 0, 2, step) : divided_and_shaped(h, n, step * 3, 2, step)
+  }
+  if h.fixed_step <= 0 {
+    return n
+  }
   let lead = n.lead()
   let times = is_binary ? kibis(n) : (lead > 30 ? 10 : (lead < 1 ? 0 : (lead - 1) / 3))
 

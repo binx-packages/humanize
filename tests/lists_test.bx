@@ -58,3 +58,9 @@ fn test_spanish() {
   assert_eq(es.any_of(["100", "110"]), "100 o 110")
   assert_eq(es.any_of(["uno", ""]), "uno o ")
 }
+
+fn test_another_conjunction() {
+  let cities = ["Laval", "Gatineau", "Quebec"]
+  assert_eq(humanize.english().conjunction("as well as").list(cities), "Laval, Gatineau as well as Quebec")
+  assert_eq(humanize.english().conjunction("plus").oxford().list(cities), "Laval, Gatineau, plus Quebec")
+}

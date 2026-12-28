@@ -1,4 +1,4 @@
-# English, Australia: money. Only what differs from ../money.txt.
+# Australian English: money. Only what differs from ../money.txt.
 
 sign AUD: $
 sign SCR: Rs

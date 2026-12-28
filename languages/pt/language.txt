@@ -1,7 +1,7 @@
 # Portuguese: what it's called, and how it counts.
 
 name: Portuguese
-aliases: pt-BR
+aliases: pt-BR = Brazilian Portuguese
 
 # How it counts, in CLDR's own words: https://unicode.org/reports/tr35/tr35-numbers.html#Language_Plural_Rules
 one: i = 0..1
