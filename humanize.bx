@@ -32,19 +32,20 @@
 
 export made.currency.{Currency}
 export made.locale.{Locale}
-export numbers.figure.{Big, Figure, Quantity, Rounding}
+export numbers.figure.{Big, Figure, NOT_WHOLE, Quantity, Rounding}
 export numbers.scales.{Parts}
 export times.unit.{Unit}
 
 import lists.saying as lists
 import made.{en, locales}
 import money.writing as moneys
-import numbers.{reading}
+import numbers.{quick, reading, writing}
 import time
+import times.quick as quick_times
 import times.reading as lengths
 import times.{saying}
 import wording.{Language, counting, spaces}
-import wording.words.{Around, Words}
+import wording.words.{Around, Step, Words}
 
 // ================================================================ languages
 
@@ -270,6 +271,12 @@ type Humanizer {
   most_text: Int = 1000
   size_units: SizeUnits = Thousands
 
+  // False once a setting changes how numbers are cut, or their signs or spaces, and the
+  // same for times: the short ways of numbers/quick.bx and times/quick.bx are for the
+  // others.
+  usual_numbers: Bool = true
+  usual_times: Bool = true
+
   // Times. -1 is as usual.
   style: Style = Usual
   most_parts: Int = -1
@@ -299,6 +306,7 @@ type Humanizer {
     var o = self
     o.most_decimals = within(n)
     o.keeps_zeros = true
+    o.usual_numbers = false
     o
   }
 
@@ -307,6 +315,7 @@ type Humanizer {
     var o = self
     o.most_decimals = within(n)
     o.keeps_zeros = false
+    o.usual_numbers = false
     o
   }
 
@@ -316,6 +325,7 @@ type Humanizer {
     var o = self
     o.most_digits = within(n)
     o.most_decimals = -1
+    o.usual_numbers = false
     o
   }
 
@@ -323,6 +333,7 @@ type Humanizer {
   fn keep_zeros(self) -> Humanizer {
     var o = self
     o.keeps_zeros = true
+    o.usual_numbers = false
     o
   }
 
@@ -330,6 +341,7 @@ type Humanizer {
   fn rounding(self, how: Rounding) -> Humanizer {
     var o = self
     o.how = how
+    o.usual_numbers = false
     o
   }
 
@@ -337,6 +349,7 @@ type Humanizer {
   fn signed(self) -> Humanizer {
     var o = self
     o.has_sign = true
+    o.usual_numbers = false
     o
   }
 
@@ -363,6 +376,8 @@ type Humanizer {
   fn plain_spaces(self) -> Humanizer {
     var o = self
     o.is_plain = true
+    o.usual_numbers = false
+    o.usual_times = false
     o
   }
 
@@ -410,6 +425,7 @@ type Humanizer {
   fn parts(self, most: Int) -> Humanizer {
     var o = self
     o.most_parts = most < 0 ? 0 : most
+    o.usual_times = false
     o
   }
 
@@ -417,6 +433,7 @@ type Humanizer {
   fn largest(self, unit: Unit) -> Humanizer {
     var o = self
     o.first_unit = unit.place()
+    o.usual_times = false
     o
   }
 
@@ -424,6 +441,7 @@ type Humanizer {
   fn smallest(self, unit: Unit) -> Humanizer {
     var o = self
     o.last_unit = unit.place()
+    o.usual_times = false
     o
   }
 
@@ -431,6 +449,7 @@ type Humanizer {
   fn skip(self, unit: Unit) -> Humanizer {
     var o = self
     o.skipped_units = self.skipped_units | (1 << unit.place())
+    o.usual_times = false
     o
   }
 
@@ -438,6 +457,7 @@ type Humanizer {
   fn joined(self) -> Humanizer {
     var o = self
     o.joins = true
+    o.usual_times = false
     o
   }
 
@@ -446,6 +466,7 @@ type Humanizer {
   fn nearest(self) -> Humanizer {
     var o = self
     o.rounds_last = true
+    o.usual_times = false
     o
   }
 
@@ -453,6 +474,7 @@ type Humanizer {
   fn with_article(self) -> Humanizer {
     var o = self
     o.says_one = true
+    o.usual_times = false
     o
   }
 
@@ -460,6 +482,7 @@ type Humanizer {
   fn named_days(self) -> Humanizer {
     var o = self
     o.names_days = true
+    o.usual_times = false
     o
   }
 
@@ -467,6 +490,7 @@ type Humanizer {
   fn just_now(self, seconds: Int) -> Humanizer {
     var o = self
     o.now_within = time.seconds(seconds).ns
+    o.usual_times = false
     o
   }
 
@@ -476,6 +500,7 @@ type Humanizer {
     var o = self
     o.past_words = around(past)
     o.future_words = around(future)
+    o.usual_times = false
     o
   }
 
@@ -520,6 +545,10 @@ type Humanizer {
 
   // With every digit it has, unless a setting says otherwise.
   fn number[T: Quantity](self, n: T) -> String {
+    let whole = n.whole()
+    if whole >= 0 and self.usual_numbers {
+      return writing.whole(whole, self.language.marks)
+    }
     scales.number(self, n.figure())
   }
 
@@ -540,12 +569,12 @@ type Humanizer {
   // 1.2K. At most two digits, or those before the point; decimals() and digits() ask
   // for others.
   fn compact[T: Quantity](self, n: T) -> String {
-    scales.compact(self, n.figure(), self.language.short_steps, "", "")
+    self.shortened(n, self.language.short_steps)
   }
 
   // 1.2 million
   fn words[T: Quantity](self, n: T) -> String {
-    scales.compact(self, n.figure(), self.language.long_steps, "", "")
+    self.shortened(n, self.language.long_steps)
   }
 
   // 2nd, 2e, 2º
@@ -592,12 +621,12 @@ type Humanizer {
 
   // 1.2 MB. At most two digits, or those before the point.
   fn bytes[T: Quantity](self, n: T) -> String {
-    scales.bytes(self, n.figure())
+    self.sized(n, self.size_units)
   }
 
   // 1.2 MiB: the same as sizes("KiB").bytes(n).
   fn binary_bytes[T: Quantity](self, n: T) -> String {
-    self.sizes(Binary).bytes(n)
+    self.sized(n, Binary)
   }
 
   // The number and the unit apart.
@@ -608,6 +637,10 @@ type Humanizer {
   // The bytes of a size, with the units of the language and those of English, by 1000
   // or by 1024 as they say. With sizes("KB"), 1 KB is 1024.
   fn parse_bytes(self, text: String) -> Int! {
+    let size = text.len() > self.most_text ? -1 : quick.size(self.language, text, self.size_units == Windows)
+    if size >= 0 {
+      return size
+    }
     self.check_length(text)?
     reading.bytes(self, text)
   }
@@ -646,6 +679,10 @@ type Humanizer {
 
   // A length, with the words of the language, long and short, and those of English.
   fn parse_duration(self, text: String) -> time.Duration! {
+    let ns = text.len() > self.most_text ? -1 : quick_times.read(text, self.language.marks.point)
+    if ns >= 0 {
+      return time.Duration(ns)
+    }
     self.check_length(text)?
     lengths.duration(self, text)
   }
@@ -681,6 +718,32 @@ type Humanizer {
   }
 
   // ================================================================ inner steps
+
+  private fn sized[T: Quantity](self, n: T, units: SizeUnits) -> String {
+    let whole = n.whole()
+    if whole >= 0 and self.usual_numbers and self.style != Long {
+      let text = match units {
+        Thousands -> quick.bytes(self.language, whole)
+        Binary -> quick.kibis(self.language, self.language.kibi_units, whole)
+        Windows -> quick.kibis(self.language, self.language.windows_units, whole)
+      }
+      if text != "" {
+        return text
+      }
+    }
+    scales.bytes(units == self.size_units ? self : self.sizes(units), n.figure())
+  }
+
+  private fn shortened[T: Quantity](self, n: T, steps: List[Step]) -> String {
+    let whole = n.whole()
+    if whole >= 0 and self.usual_numbers {
+      let text = quick.compact(self.language, steps, whole, "", "")
+      if text != "" {
+        return text
+      }
+    }
+    scales.compact(self, n.figure(), steps, "", "")
+  }
 
   // The text as it goes out. For the package.
   fn finished(self, text: String) -> String {

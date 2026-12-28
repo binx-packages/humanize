@@ -1,0 +1,133 @@
+/*
+  quick_test.bx: the short ways of numbers/quick.bx and times/quick.bx against the full
+  ones. A setting that changes nothing, like rounding("half-up"), asks for the full way.
+*/
+
+import humanize.{Humanizer}
+import time
+
+// Any Int (splitmix64), the same for the same `n`.
+fn any(n: Int) -> Int {
+  var x = (n +% 1) *% -7046029254386353131
+  x = (x ^ ((x >> 30) & 17179869183)) *% -4658895280553007687
+  x = (x ^ ((x >> 27) & 137438953471)) *% -7723592293110705685
+  x ^ ((x >> 31) & 8589934591)
+}
+
+fn check(h: Humanizer, n: Int) {
+  let full = h.rounding("half-up")
+  assert_eq(h.number(n), full.number(n))
+  assert_eq(h.compact(n), full.compact(n))
+  assert_eq(h.words(n), full.words(n))
+  for units in [h, h.sizes("KiB"), h.sizes("KB")] {
+    assert_eq(units.bytes(n), units.rounding("half-up").bytes(n))
+  }
+}
+
+// Every length of number, and those around where a unit ends.
+fn test_whole_numbers() {
+  for l in humanize.locales() {
+    let h = humanize.language(l)
+    for i in 0..400 {
+      check(h, any(i) >> (any(i + 1000) & 63))
+    }
+    var ten = 1
+    for _ in 0..18 {
+      for near in [ten - 1, ten, ten + 1, ten * 9 + ten / 2, ten * 9 + ten / 2 - 1] {
+        check(h, near)
+        check(h, -near)
+      }
+      ten *= 10
+    }
+    for bits in 0..63 {
+      let two = 1 << bits
+      for near in [two - 1, two, two + two / 2, two - two / 20, two - two / 21, two - two / 2048] {
+        check(h, near)
+      }
+    }
+  }
+}
+
+// Floats: what their text says, read as a Decimal.
+fn test_floats() {
+  let h = humanize.ENGLISH
+  let full = h.rounding("half-up")
+  let exact = h.max_decimals(40)
+  var ten = 1.0
+  for _ in 0..12 {
+    for i in 0..300 {
+      let long = (any(i) >> 20).to_float() / ten
+      for n in [long, (any(i) & 4095).to_float() / ten, (any(i) & 1023).to_float() * ten, -((any(i) & 65535).to_float() / ten)] {
+        assert_eq(h.number(n), exact.number("{n}".to_decimal() ?? 0))
+        assert_eq(h.bytes(n), full.bytes(n))
+        assert_eq(h.compact(n), full.compact(n))
+      }
+    }
+    ten *= 10.0
+  }
+}
+
+// Other separators go through the short ways too.
+fn test_separators() {
+  let h = humanize.language("de").thousands("'").point("·")
+  let full = h.rounding("half-up")
+  for i in 0..500 {
+    let n = any(i) >> (any(i + 1000) & 63)
+    assert_eq(h.number(n), full.number(n))
+    assert_eq(h.bytes(n), full.bytes(n))
+    assert_eq(h.compact(n), full.compact(n))
+  }
+}
+
+// Moments up to five hundred years apart, with and without a zone; parts(1) and
+// parts(0) change nothing there and ask for the full way.
+fn test_moments() {
+  let montreal = time.zone("America/Montreal") ?? panic("no time zone files")
+  let some_languages: List[humanize.Locale] = ["en", "fr-CA", "es"]
+  for l in some_languages {
+    let h = humanize.language(l)
+    for i in 0..600 {
+      let now = time.from_unix(any(i) >> 34)
+      let size = any(i + 5000) >> (any(i + 9000) & 63)
+      let t = now.ns > 0 and size > 9_223_372_036_854_775_807 - now.ns or now.ns < 0 and size < -9_223_372_036_854_775_807 - now.ns ? now : time.moment(now.ns + size, now)
+      for style in [h, h.short()] {
+        let full = style.parts(1)
+        assert_eq(style.relative_to(t, now), full.relative_to(t, now))
+        assert_eq(style.relative_to(t.in_zone(montreal), now.in_zone(montreal)), full.relative_to(t.in_zone(montreal), now.in_zone(montreal)))
+        assert_eq(style.from_now(time.Duration(size)), full.from_now(time.Duration(size)))
+        assert_eq(style.duration(time.Duration(size)), style.parts(0).duration(time.Duration(size)))
+      }
+    }
+  }
+}
+
+// What the short reader takes, the full one reads as the same: a space in front asks
+// for the full one.
+fn test_read_back() {
+  let numbers = ["0", "7", "42", "007", "1.5", "0.25", "1,5", "12.", ".5", "1,234", "999999999999", "12345678901234567", "123456789012345678", "9223372036854775807", ""]
+  let units = ["", " ", "B", "b", " kB", "KB", " MiB", "gib", " Mo", "o", "kio", " EB", "EiB", "ZB", "i", " iB", "k", "ki", "Mx", " bytes", " MB ", "  MB", "é"]
+  let some_languages: List[humanize.Locale] = ["en", "fr", "de", "pt-BR"]
+  let some_units: List[humanize.SizeUnits] = ["kB", "KB"]
+  for l in some_languages {
+    for sizes in some_units {
+      let h = humanize.language(l).sizes(sizes)
+      for n in numbers {
+        for u in units {
+          let text = n + u
+          assert_eq(h.parse_bytes(text) ?? -1, h.parse_bytes(" " + text) ?? -1)
+        }
+      }
+    }
+  }
+
+  let lengths = ["", "h", " h", "m", "M", "ms", "us", "ns", " min", "minutes", " seconds", "secondes", "d", " days", "w", "y", "yr", "mo", "H", "Min", "x", "h30", "h 30m", "h30m", " hours, 5 minutes", " hours and 5 minutes", "h,", "h ", "s 5", "h.", "milliseconds", "é"]
+  for l in some_languages {
+    let h = humanize.language(l)
+    for n in numbers {
+      for u in lengths {
+        let text = n + u
+        assert_eq((h.parse_duration(text) ?? time.Duration(-1)).ns, (h.parse_duration(" " + text) ?? time.Duration(-1)).ns)
+      }
+    }
+  }
+}

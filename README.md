@@ -371,7 +371,7 @@ The `parse` functions read both.
 
 ## A number type of yours
 
-Every function that takes a number takes any type that implements `humanize.Quantity`: give its `figure()`, from the number inside it.
+Every function that takes a number takes any type that implements `humanize.Quantity`: give its two methods, from the number inside it.
 
 ```binx
 type Meters implements humanize.Quantity {
@@ -379,6 +379,11 @@ type Meters implements humanize.Quantity {
 
   fn figure(self) -> humanize.Figure {
     self.value.figure()
+  }
+
+  // The number itself when it's an Int, or humanize.NOT_WHOLE: a quicker way for most sizes and counts.
+  fn whole(self) -> Int {
+    self.value.whole()
   }
 }
 ```

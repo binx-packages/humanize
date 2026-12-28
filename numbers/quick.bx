@@ -1,0 +1,199 @@
+/*
+  numbers/quick.bx: the numbers that most programs write: a whole one, without a setting
+  that cuts it in another way. scales.bx has every case, and gives the same answers for
+  these; here nothing is made on the way but the answer. An answer of "" means that
+  scales.bx has to do it.
+*/
+
+import made.digits.{WHOLE}
+import made.{counting}
+import numbers.figure.{POWERS, digits_in}
+import numbers.{writing}
+import wording.{Language}
+import wording.words.{Marks, Step}
+
+// ================================================================ in full
+
+// 2nd. Not below zero.
+fn ordinal(n: Int, word: String) -> String {
+  if n < 1000 {
+    return "{WHOLE[n]}{word}"
+  }
+  n < 1_000_000 ? "{WHOLE[n / 1000]}{writing.three(n % 1000)}{word}" : "{n}{word}"
+}
+
+// ================================================================ in two digits
+
+/*
+  n / unit with two digits, or those before the point, a half up: ten times it, so 12
+  for 1.2, and 120 for 12.
+*/
+private fn tenths(n: Int, unit: Int) -> Int {
+  let whole = n / unit
+  if whole >= 10 {
+    return (n % unit * 2 >= unit ? whole + 1 : whole) * 10
+  }
+  let small = unit / 10
+  let many = n / small
+  n % small * 2 >= small ? many + 1 : many
+}
+
+// 12 as 1.2, 120 as 12, with what stands around.
+private fn written(before: String, tens: Int, marks: Marks, after: String) -> String {
+  let whole = tens / 10
+  let decimal = tens % 10
+  if decimal > 0 {
+    return "{before}{WHOLE[whole]}{marks.point}{WHOLE[decimal]}{after}"
+  }
+  writing.joined(before, whole, marks, after)
+}
+
+// ================================================================ sizes
+
+// By 1000, not below zero.
+fn bytes(l: Language, n: Int) -> String {
+  if n < 1000 {
+    return "{WHOLE[n]}{l.byte_units[0]}"
+  }
+  var step = 1
+  while step < 6 and n >= POWERS[step * 3 + 3] {
+    step += 1
+  }
+  let tens = tenths(n, POWERS[step * 3])
+
+  // 999,999 is 1 MB, not 1000 kB.
+  if tens >= 10_000 and step < 6 {
+    return "{WHOLE[1]}{l.byte_units[step + 1]}"
+  }
+  written("", tens, l.marks, l.byte_units[step])
+}
+
+// By 1024, with the units for that.
+fn kibis(l: Language, units: List[String], n: Int) -> String {
+  if n < 1024 {
+    return writing.joined("", n, l.marks, units[0])
+  }
+  var step = 1
+  while step < 6 and n >> (step * 10 + 10) > 0 {
+    step += 1
+  }
+  let bits = step * 10
+  let whole = n >> bits
+  let half = 1 << (bits - 1)
+  let rest = n & ((1 << bits) - 1)
+  if whole >= 10 {
+    let near = rest >= half ? whole + 1 : whole
+    if near == 1024 {
+      return "{WHOLE[1]}{units[step + 1]}"
+    }
+    return l.marks.later == 3 ? writing.joined("", near, l.marks, units[step]) : ""
+  }
+
+  // Ten times the rest doesn't fit in an Int with the exbibytes.
+  if step == 6 {
+    return ""
+  }
+  let ten = rest * 10
+  let decimal = ten >> bits
+  written("", whole * 10 + (ten & ((1 << bits) - 1) >= half ? decimal + 1 : decimal), l.marks, units[step])
+}
+
+// ================================================================ 1.2K, 1.2 million
+
+// Not below zero. `before` and `after` are for the sign of a currency.
+fn compact(l: Language, steps: List[Step], n: Int, before: String, after: String) -> String {
+  let digits = digits_in(n)
+  var at = steps.len() - 1
+  while at >= 0 and steps[at].from >= digits {
+    at -= 1
+  }
+  if at < 0 {
+    return writing.joined(before, n, l.short_marks, after)
+  }
+
+  let by = steps[at].by
+  let tens = tenths(n, POWERS[by])
+  let whole = tens / 10
+  if whole >= 1000 or at + 1 < steps.len() and digits_in(whole) - 1 + by >= steps[at + 1].from {
+    return ""
+  }
+  let decimal = tens % 10
+  if whole == 1 and decimal == 0 and steps[at].words.exact != "" {
+    return ""
+  }
+  let word = steps[at].words.pick(counting.form(l.counts, whole, decimal > 0 ? 1 : 0, decimal, decimal))
+  if decimal > 0 {
+    return "{before}{WHOLE[whole]}{l.short_marks.point}{WHOLE[decimal]}{word}{after}"
+  }
+  "{before}{WHOLE[whole]}{word}{after}"
+}
+
+// ================================================================ sizes read back
+
+/*
+  The bytes of "10 MB", "1.5GiB", "42" or "1,2 Mo": digits, one space at most, and a
+  short unit. -1 for anything else, which numbers/reading.bx reads or refuses.
+*/
+fn size(l: Language, text: String, is_windows: Bool) -> Int {
+  if l.marks.point.len() != 1 or l.byte.len() != 1 {
+    return -1
+  }
+  size_in(text, l.marks.point.byte(0), l.byte.byte(0) | 32, is_windows)
+}
+
+private fn size_in(text: String, point: Int, byte: Int, is_windows: Bool) -> Int {
+  let end = text.len()
+  var at = 0
+  var n = 0
+  var by = 1
+  while at < end and at < 17 and text.byte(at) >= 48 and text.byte(at) <= 57 {
+    n = n * 10 + text.byte(at) - 48
+    at += 1
+  }
+  if at == 0 {
+    return -1
+  }
+  if at + 1 < end and text.byte(at) == point {
+    at += 1
+    let first = at
+    while at < end and at < 17 and text.byte(at) >= 48 and text.byte(at) <= 57 {
+      n = n * 10 + text.byte(at) - 48
+      by *= 10
+      at += 1
+    }
+    if at == first {
+      return -1
+    }
+  }
+  if at + 1 < end and text.byte(at) == 32 {
+    at += 1
+  }
+
+  // The unit: a letter for the power, an i for 1024, and the letter of the bytes.
+  var unit = 1
+  if at < end {
+    let c = text.byte(at) | 32
+    let times = c == 107 ? 1 : (c == 109 ? 2 : (c == 103 ? 3 : (c == 116 ? 4 : (c == 112 ? 5 : (c == 101 ? 6 : 0)))))
+    if times > 0 {
+      at += 1
+    }
+    let is_binary = times > 0 and at + 1 < end and text.byte(at) | 32 == 105
+    if is_binary {
+      at += 1
+    }
+    for _ in 0..times {
+      unit *= is_binary or is_windows ? 1024 : 1000
+    }
+    if at < end {
+      let last = text.byte(at) | 32
+      if at + 1 != end or last != 98 and last != byte {
+        return -1
+      }
+    }
+  }
+  if n > 9223372036854775807 / unit {
+    return -1
+  }
+  let size = n * unit
+  size / by + (by > 1 and size % by * 2 >= by ? 1 : 0)
+}

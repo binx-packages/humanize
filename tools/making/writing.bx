@@ -44,6 +44,7 @@ fn files(languages: String) -> Map[String, String]! {
   out["locales.bx"] = locales_file(sources)
   out["counting.bx"] = counting.file(rules)
   out["currency.bx"] = money.file("{languages}/currencies.txt")
+  out["digits.bx"] = digits_file()
   out
 }
 
@@ -173,6 +174,18 @@ fn language_file(l: Source, rules: List[Rule]) -> String! {
   "{HEADER}{imports}\n\n// {l.need("name")}.\n\n{body}"
 }
 
+let CAPITALS = ["", "K", "M", "G", "T", "P", "E", "Z", "Y", "R", "Q"]
+
+// " B", " KiB", " MiB"... with the space and the letter of the language.
+private fn sizes(l: Source, letters: List[String], small: String) -> List[String]! {
+  let space = around(l, "unit", "\{unit}")[0].replace("\{0}", "")
+  var out: List[String] = []
+  for letter in letters {
+    out.push("{space}{letter}{letter == "" ? "" : small}{l.need("byte")}")
+  }
+  out
+}
+
 // The separators, from the keys that have them.
 private fn marks(l: Source, point: String, group: String, least: String) -> String! {
   "Marks({quoted(l.need(point))}, {quoted(l.need(group))}, {least}, {l.get("later groups") ?? "3"})"
@@ -199,6 +212,9 @@ private fn fields_of(l: Source, rules: List[Rule]) -> List[Field]! {
 
     Field("unit_space", quoted(around(l, "unit", "\{unit}")[0].replace("\{0}", ""))),
     Field("byte", quoted(l.need("byte"))),
+    Field("byte_units", texts(sizes(l, ["", "k", "M", "G", "T", "P", "E", "Z", "Y", "R", "Q"], "")), true),
+    Field("kibi_units", texts(sizes(l, CAPITALS, "i")), true),
+    Field("windows_units", texts(sizes(l, CAPITALS, "")), true),
     Field("bytes", words(l, "bytes")),
     Field("prefixed_bytes", words(l, prefixed)),
     Field("prefixes", texts(l.need("prefixes").split(" ")), true),
@@ -403,4 +419,24 @@ private fn locales_file(sources: List[Source]) -> String! {
   }
 
   """
+}
+
+// ================================================================ digits
+
+/*
+  made/digits.bx: the texts of 0 to 999, to put numbers together from. Joining texts
+  that are there takes a third of the time of making them from numbers.
+*/
+private fn digits_file() -> String {
+  var whole: List[String] = []
+  var three: List[String] = []
+  var two: List[String] = []
+  for n in 0..1000 {
+    whole.push("{n}")
+  }
+  for n in 0..100 {
+    three.push("{n}".pad_left(3, "0"))
+    two.push("{n}".pad_left(2, "0"))
+  }
+  "// Made by `binx run tools/language.bx make`: never change this file.\n\n// 0, 1, 2... 999.\nlet WHOLE = {texts(whole)}\n\n// 000, 001... 099: from 100 on, they're those of WHOLE.\nlet THREE = {texts(three)}\n\n// 00, 01... 99.\nlet TWO = {texts(two)}\n"
 }

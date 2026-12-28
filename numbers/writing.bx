@@ -3,8 +3,28 @@
   around it, written in one go.
 */
 
-import numbers.figure.{Figure, POWERS, digits_in}
+import made.digits.{THREE, TWO, WHOLE}
+import numbers.figure.{Figure, POWERS}
 import wording.words.{Marks}
+
+// ================================================================ small numbers
+
+// 7 is "007". Up to 999.
+fn three(n: Int) -> String {
+  n >= 100 ? WHOLE[n] : THREE[n]
+}
+
+// What's after a point: 5 with 3 places is "005".
+fn decimals_of(n: Int, places: Int) -> String {
+  match places {
+    1 -> WHOLE[n]
+    2 -> TWO[n]
+    3 -> three(n)
+    _ -> "{decimals_of(n / 1000, places - 3)}{three(n % 1000)}"
+  }
+}
+
+// ================================================================ numbers
 
 // `before`, the number without its sign, and `after`.
 fn write(before: String, f: Figure, marks: Marks, after: String) -> String {
@@ -17,24 +37,18 @@ fn write(before: String, f: Figure, marks: Marks, after: String) -> String {
   let places = f.places > 0 ? f.places : 0
   let pad = f.pad > places ? f.pad - places : 0
 
-  // Without separators, a text of its parts is the quickest.
-  if f.big == "" and zeros == 0 and places + pad < 18 {
-    let part = f.n / POWERS[places]
-    if part < 1000 or marks.group == "" {
-      if places + pad == 0 {
-        return "{before}{part}{after}"
-      }
-      let rest = f.n % POWERS[places] * POWERS[pad]
-      let more = places + pad - digits_in(rest)
-      if more == 0 {
-        return "{before}{part}{marks.point}{rest}{after}"
-      }
-      return "{before}{part}{marks.point}{"0".repeat(more)}{rest}{after}"
+  // The usual ones are put together from texts that are there already.
+  let decimals = places + pad
+  if f.big == "" and zeros == 0 and decimals < 18 and marks.later == 3 {
+    if decimals == 0 {
+      return joined(before, f.n, marks, after)
     }
-  }
-
-  if f.big == "" and zeros == 0 and places + pad == 0 and marks.group.len() == 1 {
-    return grouped(before, f.n, marks, after)
+    let part = f.n / POWERS[places]
+    let rest = decimals_of(f.n % POWERS[places] * POWERS[pad], decimals)
+    if part < 1000 {
+      return "{before}{WHOLE[part]}{marks.point}{rest}{after}"
+    }
+    return joined(before, part, marks, "{marks.point}{rest}{after}")
   }
 
   let count = f.digits()
@@ -107,36 +121,44 @@ fn write(before: String, f: Figure, marks: Marks, after: String) -> String {
   out.to_bytes().to_string() ?? ""
 }
 
-// The same for the most usual ones: a whole number and a separator of one byte.
-private fn grouped(before: String, whole: Int, marks: Marks, after: String) -> String {
-  let count = digits_in(whole)
-  let groups = count >= 3 + marks.least ? 1 + (count - 4) / marks.later : 0
-  var out: List[Byte] = List.filled(before.len() + count + groups + after.len(), 48)
-  for i in 0..before.len() {
-    out[i] = before.byte(i)
+// A whole number, not negative, with its separators every three digits.
+fn joined(before: String, n: Int, marks: Marks, after: String) -> String {
+  if n < 1000 {
+    return "{before}{WHOLE[n]}{after}"
   }
-  var at = before.len() + count + groups
-  for i in 0..after.len() {
-    out[at + i] = after.byte(i)
+  // 1234 in Spanish: the first separator comes with five digits.
+  if n < 10_000 and marks.least > 1 {
+    return "{before}{WHOLE[n / 1000]}{three(n % 1000)}{after}"
   }
-
-  var n = whole
-  var left = groups > 0 ? 3 : count
-  for _ in 0..count {
-    if left == 0 {
-      at -= 1
-      out[at] = marks.group.byte(0)
-      left = marks.later
-    }
-    at -= 1
-    out[at] = 48 + n % 10
-    n /= 10
-    left -= 1
-  }
-  out.to_bytes().to_string() ?? ""
+  separated(before, n, marks.group, after)
 }
 
-// A whole number, not negative, as most counts are: "1,234".
+private fn separated(before: String, n: Int, g: String, after: String) -> String {
+  if n < 1_000_000 {
+    return "{before}{WHOLE[n / 1000]}{g}{three(n % 1000)}{after}"
+  }
+  if n < 1_000_000_000 {
+    return "{before}{WHOLE[n / 1_000_000]}{g}{three(n / 1000 % 1000)}{g}{three(n % 1000)}{after}"
+  }
+  let end = "{g}{three(n / 1_000_000 % 1000)}{g}{three(n / 1000 % 1000)}{g}{three(n % 1000)}{after}"
+  let billions = n / 1_000_000_000
+  billions < 1000 ? "{before}{WHOLE[billions]}{end}" : separated(before, billions, g, end)
+}
+
+// A whole number, not negative, as most counts are: "1,234". As `joined`, without
+// empty ends to copy.
 fn whole(n: Int, marks: Marks) -> String {
-  n < 1000 ? "{n}" : write("", Figure(n), marks, "")
+  if n < 1000 {
+    return WHOLE[n]
+  }
+  if marks.later != 3 {
+    return write("", Figure(n), marks, "")
+  }
+  if n < 1_000_000 {
+    return n < 10_000 and marks.least > 1 ? "{WHOLE[n / 1000]}{three(n % 1000)}" : "{WHOLE[n / 1000]}{marks.group}{three(n % 1000)}"
+  }
+  if n < 1_000_000_000 {
+    return "{WHOLE[n / 1_000_000]}{marks.group}{three(n / 1000 % 1000)}{marks.group}{three(n % 1000)}"
+  }
+  separated("", n, marks.group, "")
 }

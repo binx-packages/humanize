@@ -5,7 +5,7 @@
 
 import humanize.{Humanizer}
 import numbers.figure.{Figure}
-import numbers.{writing}
+import numbers.{quick, writing}
 import wording.{counting}
 import wording.words.{Step}
 
@@ -100,9 +100,14 @@ fn percent(h: Humanizer, n: Figure) -> String {
 }
 
 fn ordinal(h: Humanizer, n: Int) -> String {
-  let l = h.language
-  let words = h.is_feminine ? l.ordinals_feminine : l.ordinals
-  "{n}{counting.of_int(words, l.places, n < 0 ? -(n % 1000) : n)}"
+  if n >= 0 {
+    return quick.ordinal(n, ordinal_word(h, n))
+  }
+  "{n}{ordinal_word(h, -(n % 1000))}"
+}
+
+private fn ordinal_word(h: Humanizer, n: Int) -> String {
+  counting.of_int(h.is_feminine ? h.language.ordinals_feminine : h.language.ordinals, h.language.places, n)
 }
 
 // ================================================================ 1.2K

@@ -301,3 +301,16 @@ fn test_what_is_written_reads_back() -> ! {
     }
   }
 }
+
+// Spanish has no separator in 1234. In a longer number, four digits before the last
+// ones have theirs as usual.
+fn test_long_numbers_with_a_late_first_separator() {
+  let h = humanize.language("es")
+  assert_eq(h.number(1234), "1234")
+  assert_eq(h.number(12_345), "12.345")
+  assert_eq(h.number(1_234_567), "1.234.567")
+  assert_eq(h.number(1_234_567_890), "1.234.567.890")
+  assert_eq(h.number(1_234_567_890_123), "1.234.567.890.123")
+  assert_eq(h.number(-1_234_567_890_123), "-1.234.567.890.123")
+  assert_eq(h.number(1_234_567_890_123_456_789), "1.234.567.890.123.456.789")
+}

@@ -63,7 +63,7 @@ fn test_the_help() -> ! {
 
 fn test_make() -> ! {
   let p = places("make")
-  assert_eq(says(["make"], p), "Wrote en.bx, en_ca.bx, locale.bx, locales.bx, counting.bx, currency.bx.")
+  assert_eq(says(["make"], p), "Wrote en.bx, en_ca.bx, locale.bx, locales.bx, counting.bx, currency.bx, digits.bx.")
   check_says(fs.read("{p.made}/en_ca.bx"), "  own_signs: OWN_SIGNS,\n  signs: en.SIGNS,\n")
   assert_eq(says(["make"], p), "Nothing to change in {p.made}/.")
 }

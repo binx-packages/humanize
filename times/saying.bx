@@ -6,6 +6,7 @@
 import humanize.{Humanizer}
 import numbers.{writing}
 import time
+import times.{quick}
 import times.unit.{Range}
 import wording.{counting}
 import wording.words.{Around}
@@ -25,6 +26,12 @@ private fn length_of(d: time.Duration) -> Int {
 // ================================================================ lengths
 
 fn duration(h: Humanizer, d: time.Duration) -> String {
+  if h.usual_times {
+    let text = quick.duration(h.language, h.style == humanize.Short, d)
+    if text != "" {
+      return text
+    }
+  }
   let ns = length_of(d)
   var units = range(h, unit.DAY, unit.SECOND)
   if h.last_unit < 0 and ns > 0 and ns < unit.LENGTHS[unit.SECOND] {
@@ -49,6 +56,12 @@ private fn apart(h: Humanizer, a: time.Time, b: time.Time, units: Range, most: I
 // ================================================================ from now, or from another moment
 
 fn relative(h: Humanizer, t: time.Time, now: time.Time) -> String {
+  if h.usual_times {
+    let text = quick.relative(h.language, h.style == humanize.Short, t, now)
+    if text != "" {
+      return text
+    }
+  }
   let is_past = t.ns <= now.ns
   let ns = is_past ? unit.length_between(t, now) : unit.length_between(now, t)
   let units = range(h, unit.YEAR, unit.SECOND)
@@ -67,6 +80,12 @@ fn relative(h: Humanizer, t: time.Time, now: time.Time) -> String {
 
 // The same for a length alone: below zero, it's in the past.
 fn from_now(h: Humanizer, d: time.Duration) -> String {
+  if h.usual_times {
+    let text = quick.from_now(h.language, h.style == humanize.Short, d)
+    if text != "" {
+      return text
+    }
+  }
   let ns = length_of(d)
   let units = range(h, unit.YEAR, unit.SECOND)
   if h.names_days and (ns >= unit.LENGTHS[unit.DAY] or units.shortest() == unit.DAY) {

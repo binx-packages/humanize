@@ -1,0 +1,222 @@
+/*
+  times/quick.bx: the times that most programs write and read, without a setting that
+  cuts them in another way: "3 hours ago", "2h 5m". saying.bx and reading.bx have every
+  case, and give the same answers for these. An answer of "" or -1 means that they have
+  to do it.
+*/
+
+import made.digits.{WHOLE}
+import made.{counting}
+import time
+import times.{unit}
+import wording.{Language}
+import wording.words.{Words}
+
+// ================================================================ from another moment
+
+// 3 hours ago, in 2 days.
+fn relative(l: Language, is_short: Bool, t: time.Time, now: time.Time) -> String {
+  let is_past = t.ns <= now.ns
+  let ns = is_past ? now.ns -% t.ns : t.ns -% now.ns
+  if ns < 0 {
+    return ""
+  }
+  if ns < unit.LENGTHS[unit.SECOND] {
+    return l.now
+  }
+
+  // Where the clocks change, the days are those of the calendar.
+  let hours = ns / unit.LENGTHS[unit.HOUR]
+  if hours >= 12 and has_zone(is_past ? t : now) {
+    return ""
+  }
+  if hours >= 27 * 24 {
+    // Near the ends of what a Time can hold, months aren't sure.
+    if t.ns > SURE or t.ns < -SURE or now.ns > SURE or now.ns < -SURE {
+      return ""
+    }
+    let months = is_past ? t.diff_in_months(now) : now.diff_in_months(t)
+    if months > 0 {
+      return months >= 12 ? said(l, is_short, 0, months / 12, is_past) : said(l, is_short, 1, months, is_past)
+    }
+  }
+  let place = longest(ns, unit.WEEK)
+  said(l, is_short, place, ns / unit.LENGTHS[place], is_past)
+}
+
+let SURE = 9_220_000_000_000_000_000
+
+private fn has_zone(t: time.Time) -> Bool {
+  match t.zone {
+    some(_) -> true
+    none -> false
+  }
+}
+
+// The same for a length alone.
+fn from_now(l: Language, is_short: Bool, d: time.Duration) -> String {
+  let ns = d.ns < 0 ? 0 -% d.ns : d.ns
+  if ns < unit.LENGTHS[unit.SECOND] {
+    return ns < 0 ? "" : l.now
+  }
+  let place = longest(ns, unit.YEAR)
+  said(l, is_short, place, ns / unit.LENGTHS[place], d.ns < 0)
+}
+
+// The longest unit that fits, from this one on. A second always does.
+private fn longest(ns: Int, first: Int) -> Int {
+  var place = first
+  while ns < unit.LENGTHS[place] {
+    place += 1
+  }
+  place
+}
+
+private fn said(l: Language, is_short: Bool, place: Int, count: Int, is_past: Bool) -> String {
+  let word = word_of(l, is_short ? l.ago_short_units : l.ago_units, place, count)
+  if is_past {
+    return "{l.ago.before}{WHOLE[count]}{word}{l.ago.after}"
+  }
+  "{l.ahead.before}{WHOLE[count]}{word}{l.ahead.after}"
+}
+
+private fn word_of(l: Language, words: List[Words], place: Int, count: Int) -> String {
+  words[place].pick(counting.form(l.counts, count, 0, 0, 0))
+}
+
+// ================================================================ a length
+
+// 2 hours 5 minutes: days, hours, minutes and seconds, without a sign.
+fn duration(l: Language, is_short: Bool, d: time.Duration) -> String {
+  let ns = d.ns < 0 ? 0 -% d.ns : d.ns
+  let seconds = ns / unit.LENGTHS[unit.SECOND]
+  if seconds <= 0 or seconds >= 1000 * 86400 {
+    return ""
+  }
+  let words = is_short ? l.short_units : l.units
+
+  let days = seconds / 86400
+  let hours = seconds / 3600 % 24
+  let minutes = seconds / 60 % 60
+  let rest = seconds % 60
+
+  // A long one is written in two halves: "2 days 5 hours", and " 3 minutes 1 second".
+  let first = days > 0 ? 3 : (hours > 0 ? 4 : (minutes > 0 ? 5 : 6))
+  let count = first == 3 ? days : (first == 4 ? hours : (first == 5 ? minutes : rest))
+  let second = first < 4 and hours > 0
+  let third = first < 5 and minutes > 0
+  let last = first < 6 and rest > 0
+  let word = word_of(l, words, first, count)
+  if not (second or third or last) {
+    return "{WHOLE[count]}{word}"
+  }
+  let end = if third {
+    last ? " {WHOLE[minutes]}{word_of(l, words, 5, minutes)} {WHOLE[rest]}{word_of(l, words, 6, rest)}" : " {WHOLE[minutes]}{word_of(l, words, 5, minutes)}"
+  } else {
+    last ? " {WHOLE[rest]}{word_of(l, words, 6, rest)}" : ""
+  }
+  second ? "{WHOLE[count]}{word} {WHOLE[hours]}{word_of(l, words, 4, hours)}{end}" : "{WHOLE[count]}{word}{end}"
+}
+
+// ================================================================ a length read back
+
+/*
+  The nanoseconds of "1h 30m" or "2 days, 4 hours", with the names of units that every
+  language reads. -1 for anything else: reading.bx reads it or says what's wrong.
+*/
+fn read(text: String, point: String) -> Int {
+  point.len() == 1 ? nanoseconds(text, point.byte(0)) : -1
+}
+
+private fn nanoseconds(text: String, point: Int) -> Int {
+  let end = text.len()
+  var total = 0
+  var at = 0
+  while true {
+    // The number.
+    let first = at
+    var n = 0
+    var by = 1
+    while at < end and at - first < 17 and text.byte(at) >= 48 and text.byte(at) <= 57 {
+      n = n * 10 + text.byte(at) - 48
+      at += 1
+    }
+    if at == first {
+      return -1
+    }
+    if at < end and text.byte(at) == point {
+      at += 1
+      let decimals = at
+      while at < end and at - first < 17 and text.byte(at) >= 48 and text.byte(at) <= 57 {
+        n = n * 10 + text.byte(at) - 48
+        by *= 10
+        at += 1
+      }
+      if at == decimals {
+        return -1
+      }
+    }
+    while at < end and text.byte(at) == 32 {
+      at += 1
+    }
+
+    // The unit, its letters as one number.
+    var name = 0
+    let start = at
+    while at < end and at - start < 8 and (text.byte(at) >= 97 and text.byte(at) <= 122 or text.byte(at) == 77) {
+      name = name << 8 | text.byte(at)
+      at += 1
+    }
+    let size = length_of(at - start < 8 ? name : 0)
+    if size == 0 or n > 9223372036854775807 / size {
+      return -1
+    }
+    let more = n * size / by
+    if total > 9223372036854775807 - more {
+      return -1
+    }
+    total += more
+
+    // Spaces, a comma, and the next one.
+    if at == end {
+      return total
+    }
+    while at < end and text.byte(at) == 32 {
+      at += 1
+    }
+    if at < end and text.byte(at) == 44 {
+      at += 1
+      while at < end and text.byte(at) == 32 {
+        at += 1
+      }
+    }
+  }
+}
+
+// The length of a unit by its name, whose letters are the bytes of one number: "ms" is
+// 109 * 256 + 115. 0 for another name.
+private fn length_of(name: Int) -> Int {
+  match name {
+    // y, yr, yrs, year, years
+    0x79, 0x7972, 0x797273, 0x79656172, 0x7965617273 -> 31_557_600_000_000_000
+    // M, mo, mos, month, months
+    0x4d, 0x6d6f, 0x6d6f73, 0x6d6f6e7468, 0x6d6f6e746873 -> 2_629_800_000_000_000
+    // w, wk, wks, week, weeks
+    0x77, 0x776b, 0x776b73, 0x7765656b, 0x7765656b73 -> 604_800_000_000_000
+    // d, day, days
+    0x64, 0x646179, 0x64617973 -> 86_400_000_000_000
+    // h, hr, hrs, hour, hours
+    0x68, 0x6872, 0x687273, 0x686f7572, 0x686f757273 -> 3_600_000_000_000
+    // m, min, mins, minute, minutes
+    0x6d, 0x6d696e, 0x6d696e73, 0x6d696e757465, 0x6d696e75746573 -> 60_000_000_000
+    // s, sec, secs, second, seconds
+    0x73, 0x736563, 0x73656373, 0x7365636f6e64, 0x7365636f6e6473 -> 1_000_000_000
+    // ms, msec, msecs
+    0x6d73, 0x6d736563, 0x6d73656373 -> 1_000_000
+    // us, usec, usecs
+    0x7573, 0x75736563, 0x7573656373 -> 1_000
+    // ns, nsec, nsecs
+    0x6e73, 0x6e736563, 0x6e73656373 -> 1
+    _ -> 0
+  }
+}

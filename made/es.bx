@@ -21,6 +21,12 @@ let LONG_STEPS = [
   Step(12, 12, Words(" billones", " billón")),
 ]
 
+let BYTE_UNITS = [" B", " kB", " MB", " GB", " TB", " PB", " EB", " ZB", " YB", " RB", " QB"]
+
+let KIBI_UNITS = [" B", " KiB", " MiB", " GiB", " TiB", " PiB", " EiB", " ZiB", " YiB", " RiB", " QiB"]
+
+let WINDOWS_UNITS = [" B", " KB", " MB", " GB", " TB", " PB", " EB", " ZB", " YB", " RB", " QB"]
+
 let PREFIXES = ["kilo", "mega", "giga", "tera", "peta", "exa", "zetta", "yotta", "ronna", "quetta"]
 
 let BINARY_PREFIXES = ["kibi", "mebi", "gibi", "tebi", "pebi", "exbi", "zebi", "yobi", "robi", "quebi"]
@@ -173,6 +179,9 @@ let LANGUAGE = Language(
   ordinals_feminine: Words(".ª"),
   unit_space: " ",
   byte: "B",
+  byte_units: BYTE_UNITS,
+  kibi_units: KIBI_UNITS,
+  windows_units: WINDOWS_UNITS,
   bytes: Words(" bytes", " byte"),
   prefixed_bytes: Words(" bytes", " byte"),
   prefixes: PREFIXES,

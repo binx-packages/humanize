@@ -26,6 +26,9 @@ type Words {
   exact: String = ""
 
   fn pick(self, form: Form) -> String {
+    if form == Other {
+      return self.other
+    }
     let found = match form {
       One -> self.one
       Other -> self.other
