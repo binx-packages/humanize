@@ -1,6 +1,6 @@
 # humanize
 
-Values written the way people say them, for [BinX](https://binx-lang.org), and read back: sizes, times, numbers, money and lists, in 6 languages. If you know Carbon's `diffForHumans` and Laravel's `Number`, you know this package.
+Values written the way people say them, for [BinX](https://binx-lang.org), and read back: sizes, times, numbers, money and lists, in 6 languages.
 
 ```binx
 import humanize
@@ -42,7 +42,7 @@ binx add github.com/binx-packages/humanize
 - [Every setting](#every-setting)
 - [Spaces that don't break](#spaces-that-dont-break)
 - [A number type of yours](#a-number-type-of-yours)
-- [Compared with Go, Rust and Laravel](#compared-with-go-rust-and-laravel): [function by function](#function-by-function)
+- [Compared with other libraries](#compared-with-other-libraries): [function by function](#function-by-function)
 - [Choices](#choices)
 - [Speed](#speed)
 - [Limits](#limits)
@@ -458,7 +458,7 @@ type Meters implements humanize.Quantity {
 }
 ```
 
-## Compared with Go, Rust and Laravel
+## Compared with other libraries
 
 | | humanize | go-humanize 1.1 | Rust: bytesize 2, humantime 2, number_prefix 0.4 | Carbon 3, Laravel's `Number` |
 |---|---|---|---|---|
